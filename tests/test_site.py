@@ -143,7 +143,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertIn("Open your own social accounts", panel.text)
         for host in ("facebook.com", "instagram.com", "x.com", "youtube.com", "tiktok.com", "pinterest.com", "linkedin.com", "reddit.com"):
             self.assertTrue(
-                self.driver.find_element(By.CSS_SELECTOR, 'a[href*="' + host + '"]').is_displayed(),
+                panel.find_element(By.CSS_SELECTOR, 'a[href*="' + host + '"]').is_displayed(),
                 host + " account link is missing",
             )
         self.assertIn("cannot read", panel.text.lower())
