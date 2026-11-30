@@ -51,9 +51,11 @@ jobs:
               assert driver.find_element(By.ID, "enable-notifications").is_displayed()
               integrations = driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]")
               driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
-              WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "oauth-account-title").is_displayed())
-              assert driver.find_element(By.ID, "oauth-admin-token").get_attribute("type") == "password"
-              assert driver.find_element(By.ID, "oauth-unlock").is_displayed()
+              WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "view-integrations").is_displayed())
+              panel = driver.find_element(By.ID, "view-integrations")
+              assert "Personal account research" in panel.text
+              for host in ("facebook.com", "instagram.com", "x.com", "youtube.com", "tiktok.com", "pinterest.com", "linkedin.com", "reddit.com"):
+                  assert driver.find_element(By.CSS_SELECTOR, 'a[href*="' + host + '"]').is_displayed(), host + " account link missing"
               assert "Sharafadeen Alli" in driver.title
               registration = driver.execute_async_script("""
                 const done = arguments[0];
@@ -61,7 +63,7 @@ jobs:
                   .then(() => done(true)).catch(() => done(false));
               """)
               assert registration, "Service worker was not registered"
-              print("Dashboard, secure OAuth account centre, and notification service worker loaded.")
+              print("Dashboard navigation, personal account links, and notification service worker loaded.")
           finally:
               driver.quit()
           PY
