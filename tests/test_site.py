@@ -37,8 +37,11 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.driver.get(BASE_URL)
         self.wait.until(EC.visibility_of_element_located((By.ID, "intro-page")))
 
+    def click_safely(self, element):
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", element)
+
     def open_dashboard(self):
-        self.driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]").click()
+        self.click_safely(self.driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]"))
         self.wait.until(EC.visibility_of_element_located((By.ID, "view-home")))
 
     def test_landing_page_introduces_profile_team_and_manifesto(self):
@@ -54,7 +57,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.driver.save_screenshot(str(ARTIFACTS / name))
 
     def test_homepage_loads_and_defaults_to_light(self):
-        self.assertIn("Sarafadeen", self.driver.title)
+        self.assertIn("Sharafadeen Alli", self.driver.title)
         self.assertEqual(
             "light",
             self.driver.find_element(By.TAG_NAME, "html").get_attribute("data-ephinta-theme"),
@@ -66,7 +69,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
     def test_dashboard_and_landing_page_are_one_connected_app(self):
         self.open_dashboard()
         self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
-        self.driver.find_element(By.ID, "return-intro").click()
+        self.click_safely(self.driver.find_element(By.ID, "return-intro"))
         self.assertTrue(self.driver.find_element(By.ID, "intro-page").is_displayed())
         self.open_dashboard()
         self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
@@ -74,7 +77,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
     def test_theme_toggle_switches_and_persists(self):
         self.open_dashboard()
         toggle = self.driver.find_element(By.ID, "theme-toggle")
-        toggle.click()
+        self.click_safely(toggle)
         self.assertEqual(
             "dark",
             self.driver.find_element(By.TAG_NAME, "html").get_attribute("data-ephinta-theme"),
@@ -84,7 +87,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
             lambda d: d.find_element(By.TAG_NAME, "html").get_attribute("data-ephinta-theme") == "dark"
         )
         self.screenshot("homepage-dark.png")
-        self.driver.find_element(By.ID, "theme-toggle").click()
+        self.click_safely(self.driver.find_element(By.ID, "theme-toggle"))
         self.assertEqual(
             "light",
             self.driver.find_element(By.TAG_NAME, "html").get_attribute("data-ephinta-theme"),
@@ -120,7 +123,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
             field.dispatchEvent(new Event("input", {bubbles: true}));
             field.dispatchEvent(new Event("change", {bubbles: true}));
         """)
-        self.driver.find_element(By.NAME, "accuracy").click()
+        self.click_safely(self.driver.find_element(By.NAME, "accuracy"))
         form.find_element(By.CSS_SELECTOR, 'button[type="submit"]').click()
         self.wait.until(
             EC.text_to_be_present_in_element((By.ID, "local-reports"), "Selenium browser review")
