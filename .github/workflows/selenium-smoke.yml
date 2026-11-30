@@ -39,6 +39,9 @@ jobs:
           driver = webdriver.Chrome(options=options)
           try:
               driver.get("http://127.0.0.1:8000/")
+              WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "intro-page").is_displayed())
+              assert "Oyo AHEAD" in driver.find_element(By.ID, "intro-page").text
+              driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]").click()
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "enable-notifications").is_displayed())
               driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]").click()
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "oauth-account-title").is_displayed())
