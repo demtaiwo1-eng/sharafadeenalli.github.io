@@ -295,3 +295,17 @@ body:not(.intro-open) .oauth-check.missing { color:#b45309; }
 body:not(.intro-open) .oauth-readiness code { display:inline-block; max-width:100%; overflow-wrap:anywhere; padding:3px 7px; border-radius:6px; background:var(--epg-subtle); color:var(--epg-ink); }
 body:not(.intro-open) .oauth-setup-help { margin:10px 0 0; color:var(--epg-muted); font-size:.9rem; }
 body:not(.intro-open) .oauth-setup-help a { font-weight:750; }
+
+
+body:not(.intro-open) .oauth-first-provider {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--epg-subtle);
+  border: 1px solid var(--epg-border);
+}
+body:not(.intro-open) .oauth-first-provider h3 { margin:0 0 8px; font-size:1.05rem; }
+body:not(.intro-open) .oauth-first-provider ol { padding-left:22px; margin:8px 0; }
+body:not(.intro-open) .oauth-first-provider li,
+body:not(.intro-open) .oauth-first-provider p { color:var(--epg-muted); }
+body:not(.intro-open) .oauth-first-provider a { font-weight:750; }
