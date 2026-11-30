@@ -88,10 +88,14 @@ class SarafadeenBrowserReview(unittest.TestCase):
             "return getComputedStyle(document.querySelector('.sidebar')).backgroundColor"
         )
         metric_bg = self.driver.execute_script(
-            "return getComputedStyle(document.querySelector('.metric-card')).backgroundColor"
+            "return getComputedStyle(document.querySelector('.metric-card:not(.metric-primary)')).backgroundColor"
+        )
+        primary_metric_gradient = self.driver.execute_script(
+            "return getComputedStyle(document.querySelector('.metric-primary')).backgroundImage"
         )
         self.assertEqual("rgb(255, 255, 255)", sidebar_bg)
         self.assertEqual("rgb(255, 255, 255)", metric_bg)
+        self.assertIn("linear-gradient", primary_metric_gradient)
         self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
 
     def test_theme_toggle_switches_and_persists(self):
