@@ -35,7 +35,20 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def setUp(self):
         self.driver.get(BASE_URL)
-        self.wait.until(EC.presence_of_element_located((By.ID, "theme-toggle")))
+        self.wait.until(EC.visibility_of_element_located((By.ID, "intro-page")))
+
+    def open_dashboard(self):
+        self.driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]").click()
+        self.wait.until(EC.visibility_of_element_located((By.ID, "view-home")))
+
+    def test_landing_page_introduces_profile_team_and_manifesto(self):
+        page = self.driver.find_element(By.ID, "intro-page")
+        self.assertTrue(page.is_displayed())
+        self.assertIn("Sharafadeen Abiodun Alli", page.text)
+        self.assertIn("Oyo AHEAD", page.text)
+        self.assertIn("Adesoji Adedeji", page.text)
+        self.assertTrue(self.driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]").is_displayed())
+        self.screenshot("landing-page.png")
 
     def screenshot(self, name):
         self.driver.save_screenshot(str(ARTIFACTS / name))
@@ -46,11 +59,12 @@ class SarafadeenBrowserReview(unittest.TestCase):
             "light",
             self.driver.find_element(By.TAG_NAME, "html").get_attribute("data-ephinta-theme"),
         )
-        self.assertTrue(self.driver.find_element(By.ID, "view-home").is_displayed())
-        self.assertTrue(self.driver.find_element(By.ID, "theme-toggle").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "intro-page").is_displayed())
+        self.assertTrue(self.driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]").is_displayed())
         self.screenshot("homepage-light.png")
 
     def test_theme_toggle_switches_and_persists(self):
+        self.open_dashboard()
         toggle = self.driver.find_element(By.ID, "theme-toggle")
         toggle.click()
         self.assertEqual(
@@ -69,6 +83,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         )
 
     def test_navigation_opens_each_primary_view(self):
+        self.open_dashboard()
         for view in ("updates", "monitoring", "operations", "field", "integrations"):
             link = self.driver.find_element(By.CSS_SELECTOR, '[data-view="' + view + '"]')
             self.driver.execute_script("arguments[0].click();", link)
@@ -76,6 +91,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
             self.assertIn("active", panel.get_attribute("class"), view + " view did not activate")
 
     def test_api_connections_view_exposes_source_picker_controls(self):
+        self.open_dashboard()
         self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
         self.assertTrue(self.driver.find_element(By.ID, "view-integrations").is_displayed())
         self.assertTrue(self.driver.find_element(By.ID, "select-all-integrations").is_displayed())
@@ -84,6 +100,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.screenshot("api-connections.png")
 
     def test_field_report_form_validates_and_saves_local_draft(self):
+        self.open_dashboard()
         self.driver.find_element(By.CSS_SELECTOR, '.sidebar [data-view="field"]').click()
         self.wait.until(lambda d: "active" in d.find_element(By.ID, "view-field").get_attribute("class"))
         form = self.wait.until(EC.visibility_of_element_located((By.ID, "field-form")))
