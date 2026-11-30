@@ -57,7 +57,7 @@ jobs:
               panel = driver.find_element(By.ID, "view-integrations")
               assert "Personal account research" in panel.text
               for host in ("facebook.com", "instagram.com", "x.com", "youtube.com", "tiktok.com", "pinterest.com", "linkedin.com", "reddit.com"):
-                  assert driver.find_element(By.CSS_SELECTOR, 'a[href*="' + host + '"]').is_displayed(), host + " account link missing"
+                  assert panel.find_element(By.CSS_SELECTOR, 'a[href*="' + host + '"]').is_displayed(), host + " account link missing"
               assert "Sharafadeen Alli" in driver.title
               registration = driver.execute_async_script("""
                 const done = arguments[0];
