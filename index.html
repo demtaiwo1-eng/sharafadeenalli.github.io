@@ -255,29 +255,58 @@
 </section>
 <footer>Sarafadeen · Public activity monitoring · <a href="https://github.com/demtaiwo1-eng/sharafadeenalli.github.io">Website source</a></footer>
 </div></main><script>
-/* Resilient dashboard entry: keep the landing-page CTA working even if a later
-   dashboard module fails during initialization. */
+/* Navigation fallback: primary view switching remains available if app.js fails. */
 document.addEventListener("click", function(event) {
-  const trigger = event.target.closest("[data-enter-dashboard]");
-  if (!trigger) return;
-  event.preventDefault();
-  document.body.classList.remove("intro-open");
-  const intro = document.getElementById("intro-page");
-  if (intro) intro.hidden = true;
-  document.querySelectorAll(".view").forEach(function(view) {
-    view.classList.toggle("active", view.id === "view-home");
-  });
-  document.querySelectorAll(".nav-link").forEach(function(link) {
-    link.classList.toggle("active", link.dataset.view === "home");
-  });
-  const crumb = document.getElementById("crumb-current");
-  if (crumb) crumb.textContent = "OVERVIEW";
-  const sidebar = document.getElementById("sidebar");
-  const scrim = document.getElementById("scrim");
-  if (sidebar) sidebar.classList.remove("open");
-  if (scrim) scrim.classList.remove("show");
-  if (location.hash !== "#dashboard") history.replaceState(null, "", "#dashboard");
+  if (window.__camptechAppReady) return;
+  const enter = event.target.closest("[data-enter-dashboard]");
+  const nav = event.target.closest("[data-view]");
+  const go = event.target.closest("[data-go]");
+  const back = event.target.closest("#return-intro");
+  const theme = event.target.closest("#theme-toggle");
+  if (!enter && !nav && !go && !back && !theme) return;
+  if (enter || back || nav || go) event.preventDefault();
+  if (enter) {
+    document.body.classList.remove("intro-open");
+    const intro = document.getElementById("intro-page");
+    if (intro) intro.hidden = true;
+    navTo("home");
+    history.replaceState(null, "", "#dashboard");
+  } else if (back) {
+    const intro = document.getElementById("intro-page");
+    if (intro) intro.hidden = false;
+    document.body.classList.add("intro-open");
+    history.replaceState(null, "", "#intro");
+  } else if (nav || go) {
+    const view = nav ? nav.dataset.view : go.dataset.go;
+    document.body.classList.remove("intro-open");
+    const intro = document.getElementById("intro-page");
+    if (intro) intro.hidden = true;
+    navTo(view);
+    history.replaceState(null, "", "#" + view);
+  } else if (theme) {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-ephinta-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-ephinta-theme", next);
+    theme.setAttribute("aria-pressed", String(next === "dark"));
+    theme.setAttribute("aria-label", "Switch to " + (next === "dark" ? "light" : "dark") + " mode");
+    try { localStorage.setItem("sarafadeen.theme", next); } catch (_) {}
+  }
+  function navTo(view) {
+    document.querySelectorAll(".view").forEach(function(panel) {
+      panel.classList.toggle("active", panel.id === "view-" + view);
+    });
+    document.querySelectorAll(".nav-link").forEach(function(link) {
+      link.classList.toggle("active", link.dataset.view === view);
+    });
+    const crumb = document.getElementById("crumb-current");
+    if (crumb) crumb.textContent = String(view || "home").toUpperCase();
+    const sidebar = document.getElementById("sidebar");
+    const scrim = document.getElementById("scrim");
+    if (sidebar) sidebar.classList.remove("open");
+    if (scrim) scrim.classList.remove("show");
+  }
 });
 </script>
+
 <script src="config.js"></script><script src="app.js"></script>
 </body></html>
