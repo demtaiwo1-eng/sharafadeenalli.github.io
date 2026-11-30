@@ -401,3 +401,10 @@ html[data-ephinta-theme="dark"] .apc-donut::before,html[data-ephinta-theme="dark
  .apc-donut {width:148px}
  .personal-account-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Explicit opaque surfaces for dashboard KPI tiles across browser engines. */
+body:not(.intro-open) .main .metric-grid .metric-card:not(.metric-primary) {
+  background-color:var(--epg-surface)!important;
+  background-image:linear-gradient(150deg,var(--epg-surface),color-mix(in srgb,var(--apc-green) 3%,var(--epg-surface)))!important;
+}
