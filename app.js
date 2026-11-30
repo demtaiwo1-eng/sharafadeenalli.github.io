@@ -212,6 +212,25 @@ function renderOAuthProviders(providers){
   catch(error){$("#oauth-status").textContent=error.message;button.disabled=false;}
  }));
 }
+async function loadOAuthReadiness(){
+ const panel=$("#oauth-readiness");if(!panel)return;
+ if(!API){panel.textContent="API URL is not configured for this site.";return;}
+ try{
+  const response=await fetch(API+"/v1/auth/readiness",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error("API readiness check returned "+response.status);
+  const checks=[
+   ["Database",data.databaseConfigured],
+   ["Administrator access token",data.adminAuthConfigured],
+   ["Token encryption key",data.encryptionKeyConfigured],
+   ["HTTPS OAuth callback",data.redirectUriConfigured]
+  ];
+  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
+  const readyProviders=(data.providers||[]).filter(x=>x.configured);
+  const providerSummary=readyProviders.length?readyProviders.map(x=>x.label).join(", "):"No social provider client credentials are configured yet.";
+  panel.innerHTML='<strong>'+(missing.length?"Setup needed":"Server prerequisites ready")+'</strong><ul>'+checks.map(x=>'<li><span class="oauth-check '+(x[1]?"ok":"missing")+'">'+(x[1]?"Ready":"Missing")+'</span> '+esc(x[0])+'</li>').join("")+'</ul><p><strong>Provider apps:</strong> '+esc(providerSummary)+'</p>'+(data.redirectUri?'<p><strong>OAuth callback to register with your provider:</strong><code>'+esc(data.redirectUri)+'</code></p>':'<p>Set OAUTH_REDIRECT_URI to <code>https://camptech-oyo-api.onrender.com/v1/auth/callback</code> in the API service.</p>')+'<p class="oauth-setup-help">Only boolean status is shown here. Add credentials privately in the <a href="https://dashboard.render.com/web/srv-dc4chmmq1p3s73dj5e0g" target="_blank" rel="noopener noreferrer">Render API service settings</a>; never paste secrets into this page.</p>';
+ }catch(error){panel.textContent="Could not check server setup: "+error.message;}
+}
 async function loadOAuthConnections(){
  const target=$("#oauth-provider-grid");if(target)target.innerHTML='<div class="empty-state">Checking secure account connections…</div>';
  try{
@@ -259,7 +278,7 @@ let savedTheme="light";
 try{savedTheme=localStorage.getItem("sarafadeen.theme")||"light"}catch{}
 applyTheme(savedTheme);
 themeToggle?.addEventListener("click",()=>applyTheme(document.documentElement.getAttribute("data-ephinta-theme")==="dark"?"light":"dark"));
-function navigate(view){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+view));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#crumb-current").textContent=view.toUpperCase();history.replaceState(null,"","#"+view);$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");if(view==="field")renderLocal();if(view==="integrations")loadIntegrations()}
+function navigate(view){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+view));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#crumb-current").textContent=view.toUpperCase();history.replaceState(null,"","#"+view);$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");if(view==="field")renderLocal();if(view==="integrations"){loadIntegrations();loadOAuthReadiness()}}
 document.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>loadDiscourseAnalytics(b.dataset.report)));
 $("#refresh-coverage")?.addEventListener("click",loadProviderCoverage);
 $("#enable-notifications")?.addEventListener("click",()=>("Notification" in window && Notification.permission==="granted")?disableNotifications():enableNotifications());
