@@ -46,10 +46,10 @@ jobs:
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "intro-page").is_displayed())
               assert "Oyo AHEAD" in driver.find_element(By.ID, "intro-page").text
               enter = driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]")
-          driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", enter)
+              driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", enter)
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "enable-notifications").is_displayed())
               integrations = driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]")
-          driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
+              driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "oauth-account-title").is_displayed())
               assert driver.find_element(By.ID, "oauth-admin-token").get_attribute("type") == "password"
               assert driver.find_element(By.ID, "oauth-unlock").is_displayed()
