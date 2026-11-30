@@ -43,6 +43,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
     def open_dashboard(self):
         self.click_safely(self.driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]"))
         self.wait.until(EC.visibility_of_element_located((By.ID, "view-home")))
+        self.wait.until(lambda d: not d.find_element(By.ID, "intro-page").is_displayed())
 
     def test_landing_page_introduces_profile_team_and_manifesto(self):
         page = self.driver.find_element(By.ID, "intro-page")
@@ -69,8 +70,10 @@ class SarafadeenBrowserReview(unittest.TestCase):
     def test_dashboard_and_landing_page_are_one_connected_app(self):
         self.open_dashboard()
         self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
+        self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
         self.click_safely(self.driver.find_element(By.ID, "return-intro"))
         self.assertTrue(self.driver.find_element(By.ID, "intro-page").is_displayed())
+        self.assertFalse(self.driver.find_element(By.ID, "view-home").is_displayed())
         self.open_dashboard()
         self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
 
@@ -124,7 +127,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
             field.dispatchEvent(new Event("change", {bubbles: true}));
         """)
         self.click_safely(self.driver.find_element(By.NAME, "accuracy"))
-        form.find_element(By.CSS_SELECTOR, 'button[type="submit"]').click()
+        self.click_safely(form.find_element(By.CSS_SELECTOR, 'button[type="submit"]'))
         self.wait.until(
             EC.text_to_be_present_in_element((By.ID, "local-reports"), "Selenium browser review")
         )
