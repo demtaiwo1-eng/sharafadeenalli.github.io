@@ -134,6 +134,18 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertTrue(self.driver.find_element(By.ID, "refresh-integrations").is_displayed())
         self.screenshot("api-connections.png")
 
+
+    def test_dashboard_typography_and_social_account_signin_entry(self):
+        self.open_dashboard()
+        self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
+        self.assertTrue(self.driver.find_element(By.CSS_SELECTOR, ".oauth-signin-shortcut").is_displayed())
+        self.assertIn("Sign in to a social account", self.driver.find_element(By.ID, "view-integrations").text)
+        self.assertIn("cannot read or list", self.driver.find_element(By.ID, "view-integrations").text.lower())
+        font = self.driver.execute_script(
+            "return getComputedStyle(document.querySelector('#view-integrations')).fontFamily"
+        )
+        self.assertIn("Inter", font)
+
     def test_field_report_form_validates_and_saves_local_draft(self):
         self.open_dashboard()
         self.driver.find_element(By.CSS_SELECTOR, '.sidebar [data-view="field"]').click()
