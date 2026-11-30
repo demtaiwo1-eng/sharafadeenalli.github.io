@@ -371,3 +371,10 @@ html[data-ephinta-theme="colorful"] #intro-page .intro-claim-note{
   #intro-page .intro-dashboard-cta p,
   #intro-page .intro-movement-heading p{font-size:.95rem}
 }
+
+
+/* Keep the public landing page and monitoring workspace as separate application screens. */
+body.intro-open #intro-page{display:block!important}
+body:not(.intro-open) #intro-page{display:none!important}
+body:not(.intro-open) #sidebar{display:flex!important}
+body:not(.intro-open) .main{display:block!important;min-height:100vh}
