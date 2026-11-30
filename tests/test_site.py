@@ -63,6 +63,14 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertTrue(self.driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]").is_displayed())
         self.screenshot("homepage-light.png")
 
+    def test_dashboard_and_landing_page_are_one_connected_app(self):
+        self.open_dashboard()
+        self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
+        self.driver.find_element(By.ID, "return-intro").click()
+        self.assertTrue(self.driver.find_element(By.ID, "intro-page").is_displayed())
+        self.open_dashboard()
+        self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
+
     def test_theme_toggle_switches_and_persists(self):
         self.open_dashboard()
         toggle = self.driver.find_element(By.ID, "theme-toggle")
