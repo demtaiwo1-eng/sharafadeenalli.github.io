@@ -204,3 +204,73 @@ html[data-ephinta-theme="dark"] body:not(.intro-open) .record p { color: var(--e
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Dashboard typography contract: every dashboard element inherits one family and
+   semantic text colour; headings retain a consistent, deliberate size hierarchy. */
+body:not(.intro-open) .main,
+body:not(.intro-open) .main :where(*:not(svg):not(path):not(i):not(.icon):not(.pulse):not(.status-dot)) {
+  font-family: var(--epg-font-body);
+}
+body:not(.intro-open) .main { color: var(--epg-ink); }
+body:not(.intro-open) .main :where(p,span,small,li,dt,dd,figcaption,summary,legend,label,output) {
+  color: inherit;
+}
+body:not(.intro-open) .main :where(p,.muted,.map-note,.form-hint,.updated-stamp,.sidebar-bottom,
+  .integration-note,.integration-env,.integration-capabilities,.oauth-provider-card small) {
+  color: var(--epg-muted);
+}
+body:not(.intro-open) .main :where(h1,h2,h3,h4,h5,h6) {
+  color: var(--epg-ink);
+  font-family: var(--epg-font-display);
+  line-height: var(--epg-leading-tight);
+  letter-spacing: -.025em;
+}
+body:not(.intro-open) .main h1 { font-size: var(--epg-heading-1); font-weight: var(--epg-weight-heavy); }
+body:not(.intro-open) .main h2 { font-size: var(--epg-heading-2); font-weight: var(--epg-weight-heavy); }
+body:not(.intro-open) .main h3 { font-size: var(--epg-heading-3); font-weight: var(--epg-weight-bold); }
+body:not(.intro-open) .main h4,
+body:not(.intro-open) .main h5,
+body:not(.intro-open) .main h6 { font-size: var(--epg-heading-4); font-weight: var(--epg-weight-semibold); }
+body:not(.intro-open) .main :where(a:not(.btn):not(.nav-link)) { color: var(--epg-link); }
+body:not(.intro-open) .main :where(button,input,select,textarea) { font: inherit; }
+body:not(.intro-open) .main :where(.eyebrow,.record-meta,.feed-meta,.integration-status,.oauth-state) {
+  font-family: var(--epg-font-body);
+  font-weight: var(--epg-weight-bold);
+  letter-spacing: .045em;
+}
+body:not(.intro-open) .oauth-signin-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 16px;
+  color: var(--epg-accent-ink) !important;
+  background: linear-gradient(110deg,var(--epg-accent),color-mix(in srgb,var(--epg-accent) 70%,#28b9d5));
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 7px 18px color-mix(in srgb,var(--epg-accent) 20%,transparent);
+}
+body:not(.intro-open) .oauth-account-panel { scroll-margin-top: 100px; }
+body:not(.intro-open) .oauth-unlock-row {
+  display: grid;
+  grid-template-columns: minmax(170px,.7fr) minmax(220px,1.4fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+body:not(.intro-open) .oauth-unlock-row label { color: var(--epg-ink); font-weight: 750; }
+body:not(.intro-open) .oauth-provider-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+}
+body:not(.intro-open) .oauth-provider-card p { color: var(--epg-muted); line-height: 1.55; }
+body:not(.intro-open) .oauth-provider-action { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:16px; }
+body:not(.intro-open) .oauth-provider-card button:disabled { opacity:.52; cursor:not-allowed; transform:none; }
+body:not(.intro-open) .oauth-developer-link { display:inline-block; margin-top:8px; }
+@media (max-width:720px) {
+  body:not(.intro-open) .oauth-unlock-row { grid-template-columns:1fr; }
+  body:not(.intro-open) .oauth-unlock-row .btn { width:100%; }
+}
