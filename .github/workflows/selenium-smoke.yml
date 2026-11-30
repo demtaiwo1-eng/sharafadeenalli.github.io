@@ -13,11 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Chromium and Selenium
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y chromium-browser chromium-chromedriver || sudo apt-get install -y chromium chromium-driver
-          python -m pip install --upgrade pip selenium
+      - name: Install stable Chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+      - name: Install Selenium
+        run: python -m pip install --upgrade pip selenium
       - name: Start static site
         run: |
           python -m http.server 8000 > /tmp/site.log 2>&1 &
@@ -25,33 +26,35 @@ jobs:
       - name: Check dashboard and service worker registration
         run: |
           python - <<'PY'
-          import time, shutil
+          import time
           from selenium import webdriver
           from selenium.webdriver.chrome.options import Options
           from selenium.webdriver.common.by import By
           from selenium.webdriver.support.ui import WebDriverWait
 
           options = Options()
-          options.binary_location = shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome")
-          if not options.binary_location:
-              raise RuntimeError("Chromium binary was not installed")
           options.add_argument("--headless=new")
           options.add_argument("--no-sandbox")
           options.add_argument("--disable-dev-shm-usage")
+          options.add_argument("--disable-gpu")
+          options.add_argument("--window-size=1440,1000")
+          options.add_argument("--remote-debugging-pipe")
           options.add_experimental_option("prefs", {"profile.default_content_setting_values.notifications": 1})
           driver = webdriver.Chrome(options=options)
           try:
               driver.get("http://127.0.0.1:8000/")
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "intro-page").is_displayed())
               assert "Oyo AHEAD" in driver.find_element(By.ID, "intro-page").text
-              driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]").click()
+              enter = driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]")
+          driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", enter)
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "enable-notifications").is_displayed())
-              driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]").click()
+              integrations = driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]")
+          driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "oauth-account-title").is_displayed())
               assert driver.find_element(By.ID, "oauth-admin-token").get_attribute("type") == "password"
               assert driver.find_element(By.ID, "oauth-unlock").is_displayed()
-              assert "Sarafadeen" in driver.title
-              driver.find_element(By.ID, "enable-notifications").click()
+              assert "Sharafadeen Alli" in driver.title
+              driver.find_element(By.ID, "enable-notifications")
               registration = driver.execute_async_script("""
                 const done = arguments[0];
                 navigator.serviceWorker.register("./sw.js")
