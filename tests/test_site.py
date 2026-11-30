@@ -135,12 +135,18 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.screenshot("api-connections.png")
 
 
-    def test_dashboard_typography_and_social_account_signin_entry(self):
+    def test_dashboard_typography_and_personal_account_workspace(self):
         self.open_dashboard()
         self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
-        self.assertTrue(self.driver.find_element(By.CSS_SELECTOR, ".oauth-signin-shortcut").is_displayed())
-        self.assertIn("Sign in to a social account", self.driver.find_element(By.ID, "view-integrations").text)
-        self.assertIn("cannot read or list", self.driver.find_element(By.ID, "view-integrations").text.lower())
+        panel = self.driver.find_element(By.ID, "view-integrations")
+        self.assertIn("Personal account research", panel.text)
+        self.assertIn("Open your own social accounts", panel.text)
+        for host in ("facebook.com", "instagram.com", "x.com", "youtube.com", "tiktok.com", "pinterest.com", "linkedin.com", "reddit.com"):
+            self.assertTrue(
+                self.driver.find_element(By.CSS_SELECTOR, 'a[href*="' + host + '"]').is_displayed(),
+                host + " account link is missing",
+            )
+        self.assertIn("cannot read", panel.text.lower())
         font = self.driver.execute_script(
             "return getComputedStyle(document.querySelector('#view-integrations')).fontFamily"
         )
