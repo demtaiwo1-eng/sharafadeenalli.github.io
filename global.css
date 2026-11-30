@@ -89,3 +89,42 @@ body.intro-open #sidebar,body.intro-open .scrim,body.intro-open .main{display:no
 .intro-values h2{font-size:clamp(1.35rem,2.2vw,1.9rem);margin:8px 0}.intro-values p{margin:0;color:var(--epg-muted);line-height:1.65;font-size:.9rem}
 .intro-value-tags{display:flex;flex-wrap:wrap;gap:8px}.intro-value-tags span{padding:9px 12px;border:1px solid var(--epg-border);border-radius:999px;background:var(--epg-surface-soft);color:var(--epg-ink);font-weight:750;font-size:.84rem}
 @media(max-width:760px){.intro-values{grid-template-columns:1fr;padding:20px}}
+
+/* APC-inspired identity treatment for the introduction page. The flag colours follow the party's published flag description. */
+body.intro-open{--intro-green:#08783d;--intro-green-deep:#064d2a;--intro-blue:#34bce4;--intro-red:#d51f35;--intro-mist:#eaf8f0;--intro-sky:#e8f8ff;--intro-ink:#102b20}
+body.intro-open .intro-page{background:linear-gradient(180deg,#f0fbf4 0%,#ffffff 35%,#eff9ff 72%,#fff5f5 100%);color:var(--intro-ink)}
+body.intro-open .intro-nav{border-bottom:1px solid #c8e3d3;background:rgba(255,255,255,.88);backdrop-filter:blur(14px)}
+body.intro-open .intro-brand{color:var(--intro-green-deep)}
+body.intro-open .intro-mark{background:linear-gradient(140deg,var(--intro-green),var(--intro-blue));color:#fff;box-shadow:0 8px 22px #08783d30}
+.intro-party-identity{display:flex;align-items:center;gap:10px;margin-left:auto;margin-right:clamp(12px,3vw,42px);padding:7px 12px;border:1px solid #cfe5d7;border-radius:14px;background:#fff;box-shadow:0 5px 18px #174c2a10}
+.intro-party-flag{width:76px;height:48px;display:block;flex:0 0 auto;filter:drop-shadow(0 2px 3px #173c2920)}
+.intro-party-identity>span{display:grid;gap:2px;color:#075b31}.intro-party-identity b{font-size:.95rem;letter-spacing:.1em}.intro-party-identity small{font-size:.58rem;letter-spacing:.06em;color:#476557;white-space:nowrap}
+body.intro-open .intro-nav-actions>a,body.intro-open .intro-secondary,body.intro-open .intro-profile-card>a,body.intro-open .intro-person-card>a,body.intro-open .intro-manifesto-link{color:#08783d}
+body.intro-open .intro-enter{background:linear-gradient(105deg,#08783d 0%,#0b9850 58%,#34bce4 100%);color:#fff;box-shadow:0 8px 20px #08783d30;transition:transform .2s ease,box-shadow .2s ease}
+body.intro-open .intro-enter:hover{transform:translateY(-2px);box-shadow:0 12px 26px #08783d42}
+body.intro-open .intro-hero{position:relative;overflow:hidden;border:1px solid #b9dfc8;background:radial-gradient(circle at 92% 5%,#34bce433,transparent 30%),radial-gradient(circle at 5% 95%,#07833d20,transparent 34%),linear-gradient(125deg,#fff 0%,#f1fbf4 54%,#edf9ff 100%);box-shadow:0 22px 55px #0a62301a}
+body.intro-open .intro-hero:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#07833d 0 34%,#fff 34% 66%,#34bce4 66% 88%,#d51f35 88% 100%)}
+body.intro-open .intro-kicker{color:#08783d}
+body.intro-open .intro-hero h1{color:#103d27}
+body.intro-open .intro-lead{color:#355c48}
+body.intro-open .intro-profile-card{border:1px solid #c6e5d1;background:linear-gradient(150deg,#fff 0%,#f2fbf5 100%);box-shadow:0 15px 35px #0a623018}
+body.intro-open .intro-monogram{background:linear-gradient(135deg,#07833d 0 45%,#fff 45% 57%,#34bce4 57% 84%,#d51f35 84%);color:#064d2a;border:4px solid #fff;box-shadow:0 8px 22px #08783d25}
+body.intro-open .intro-values{border-color:#c8e4d2;background:linear-gradient(110deg,#eaf8ef,#fff 55%,#eaf8ff);box-shadow:0 12px 28px #0a623012}
+body.intro-open .intro-value-tags span{border-color:#c6e5d1;background:#fff;color:#075b31}
+body.intro-open .intro-timeline article,body.intro-open .intro-person-card{position:relative;overflow:hidden;border:1px solid #d5e8dc;background:#fff;box-shadow:0 12px 26px #164c2b0d}
+body.intro-open .intro-timeline article:before,body.intro-open .intro-person-card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:#07833d}
+body.intro-open .intro-timeline article:nth-child(2):before,body.intro-open .intro-team-grid article:nth-child(2):before{background:#34bce4}
+body.intro-open .intro-timeline article:nth-child(3):before,body.intro-open .intro-team-grid article:nth-child(3):before{background:#d51f35}
+body.intro-open .intro-timeline article>span{color:#07833d}
+body.intro-open .intro-team-note{background:linear-gradient(145deg,#fff7f7,#fff)}
+body.intro-open .intro-manifesto{border-color:#b9dfc8;background:linear-gradient(135deg,#eaf8ef 0%,#f4fbff 58%,#fff3f4 100%)}
+body.intro-open .intro-pillars article{border-color:#d4e8dc;background:#fff;box-shadow:0 6px 16px #164c2b0b}
+body.intro-open .intro-pillars article>b{background:linear-gradient(145deg,#07833d,#34bce4);color:#fff;box-shadow:0 5px 12px #08783d22}
+body.intro-open .intro-pillars article:nth-child(3n+2)>b{background:linear-gradient(145deg,#34bce4,#147eaa)}
+body.intro-open .intro-pillars article:nth-child(3n)>b{background:linear-gradient(145deg,#d51f35,#a80d2b)}
+body.intro-open .intro-dashboard-cta{border-color:#b9dfc8;background:linear-gradient(115deg,#e6f7ec 0%,#fff 46%,#e7f7ff 76%,#fff0f1 100%);box-shadow:0 16px 35px #0a623016}
+body.intro-open .intro-footer{border-color:#cfe5d7;color:#456552}
+body.intro-open .intro-nav-actions .intro-enter{background:linear-gradient(100deg,#08783d,#34bce4)}
+@media(max-width:900px){.intro-party-identity{margin-left:0;margin-right:0}}
+@media(max-width:620px){.intro-nav{gap:12px}.intro-party-identity{order:3}.intro-nav-actions{flex-wrap:wrap}.intro-party-flag{width:64px;height:41px}}
+@media(prefers-reduced-motion:reduce){body.intro-open .intro-enter{transition:none}}
