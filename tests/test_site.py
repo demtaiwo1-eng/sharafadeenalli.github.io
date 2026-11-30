@@ -77,6 +77,23 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.open_dashboard()
         self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
 
+    def test_dashboard_uses_shared_landing_theme_tokens(self):
+        self.open_dashboard()
+        stylesheets = self.driver.execute_script(
+            "return Array.from(document.styleSheets).map(s => s.href || '').join('\\n')"
+        )
+        self.assertIn("ephinta-global-theme-contract.css", stylesheets)
+        self.assertIn("dashboard-theme.css", stylesheets)
+        sidebar_bg = self.driver.execute_script(
+            "return getComputedStyle(document.querySelector('.sidebar')).backgroundColor"
+        )
+        metric_bg = self.driver.execute_script(
+            "return getComputedStyle(document.querySelector('.metric-card')).backgroundColor"
+        )
+        self.assertEqual("rgb(255, 255, 255)", sidebar_bg)
+        self.assertEqual("rgb(255, 255, 255)", metric_bg)
+        self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
+
     def test_theme_toggle_switches_and_persists(self):
         self.open_dashboard()
         toggle = self.driver.find_element(By.ID, "theme-toggle")
