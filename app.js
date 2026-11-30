@@ -302,4 +302,5 @@ function showIntroduction(){const intro=$("#intro-page");if(intro)intro.hidden=f
 document.querySelectorAll("[data-enter-dashboard]").forEach(button=>button.addEventListener("click",showDashboard));
 $("#return-intro")?.addEventListener("click",event=>{event.preventDefault();showIntroduction()});
 const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadIntegrations();loadOyoScope();monitorTimer=setInterval(loadHashtag,5000);
+window.__camptechAppReady=true;
 })();
