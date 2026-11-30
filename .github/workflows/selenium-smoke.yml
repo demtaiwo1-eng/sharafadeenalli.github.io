@@ -54,7 +54,7 @@ jobs:
               assert driver.find_element(By.ID, "oauth-admin-token").get_attribute("type") == "password"
               assert driver.find_element(By.ID, "oauth-unlock").is_displayed()
               assert "Sharafadeen Alli" in driver.title
-              driver.find_element(By.ID, "enable-notifications")
+              assert driver.find_element(By.ID, "enable-notifications").is_displayed()
               registration = driver.execute_async_script("""
                 const done = arguments[0];
                 navigator.serviceWorker.register("./sw.js")
