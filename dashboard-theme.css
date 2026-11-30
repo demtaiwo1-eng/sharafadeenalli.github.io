@@ -274,3 +274,24 @@ body:not(.intro-open) .oauth-developer-link { display:inline-block; margin-top:8
   body:not(.intro-open) .oauth-unlock-row { grid-template-columns:1fr; }
   body:not(.intro-open) .oauth-unlock-row .btn { width:100%; }
 }
+
+
+/* Clear, accessible OAuth readiness checklist */
+body:not(.intro-open) .oauth-readiness {
+  margin: 14px 0 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--epg-border);
+  border-radius: 14px;
+  background: var(--epg-surface);
+  color: var(--epg-ink);
+  line-height: 1.6;
+}
+body:not(.intro-open) .oauth-readiness > strong { display:block; margin-bottom:8px; color:var(--epg-ink); }
+body:not(.intro-open) .oauth-readiness ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:7px 18px; padding-left:0; margin:8px 0; list-style:none; }
+body:not(.intro-open) .oauth-readiness li { color:var(--epg-ink); }
+body:not(.intro-open) .oauth-check { display:inline-block; min-width:58px; font-size:.78rem; font-weight:800; }
+body:not(.intro-open) .oauth-check.ok { color:#16834b; }
+body:not(.intro-open) .oauth-check.missing { color:#b45309; }
+body:not(.intro-open) .oauth-readiness code { display:inline-block; max-width:100%; overflow-wrap:anywhere; padding:3px 7px; border-radius:6px; background:var(--epg-subtle); color:var(--epg-ink); }
+body:not(.intro-open) .oauth-setup-help { margin:10px 0 0; color:var(--epg-muted); font-size:.9rem; }
+body:not(.intro-open) .oauth-setup-help a { font-weight:750; }
