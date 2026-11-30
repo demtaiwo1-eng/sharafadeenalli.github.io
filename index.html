@@ -254,5 +254,30 @@
 <div class="section-heading"><div><span class="eyebrow">LOCAL DRAFTS</span><h2>Reports on this device</h2></div><button class="btn text-btn" id="clear-reports">Clear local drafts</button></div><div id="local-reports" class="record-list"></div>
 </section>
 <footer>Sarafadeen · Public activity monitoring · <a href="https://github.com/demtaiwo1-eng/sharafadeenalli.github.io">Website source</a></footer>
-</div></main><script src="config.js"></script><script src="app.js"></script>
+</div></main><script>
+/* Resilient dashboard entry: keep the landing-page CTA working even if a later
+   dashboard module fails during initialization. */
+document.addEventListener("click", function(event) {
+  const trigger = event.target.closest("[data-enter-dashboard]");
+  if (!trigger) return;
+  event.preventDefault();
+  document.body.classList.remove("intro-open");
+  const intro = document.getElementById("intro-page");
+  if (intro) intro.hidden = true;
+  document.querySelectorAll(".view").forEach(function(view) {
+    view.classList.toggle("active", view.id === "view-home");
+  });
+  document.querySelectorAll(".nav-link").forEach(function(link) {
+    link.classList.toggle("active", link.dataset.view === "home");
+  });
+  const crumb = document.getElementById("crumb-current");
+  if (crumb) crumb.textContent = "OVERVIEW";
+  const sidebar = document.getElementById("sidebar");
+  const scrim = document.getElementById("scrim");
+  if (sidebar) sidebar.classList.remove("open");
+  if (scrim) scrim.classList.remove("show");
+  if (location.hash !== "#dashboard") history.replaceState(null, "", "#dashboard");
+});
+</script>
+<script src="config.js"></script><script src="app.js"></script>
 </body></html>
