@@ -85,7 +85,13 @@ async function loadHashtag(){
   $("#monitor-updated").textContent=new Date(data.generatedAt||Date.now()).toLocaleTimeString();
   state.textContent="Monitor connected";$("#monitor-dot").classList.add("online");
   const platforms=data.platforms||[];
-  $("#platform-breakdown").innerHTML=platforms.length?platforms.map(x=>'<div class="platform-row"><span>'+esc(x.platform)+'</span><b>'+Number(x.count).toLocaleString()+'</b></div>').join(""):'<div class="empty-state">No qualifying posts have been ingested yet.</div>';
+  const platformTotal=platforms.reduce((n,x)=>n+Number(x.count||0),0);
+  const palette=["#0b6b37","#34bce4","#d51f35","#83c99d","#7b8ca8","#b9dff0","#d69b56"];
+  let angle=0;
+  const slices=platforms.map((x,i)=>{const value=Number(x.count||0),pct=platformTotal?value/platformTotal*100:0,start=angle;angle+=pct;return {name:x.platform,value,pct,color:palette[i%palette.length],start,end:angle};});
+  const donut=slices.length?"conic-gradient("+slices.map(x=>x.color+" "+x.start.toFixed(2)+"% "+x.end.toFixed(2)+"%").join(",")+")":"conic-gradient(#dbe4e8 0 100%)";
+  const recentShare=Number(data.total||0)?Math.min(100,Number(data.last24h||0)/Number(data.total||0)*100):0;
+  $("#platform-breakdown").innerHTML=platforms.length?'<div class="apc-chart-layout"><div class="apc-donut" style="--apc-donut:'+donut+'"><div class="apc-donut-hole"><strong>'+platformTotal.toLocaleString()+'</strong><span>POSTS</span></div></div><div class="apc-chart-legend">'+slices.map(x=>'<div class="apc-legend-row"><i style="background:'+x.color+'"></i><span>'+esc(x.name)+'</span><b>'+x.value.toLocaleString()+'</b><small>'+x.pct.toFixed(1)+'%</small></div>').join("")+'</div></div><div class="apc-recency"><div class="apc-recency-ring" style="--apc-progress:'+recentShare+'%"><span>'+Math.round(recentShare)+'%</span></div><div><b>Recent activity share</b><small>Posts from the last 24 hours as a share of all matching records</small></div></div>':'<div class="empty-state">No qualifying posts have been ingested yet.</div>';
   const hours=data.hourly||[], max=Math.max(1,...hours.map(x=>Number(x.count||0)));
   $("#activity-chart").innerHTML=hours.length?'<div class="chart-bars">'+hours.map(x=>'<div class="chart-column" title="'+esc(date(x.bucket))+': '+Number(x.count)+' posts"><span class="chart-value">'+Number(x.count||0)+'</span><div class="chart-bar" style="height:'+Math.max(3,Number(x.count||0)/max*100)+'%"></div><small>'+new Date(x.bucket).toLocaleTimeString([], {hour:"2-digit"})+'</small></div>').join("")+'</div>':'<div class="empty-state">No activity in the selected period.</div>';
   const posts=data.posts||[];
