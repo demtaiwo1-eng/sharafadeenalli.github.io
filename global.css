@@ -206,3 +206,21 @@ html{scroll-behavior:smooth;scroll-padding-top:78px}
 .intro-target-grid span{display:block;margin-top:7px;color:var(--epg-muted);font-size:.82rem;line-height:1.55}
 @media(max-width:850px){.intro-target-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.intro-target-grid{grid-template-columns:1fr}}
+
+
+/* Dashboard restoration guard: keep the original workspace layout and component
+   surfaces active whenever the introduction/landing page is not being shown. */
+body:not(.intro-open) #sidebar { display:flex; }
+body:not(.intro-open) .main { display:block; min-height:100vh; }
+body:not(.intro-open) .main .content { display:block; }
+body:not(.intro-open) .main .view { display:none; }
+body:not(.intro-open) .main .view.active { display:block; }
+body:not(.intro-open) .main .analytics-panel,
+body:not(.intro-open) .main .status-card,
+body:not(.intro-open) .main .form-panel,
+body:not(.intro-open) .main .search-panel,
+body:not(.intro-open) .main .record,
+body:not(.intro-open) .main .metric-card,
+body:not(.intro-open) .main .module-card {
+  box-sizing:border-box;
+}
