@@ -132,6 +132,10 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertTrue(self.driver.find_element(By.ID, "select-all-integrations").is_displayed())
         self.assertTrue(self.driver.find_element(By.ID, "clear-integrations").is_displayed())
         self.assertTrue(self.driver.find_element(By.ID, "refresh-integrations").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "oauth-readiness").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "oauth-admin-token").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "oauth-unlock").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "oauth-provider-grid").is_displayed())
         self.screenshot("api-connections.png")
 
 
