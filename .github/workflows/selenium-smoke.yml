@@ -56,6 +56,8 @@ jobs:
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "view-integrations").is_displayed())
               panel = driver.find_element(By.ID, "view-integrations")
               assert "Personal account research" in panel.text
+              for element_id in ("oauth-readiness", "oauth-admin-token", "oauth-unlock", "oauth-provider-grid"):
+                  assert panel.find_element(By.ID, element_id).is_displayed(), element_id + " missing"
               for host in ("facebook.com", "instagram.com", "x.com", "youtube.com", "tiktok.com", "pinterest.com", "linkedin.com", "reddit.com"):
                   assert panel.find_element(By.CSS_SELECTOR, 'a[href*="' + host + '"]').is_displayed(), host + " account link missing"
               assert "Sharafadeen Alli" in driver.title
