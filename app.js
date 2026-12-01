@@ -197,8 +197,8 @@ const oauthCollectorStatus={
  reddit:"Collector ready — permitted public search results and returned comment threads.",
  youtube:"Collector ready — public video search and available comments.",
  mastodon:"Collector ready — public tag timeline on the configured instance.",
- facebook:"OAuth can be stored, but automated Facebook Page collection is not yet implemented.",
- instagram:"OAuth can be stored, but automated Instagram media collection is not yet implemented.",
+ facebook:"Collector reads Oyo-relevant posts from Facebook Pages you administer and authorize; visitor posts and private profiles are not included.",
+ instagram:"Collector reads Oyo-relevant media captions from linked Instagram professional accounts; comments and private content are not included.",
  threads:"OAuth can be stored, but automated Threads collection is not yet implemented.",
  tiktok:"OAuth can be stored, but automated TikTok collection is not yet implemented.",
  linkedin:"Basic identity only; organisation and member-content collection is not implemented or approved."
