@@ -63,6 +63,14 @@ async function loadProviderCoverage(){
   }).join(""):'<div class="empty-state">No provider runs have been recorded yet. The first scheduled collection will populate this view.</div>';
  }catch(error){target.innerHTML='<div class="empty-state">Coverage status unavailable: '+esc(error.message)+'</div>';}
 }
+async function loadCollectedRecords(){
+ const target=$("#collected-feed"); if(!target)return;
+ try{
+  const data=await request("/v1/monitoring/collected?limit=30");
+  const items=data.items||[];
+  target.innerHTML=items.length?items.map(x=>'<article class="feed-post"><div class="feed-meta"><span>'+esc(x.platform||"public source")+'</span><span>'+esc(date(x.publishedAt))+'</span></div><p>'+esc(x.text||"No source excerpt supplied.")+'</p><div class="feed-bottom"><span>'+esc(x.authorHandle||"Publisher not supplied")+'</span>'+(x.sourceUrl?'<a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open original source ↗</a>':"")+'</div></article>').join(""):'<div class="empty-state">No public-source records have been collected yet. The feed will populate after a source returns real records.</div>';
+ }catch(error){target.innerHTML='<div class="empty-state">Collected source records unavailable: '+esc(error.message)+'</div>';}
+}
 async function loadKeywordInsights(){
  const status=$("#keyword-status"), tags=$("#discovered-hashtags"), words=$("#discovered-keywords");
  if(!status||!tags||!words)return;
@@ -298,7 +306,7 @@ applyTheme(savedTheme);
 themeToggle?.addEventListener("click",()=>applyTheme(document.documentElement.getAttribute("data-ephinta-theme")==="dark"?"light":"dark"));
 function navigate(view){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+view));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#crumb-current").textContent=view.toUpperCase();history.replaceState(null,"","#"+view);$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");if(view==="field")renderLocal();if(view==="integrations"){loadIntegrations();loadOAuthReadiness()}}
 document.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>loadDiscourseAnalytics(b.dataset.report)));
-$("#refresh-coverage")?.addEventListener("click",loadProviderCoverage);
+$("#refresh-coverage")?.addEventListener("click",loadProviderCoverage);$("#refresh-collected")?.addEventListener("click",loadCollectedRecords);
 $("#enable-notifications")?.addEventListener("click",()=>("Notification" in window && Notification.permission==="granted")?disableNotifications():enableNotifications());
 document.querySelectorAll("[data-view]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();navigate(a.dataset.view)}));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
 $("#menu-btn").addEventListener("click",()=>{$("#sidebar").classList.add("open");$("#scrim").classList.add("show")});$("#scrim").addEventListener("click",()=>{$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show")});
@@ -313,6 +321,6 @@ function showDashboard(){document.body.classList.remove("intro-open");const intr
 function showIntroduction(){const intro=$("#intro-page");if(intro)intro.hidden=false;document.body.classList.add("intro-open");history.replaceState(null,"","#intro");$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");}
 document.querySelectorAll("[data-enter-dashboard]").forEach(button=>button.addEventListener("click",showDashboard));
 $("#return-intro")?.addEventListener("click",event=>{event.preventDefault();showIntroduction()});
-const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadIntegrations();loadOyoScope();monitorTimer=setInterval(loadHashtag,5000);
+const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();monitorTimer=setInterval(loadHashtag,5000);
 window.__camptechAppReady=true;
 })();
