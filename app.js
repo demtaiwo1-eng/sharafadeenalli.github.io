@@ -207,7 +207,7 @@ function renderOAuthProviders(providers){
  const target=$("#oauth-provider-grid");if(!target)return;
  target.innerHTML=providers.map(p=>{
   const state=p.connected?'<span class="oauth-state connected">Connected</span>':p.configured?'<span class="oauth-state ready">Ready to sign in</span>':'<span class="oauth-state setup">Setup required</span>';
-  const action='<button class="btn primary" data-oauth-connect="'+esc(p.id)+'" type="button" '+(!p.configured?'disabled':'')+'>'+(p.connected?'Switch / add account':'Sign in / choose account')+'</button>'+(p.connected?'<button class="btn secondary" data-oauth-disconnect="'+esc(p.id)+'" type="button">Disconnect</button>':'');
+  const action='<button class="btn primary" data-oauth-connect="'+esc(p.id)+'" type="button" '+(!p.configured?'disabled':'')+'>'+(p.connected?'Re-authorise account':'Sign in / grant permission')+'</button>'+(p.connected?'<button class="btn secondary" data-oauth-disconnect="'+esc(p.id)+'" type="button">Disconnect</button>':'');
   return '<article class="oauth-provider-card"><div class="oauth-provider-top"><strong>'+esc(p.label)+'</strong>'+state+'</div><p>'+esc(p.note||"Official provider authorization")+'</p><small>Requested: '+esc((p.scopes||[]).join(", "))+'</small><small class="oauth-collector-status">'+esc(oauthCollectorStatus[p.id]||"Collector capability has not been verified.")+'</small>'+(p.developerUrl?'<a class="oauth-developer-link" href="'+esc(p.developerUrl)+'" target="_blank" rel="noopener noreferrer">Developer app setup ↗</a>':'')+'<div class="oauth-provider-action">'+action+'</div></article>';
  }).join("");
  target.querySelectorAll("[data-oauth-connect]").forEach(button=>button.addEventListener("click",async()=>{
@@ -219,7 +219,7 @@ function renderOAuthProviders(providers){
    else window.location.assign(result.authorizationUrl);
   }catch(error){
    if(authWindow&&!authWindow.closed)authWindow.close();
-   $("#oauth-status").textContent=error.message;button.disabled=false;button.textContent="Sign in / choose account";
+   $("#oauth-status").textContent=error.message;button.disabled=false;button.textContent="Sign in / grant permission";
   }
  }));
  target.querySelectorAll("[data-oauth-disconnect]").forEach(button=>button.addEventListener("click",async()=>{
