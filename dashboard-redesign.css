@@ -135,3 +135,38 @@ html[data-ephinta-theme="dark"] .oauth-collector-status{border-color:var(--monit
 @media(max-width:1100px){.oauth-provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.oauth-unlock-row{grid-template-columns:1fr 1fr}.oauth-settings-link{grid-column:1/-1;padding:0}}
 @media(max-width:900px){html[data-ephinta-theme="light"] .content{padding:25px 22px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){html[data-ephinta-theme="light"] .content{padding:19px 15px}.oauth-provider-grid{grid-template-columns:1fr}.oauth-unlock-row{grid-template-columns:1fr}.oauth-readiness ul{grid-template-columns:1fr}.oauth-settings-link{grid-column:auto;padding:4px 0}.metric-card{min-height:110px;padding:15px}.metric-card strong{font-size:30px}.analytics-panel{padding:16px}}
+
+
+/* Focused dashboard + analytics experience */
+.sidebar nav .nav-link:not([data-view="home"]):not([data-view="monitoring"]){display:none!important}
+.sidebar nav .nav-link[data-view="home"],
+.sidebar nav .nav-link[data-view="monitoring"]{display:flex!important}
+.sidebar nav .nav-link[data-view="home"]::before{content:"▦";margin-right:10px;font-size:15px}
+.sidebar nav .nav-link[data-view="monitoring"]::before{content:"⌁";margin-right:10px;font-size:17px}
+#view-home .notification-status,
+#view-home #enable-notifications,
+#view-home .geographic-grid,
+#view-home .monitor-footnote{display:none!important}
+#view-home .monitor-toolbar{margin-bottom:18px}
+#view-home .metric-grid{margin-top:18px}
+#view-home .analytics-grid{grid-template-columns:minmax(0,1.7fr) minmax(250px,.9fr)}
+#view-home .recent-panel{margin-top:16px}
+#view-monitoring .search-panel,
+#view-monitoring .keyword-insights-panel,
+#view-monitoring .provider-coverage,
+#view-monitoring > .recent-panel,
+#view-monitoring #monitor-results{display:none!important}
+#view-monitoring .discourse-analytics{margin-top:8px}
+#view-monitoring .analytics-report-tabs{gap:8px}
+#view-monitoring .analytics-report-tabs .btn{min-height:40px;padding:9px 13px}
+@media(max-width:900px){
+ #view-home .analytics-grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+ .sidebar nav .nav-link[data-view="home"],
+ .sidebar nav .nav-link[data-view="monitoring"]{min-height:46px}
+ #view-home .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-home .analytics-grid{grid-template-columns:1fr}
+ #view-monitoring .analytics-report-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-monitoring .analytics-report-tabs .btn{width:100%}
+}
