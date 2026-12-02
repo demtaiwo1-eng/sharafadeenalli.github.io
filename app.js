@@ -51,6 +51,29 @@ async function loadDiscourseAnalytics(type="issue_map"){
   document.querySelectorAll("[data-report]").forEach(b=>b.classList.toggle("primary",b.dataset.report===type));
  }catch(error){target.innerHTML='<div class="empty-state">Analytics unavailable: '+esc(error.message)+'</div>';}
 }
+async function loadPerformanceAnalytics(days=30){
+ const target=$("#analytics-report-content"); if(!target)return;
+ target.innerHTML='<div class="empty-state">Calculating post, hashtag and comment metrics…</div>';
+ try{
+  const data=await request("/v1/monitoring/performance?days="+encodeURIComponent(days));
+  const sample=data.sample||{}, metrics=data.metrics||{};
+  $("#analytics-period").textContent="Last "+Number(data.scope?.periodDays||days)+" days · "+Number(sample.posts||0).toLocaleString()+" posts · "+Number(sample.comments||0).toLocaleString()+" comments";
+  const kpis='<div class="analytics-kpis"><div><b>'+Number(sample.posts||0).toLocaleString()+'</b><span>Collected posts</span></div><div><b>'+Number(sample.comments||0).toLocaleString()+'</b><span>Stored comments</span></div><div><b>'+Number(metrics.commentsPerPost||0).toFixed(2)+'</b><span>Comments per post</span></div><div><b>'+Number(metrics.commentCoveragePct||0).toFixed(1)+'%</b><span>Posts with comments</span></div><div><b>'+Number(metrics.questionSharePct||0).toFixed(1)+'%</b><span>Comments with question markers</span></div></div>';
+  const tags=data.topHashtags||[];
+  const tagHtml=tags.length?'<div class="analytics-report-block"><h3>Hashtag discussion signals</h3><div class="analytics-bars">'+tags.slice(0,10).map(x=>'<div class="analytics-bar-row"><span>'+esc(x.hashtag)+'</span><div class="analytics-bar-track"><i style="width:'+Math.max(3,Math.round(Number(x.posts||0)/Math.max(1,...tags.map(y=>Number(y.posts||0)))*100))+'%"></i></div><b>'+Number(x.posts||0)+' posts</b><small>'+Number(x.comments||0)+' comments · '+(x.discussionVsBaselinePct==null?'baseline unavailable':Number(x.discussionVsBaselinePct)+'% of baseline')+(x.sampleReliable?'':' · small sample')+'</small></div>').join('')+'</div></div>':'<div class="analytics-report-block"><h3>Hashtag signals</h3><p>No hashtag-index records found in this period.</p></div>';
+  const themes=data.commentThemes||[];
+  const themeHtml=themes.length?'<div class="analytics-report-block"><h3>Common themes in comments</h3><div class="analytics-bars">'+themes.slice(0,8).map(x=>'<div class="analytics-bar-row"><span>'+esc(x.label)+'</span><div class="analytics-bar-track"><i style="width:'+Math.max(3,Math.round(Number(x.posts||0)/Math.max(1,...themes.map(y=>Number(y.posts||0)))*100))+'%"></i></div><b>'+Number(x.posts||0)+'</b></div>').join('')+'</div></div>':'<div class="analytics-report-block"><h3>Comment themes</h3><p>Not enough stored comments to classify themes.</p></div>';
+  const advice=data.recommendations||[];
+  const adviceHtml='<div class="analytics-report-block"><h3>Evidence-based advisory points</h3><ul>'+advice.map(x=>'<li><strong>'+esc(x.priority||'note').toUpperCase()+' · '+esc(x.title)+'</strong><br>'+esc(x.action)+'</li>').join('')+'</ul></div>';
+  const top=data.mostDiscussedPosts||[];
+  const postsHtml=top.length?'<div class="analytics-report-block"><h3>Most discussed collected posts</h3>'+top.slice(0,8).map(x=>'<article class="feed-post"><div class="feed-meta"><span>'+esc(x.platform||'source')+'</span><span>'+Number(x.comments||0)+' comments</span></div><p>'+esc(x.excerpt||'No excerpt available')+'</p><div class="feed-bottom"><span>'+esc(x.publishedAt?new Date(x.publishedAt).toLocaleDateString():'Date unavailable')+'</span>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open original source ↗</a>':'')+'</div></article>').join('')+'</div>':'';
+  const platforms=data.platformBreakdown||[];
+  const platformHtml=platforms.length?'<div class="analytics-report-block"><h3>Platform comparison</h3><div class="analytics-bars">'+platforms.map(x=>'<div class="analytics-bar-row"><span>'+esc(x.platform)+'</span><div class="analytics-bar-track"><i style="width:'+Math.max(3,Math.round(Number(x.posts||0)/Math.max(1,...platforms.map(y=>Number(y.posts||0)))*100))+'%"></i></div><b>'+Number(x.posts||0)+' posts</b><small>'+Number(x.comments||0)+' comments · '+Number(x.commentsPerPost||0).toFixed(2)+' per post</small></div>').join('')+'</div></div>':'';
+  const limits=data.limitations||[];
+  target.innerHTML=kpis+platformHtml+tagHtml+themeHtml+adviceHtml+postsHtml+'<div class="analytics-report-block"><h3>How to read these numbers</h3><p>'+esc((data.formulas||{}).hashtagDiscussionVsBaselinePct||'Hashtag comparison uses comments per tagged post against the overall sample baseline.')+'</p><ul>'+limits.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  document.querySelectorAll("[data-report]").forEach(b=>b.classList.toggle("primary",b.dataset.report==="performance"));
+ }catch(error){target.innerHTML='<div class="empty-state">Performance analytics unavailable: '+esc(error.message)+'</div>';}
+}
 async function loadProviderCoverage(){
  const target=$("#provider-coverage-grid"); if(!target)return;
  try{
@@ -311,7 +334,7 @@ try{savedTheme=localStorage.getItem("sarafadeen.theme")||"light"}catch{}
 applyTheme(savedTheme);
 themeToggle?.addEventListener("click",()=>applyTheme(document.documentElement.getAttribute("data-ephinta-theme")==="dark"?"light":"dark"));
 function navigate(view){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+view));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#crumb-current").textContent=view.toUpperCase();history.replaceState(null,"","#"+view);$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");if(view==="field")renderLocal();if(view==="integrations"){loadIntegrations();loadOAuthReadiness()}}
-document.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>loadDiscourseAnalytics(b.dataset.report)));
+document.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>b.dataset.report==="performance"?loadPerformanceAnalytics(30):loadDiscourseAnalytics(b.dataset.report)));
 $("#refresh-coverage")?.addEventListener("click",loadProviderCoverage);$("#refresh-collected")?.addEventListener("click",loadCollectedRecords);
 $("#enable-notifications")?.addEventListener("click",()=>("Notification" in window && Notification.permission==="granted")?disableNotifications():enableNotifications());
 document.querySelectorAll("[data-view]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();navigate(a.dataset.view)}));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
