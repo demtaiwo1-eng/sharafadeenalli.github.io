@@ -59,7 +59,13 @@ async function loadProviderCoverage(){
   target.innerHTML=providers.length?providers.map(p=>{
    const status=String(p.status||"unknown"), cls=status==="succeeded"?"good":status==="partial"?"warn":status==="rate_limited"?"warn":"bad";
    const date=p.lastFinishedAt?new Date(p.lastFinishedAt).toLocaleString():"Run pending";
-   return '<article class="coverage-card"><div class="coverage-card-head"><strong>'+esc(p.platform)+'</strong><span class="coverage-status '+cls+'">'+esc(status.replace("_"," "))+'</span></div><div class="coverage-stats"><span>'+Number(p.postsSeen||0)+' posts</span><span>'+Number(p.repliesSeen||0)+' replies</span><span>'+Number(p.errors||0)+' errors</span></div><small>Last checked: '+esc(date)+'</small></article>';
+   const d=p.diagnostics||{};
+   const fetched=p.platform==="facebook"?d.apiPostsReturned:p.platform==="instagram"?d.mediaReturned:null;
+   const matched=p.platform==="facebook"?d.postsMatchingOyo:p.platform==="instagram"?d.mediaMatchingOyo:null;
+   const access=p.platform==="facebook"?(d.pagesFound!=null?d.pagesFound+" Pages accessible":""):p.platform==="instagram"?(d.linkedInstagramAccounts!=null?d.linkedInstagramAccounts+" linked professional accounts":""):"";
+   const detail=fetched!=null?'<div class="coverage-detail"><span>'+Number(fetched)+' items fetched from provider</span><span>'+Number(matched||0)+' matched Oyo filters</span>'+(access?'<span>'+esc(access)+'</span>':'')+'</div>':"";
+   const note=status==="succeeded"&&fetched!=null&&Number(matched||0)===0?'<small class="coverage-note">Connection succeeded; no items in this batch matched the Oyo relevance rules.</small>':"";
+   return '<article class="coverage-card"><div class="coverage-card-head"><strong>'+esc(p.platform)+'</strong><span class="coverage-status '+cls+'">'+esc(status.replace("_"," "))+'</span></div><div class="coverage-stats"><span>'+Number(p.postsSeen||0)+' saved matches</span><span>'+Number(p.repliesSeen||0)+' replies</span><span>'+Number(p.errors||0)+' errors</span></div>'+detail+note+'<small>Last checked: '+esc(date)+'</small></article>';
   }).join(""):'<div class="empty-state">No provider runs have been recorded yet. The first scheduled collection will populate this view.</div>';
  }catch(error){target.innerHTML='<div class="empty-state">Coverage status unavailable: '+esc(error.message)+'</div>';}
 }
