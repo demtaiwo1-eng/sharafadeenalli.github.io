@@ -86,7 +86,7 @@ async function loadProviderCoverage(){
    const fetched=p.platform==="facebook"?d.apiPostsReturned:p.platform==="instagram"?d.mediaReturned:null;
    const matched=p.platform==="facebook"?d.postsMatchingOyo:p.platform==="instagram"?d.mediaMatchingOyo:null;
    const access=p.platform==="facebook"?(d.pagesFound!=null?d.pagesFound+" Pages accessible":""):p.platform==="instagram"?(d.linkedInstagramAccounts!=null?d.linkedInstagramAccounts+" linked professional accounts":""):"";
-   const commentAccess=["facebook","instagram"].includes(p.platform)?(d.commentPermissionReady?'<span>'+Number(d.commentsReturned||0)+' comments collected from '+Number(d.commentPostsChecked||0)+' posts</span>':'<span>Comment permissions missing: '+esc((d.missingCommentPermissions||[]).join(", ")||"check provider access")+'</span>'):"";
+   const commentAccess=["facebook","instagram"].includes(p.platform)?(d.commentPermissionReady?'<span>'+Number(d.commentsReturned||0)+' comments collected from '+Number(d.commentPostsChecked||0)+' posts · '+Number(d.commentFetchErrors||0)+' fetch errors</span>':'<span>Comment permissions missing: '+esc((d.missingCommentPermissions||[]).join(", ")||"check provider access")+'</span>'):"";
    const detail=fetched!=null?'<div class="coverage-detail"><span>'+Number(fetched)+' items fetched from provider</span><span>'+Number(matched||0)+' matched Oyo filters</span>'+(access?'<span>'+esc(access)+'</span>':'')+commentAccess+'</div>':"";
    const note=status==="succeeded"&&fetched!=null&&Number(matched||0)===0?'<small class="coverage-note">Connection succeeded; no items in this batch matched the Oyo relevance rules.</small>':"";
    return '<article class="coverage-card"><div class="coverage-card-head"><strong>'+esc(p.platform)+'</strong><span class="coverage-status '+cls+'">'+esc(status.replace("_"," "))+'</span></div><div class="coverage-stats"><span>'+Number(p.postsSeen||0)+' saved matches</span><span>'+Number(p.repliesSeen||0)+' replies</span><span>'+Number(p.errors||0)+' errors</span></div>'+detail+note+'<small>Last checked: '+esc(date)+'</small></article>';
@@ -227,8 +227,8 @@ const oauthCollectorStatus={
  reddit:"Collector ready — permitted public search results and returned comment threads.",
  youtube:"Collector ready — public video search and available comments.",
  mastodon:"Collector ready — public tag timeline on the configured instance.",
- facebook:"Collector reads Oyo-relevant posts from Facebook Pages you administer and authorize; visitor posts and private profiles are not included.",
- instagram:"Collector reads Oyo-relevant media captions from linked Instagram professional accounts; comments and private content are not included.",
+ facebook:"Collector reads Oyo-relevant posts from Pages you administer. Reading comments requires pages_read_engagement and pages_read_user_content; visitor posts and private profiles are not included.",
+ instagram:"Collector reads Oyo-relevant media captions from linked professional accounts. Reading comments requires instagram_manage_comments; private content is not collected.",
  threads:"OAuth can be stored, but automated Threads collection is not yet implemented.",
  tiktok:"OAuth can be stored, but automated TikTok collection is not yet implemented.",
  linkedin:"Basic identity only; organisation and member-content collection is not implemented or approved."
