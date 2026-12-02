@@ -249,3 +249,9 @@ html[data-ephinta-theme="light"] .sidebar nav .nav-link[data-view="home"],
 html[data-ephinta-theme="light"] .sidebar nav .nav-link[data-view="monitoring"]{font-weight:800;color:#315ff4}
 html[data-ephinta-theme="light"] .sidebar nav .nav-link[data-view="home"]{background:#eaf0ff}
 html[data-ephinta-theme="light"] .sidebar nav .nav-link[data-view="monitoring"]{background:#f4f6ff}
+
+/* Preserve the shared theme gradient on the primary KPI card */
+html[data-ephinta-theme="light"] .metric-card.metric-primary{
+ background:linear-gradient(135deg,#f0f4ff 0%,#ffffff 78%);
+ border-color:#dce5ff;
+}
