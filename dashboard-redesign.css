@@ -138,11 +138,6 @@ html[data-ephinta-theme="dark"] .oauth-collector-status{border-color:var(--monit
 
 
 /* Focused dashboard + analytics experience */
-.sidebar nav .nav-link:not([data-view="home"]):not([data-view="monitoring"]){display:none!important}
-.sidebar nav .nav-link[data-view="home"],
-.sidebar nav .nav-link[data-view="monitoring"]{display:flex!important}
-.sidebar nav .nav-link[data-view="home"]::before{content:"▦";margin-right:10px;font-size:15px}
-.sidebar nav .nav-link[data-view="monitoring"]::before{content:"⌁";margin-right:10px;font-size:17px}
 #view-home .notification-status,
 #view-home .geographic-grid,
 #view-home .monitor-footnote{display:none!important}
@@ -247,3 +242,10 @@ html[data-ephinta-theme="light"] .btn.secondary{background:#f2f5ff;border-color:
  html[data-ephinta-theme="light"] .metric-card strong{font-size:27px}
  html[data-ephinta-theme="light"] .analytics-grid{grid-template-columns:1fr}
 }
+
+/* Keep secondary workspace destinations available; Dashboard and Analytics stay visually primary */
+html[data-ephinta-theme="light"] .sidebar nav .nav-link{font-size:12px;min-height:39px;padding:9px 12px}
+html[data-ephinta-theme="light"] .sidebar nav .nav-link[data-view="home"],
+html[data-ephinta-theme="light"] .sidebar nav .nav-link[data-view="monitoring"]{font-weight:800;color:#315ff4}
+html[data-ephinta-theme="light"] .sidebar nav .nav-link[data-view="home"]{background:#eaf0ff}
+html[data-ephinta-theme="light"] .sidebar nav .nav-link[data-view="monitoring"]{background:#f4f6ff}
