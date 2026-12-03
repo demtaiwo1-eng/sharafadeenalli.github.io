@@ -51,13 +51,16 @@ async function loadDiscourseAnalytics(type="issue_map"){
   document.querySelectorAll("[data-report]").forEach(b=>b.classList.toggle("primary",b.dataset.report===type));
  }catch(error){target.innerHTML='<div class="empty-state">Analytics unavailable: '+esc(error.message)+'</div>';}
 }
-async function loadPerformanceAnalytics(days=30){
+async function loadPerformanceAnalytics(period="90"){
  const target=$("#analytics-report-content"); if(!target)return;
  target.innerHTML='<div class="empty-state">Calculating post, hashtag and comment metrics…</div>';
  try{
-  const data=await request("/v1/monitoring/performance?days="+encodeURIComponent(days));
+  const url=period==="all"?"/v1/monitoring/performance?period=all":"/v1/monitoring/performance?days="+encodeURIComponent(period);
+  const data=await request(url);
   const sample=data.sample||{}, metrics=data.metrics||{};
-  $("#analytics-period").textContent="Last "+Number(data.scope?.periodDays||days)+" days · "+Number(sample.posts||0).toLocaleString()+" posts · "+Number(sample.comments||0).toLocaleString()+" comments";
+  const periodLabel=data.scope?.periodLabel||(period==="all"?"All-time":"Last "+period+" days");
+  $("#analytics-period").textContent=periodLabel+" · "+Number(sample.posts||0).toLocaleString()+" posts · "+Number(sample.comments||0).toLocaleString()+" comments";
+  document.querySelectorAll("[data-performance-period]").forEach(b=>b.classList.toggle("primary",b.dataset.performancePeriod===period));
   const kpis='<div class="analytics-kpis"><div><b>'+Number(sample.posts||0).toLocaleString()+'</b><span>Collected posts</span></div><div><b>'+Number(sample.comments||0).toLocaleString()+'</b><span>Stored comments</span></div><div><b>'+Number(metrics.commentsPerPost||0).toFixed(2)+'</b><span>Comments per post</span></div><div><b>'+Number(metrics.commentCoveragePct||0).toFixed(1)+'%</b><span>Posts with comments</span></div><div><b>'+Number(metrics.questionSharePct||0).toFixed(1)+'%</b><span>Comments with question markers</span></div></div>';
   const tags=data.topHashtags||[];
   const tagHtml=tags.length?'<div class="analytics-report-block"><h3>Hashtag discussion signals</h3><div class="analytics-bars">'+tags.slice(0,10).map(x=>'<div class="analytics-bar-row"><span>'+esc(x.hashtag)+'</span><div class="analytics-bar-track"><i style="width:'+Math.max(3,Math.round(Number(x.posts||0)/Math.max(1,...tags.map(y=>Number(y.posts||0)))*100))+'%"></i></div><b>'+Number(x.posts||0)+' posts</b><small>'+Number(x.comments||0)+' comments · '+(x.discussionVsBaselinePct==null?'baseline unavailable':Number(x.discussionVsBaselinePct)+'% of baseline')+(x.sampleReliable?'':' · small sample')+'</small></div>').join('')+'</div></div>':'<div class="analytics-report-block"><h3>Hashtag signals</h3><p>No hashtag-index records found in this period.</p></div>';
@@ -88,7 +91,7 @@ async function loadProviderCoverage(){
    const access=p.platform==="facebook"?(d.pagesFound!=null?d.pagesFound+" Pages accessible":""):p.platform==="instagram"?(d.linkedInstagramAccounts!=null?d.linkedInstagramAccounts+" linked professional accounts":""):"";
    const youtubeAuth=d.youtubeAuthMode?'<span>Comment access method: '+esc(d.youtubeAuthMode==="api_key"?"public API key":"OAuth token")+(d.youtubeApiKeyAvailable?" (API key configured)":" (no API key configured)")+'</span>':"";
    const youtubeError=d.lastCommentError?'<span class="coverage-note">YouTube comment error: '+esc(d.lastCommentError.providerReason||d.lastCommentError.providerCode||"provider_error")+' · '+esc(d.lastCommentError.providerMessage||d.lastCommentError.message||"No provider message supplied")+(d.lastCommentError.recommendedAction?" · "+esc(d.lastCommentError.recommendedAction):"")+'</span>':"";
-   const commentAccess=p.platform==="youtube"?'<span>'+Number(d.commentsReturned||0)+' comments collected from '+Number(d.commentVideosChecked||0)+' videos · '+Number(d.commentFetchErrors||0)+' fetch errors</span>'+youtubeAuth+youtubeError:["facebook","instagram"].includes(p.platform)?(d.commentPermissionReady?'<span>'+Number(d.commentsReturned||0)+' comments collected from '+Number(d.commentPostsChecked||0)+' posts · '+Number(d.commentFetchErrors||0)+' fetch errors</span>':'<span>Comment permissions missing: '+esc((d.missingCommentPermissions||[]).join(", ")||"check provider access")+'</span>'):"";
+   const commentAccess=p.platform==="youtube"?'<span>'+Number(d.commentsReturned||0)+' comments collected from '+Number(d.commentVideosChecked||0)+' videos · '+Number(d.commentFetchErrors||0)+' fetch errors</span>'+youtubeAuth+youtubeError:["facebook","instagram"].includes(p.platform)?(d.commentPermissionReady?'<span>'+Number(d.commentsReturned||0)+' comments collected from '+Number(d.commentPostsChecked||0)+' posts · '+Number(d.commentFetchErrors||0)+' fetch errors</span>':'<span>Comment access blocked: '+esc((d.missingCommentPermissions||[]).join(", ")||"check provider access")+'</span>'+(d.commentAccessNextStep?'<small class="coverage-note">'+esc(d.commentAccessNextStep)+'</small>':'')):"";
    const detail=fetched!=null?'<div class="coverage-detail"><span>'+Number(fetched)+' items fetched from provider</span><span>'+Number(matched||0)+' matched Oyo filters</span>'+(access?'<span>'+esc(access)+'</span>':'')+commentAccess+'</div>':"";
    const note=status==="succeeded"&&fetched!=null&&Number(matched||0)===0?'<small class="coverage-note">Connection succeeded; no items in this batch matched the Oyo relevance rules.</small>':"";
    const providerNote=p.coverageNote?'<small class="coverage-note">'+esc(p.coverageNote.replace("provider_http_429","Provider rate limit or API quota reached; retry after the provider quota window resets."))+'</small>':"";
@@ -338,7 +341,8 @@ try{savedTheme=localStorage.getItem("sarafadeen.theme")||"light"}catch{}
 applyTheme(savedTheme);
 themeToggle?.addEventListener("click",()=>applyTheme(document.documentElement.getAttribute("data-ephinta-theme")==="dark"?"light":"dark"));
 function navigate(view){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+view));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#crumb-current").textContent=view.toUpperCase();history.replaceState(null,"","#"+view);$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");if(view==="field")renderLocal();if(view==="integrations"){loadIntegrations();loadOAuthReadiness()}}
-document.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>b.dataset.report==="performance"?loadPerformanceAnalytics(30):loadDiscourseAnalytics(b.dataset.report)));
+document.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>{const periodTabs=$("#performance-period-tabs");if(periodTabs)periodTabs.hidden=b.dataset.report!=="performance";if(b.dataset.report==="performance")loadPerformanceAnalytics("90");else loadDiscourseAnalytics(b.dataset.report)}));
+document.querySelectorAll("[data-performance-period]").forEach(b=>b.addEventListener("click",()=>loadPerformanceAnalytics(b.dataset.performancePeriod)));
 $("#refresh-coverage")?.addEventListener("click",loadProviderCoverage);$("#refresh-collected")?.addEventListener("click",loadCollectedRecords);
 $("#enable-notifications")?.addEventListener("click",()=>("Notification" in window && Notification.permission==="granted")?disableNotifications():enableNotifications());
 document.querySelectorAll("[data-view]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();navigate(a.dataset.view)}));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
