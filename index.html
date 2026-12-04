@@ -226,32 +226,21 @@
  <div class="page-heading"><div class="eyebrow">ADMINISTRATIVE WORKSPACE</div><h1>Editorial review & promotion tracking</h1><p>Review source records, verify evidence, select a post for compliance review and track a separately authorised 14-day promotion. This workspace does not create, target or launch ads.</p></div>
  <section class="analytics-panel presence-kpi-panel" aria-labelledby="presence-kpi-title">
   <div class="panel-head"><div><span class="eyebrow">EVIDENCE-BASED OPERATIONAL KPI</span><h2 id="presence-kpi-title">Public presence score</h2></div><button class="btn secondary" id="presence-kpi-refresh" type="button">Refresh score</button></div>
-  <p class="map-note">A 100-point, evidence-backed service and information-availability measure. The 75% line is a target threshold, not a marketing promise. Unmeasured, pending, rejected or expired evidence earns zero. This measures public information quality and availability—not political support, persuasion or audience response.</p>
+  <p class="map-note">A 100-point, evidence-backed service and information-availability measure. The 75% line is a target threshold, not a marketing promise. Only current automatic PASS results earn points; FAIL, unverified or expired evidence earns zero. This measures public information quality and availability—not political support, persuasion or audience response.</p>
   <div class="presence-kpi-unlock-row"><label for="presence-admin-token">Administrator key<input id="presence-admin-token" type="password" autocomplete="off" spellcheck="false" placeholder="Enter ADMIN_API_TOKEN"></label><button class="btn primary" id="presence-kpi-unlock" type="button">Unlock KPI audit</button><button class="btn secondary" id="presence-kpi-lock" type="button">Lock</button></div>
   <p id="presence-kpi-status" class="map-note" role="status" aria-live="polite">Locked. The administrator key is held in memory only.</p>
   <div id="presence-kpi-workspace" hidden>
    <div id="presence-kpi-score"><div class="empty-state">Loading score…</div></div>
-   <section class="presence-kpi-panel"><h3>Submit evidence for review</h3><p class="map-note">Use an accessible source URL, record the observed numerator and denominator, and explain exactly what was checked. New evidence stays pending until a human reviewer verifies or rejects it.</p>
-    <form id="presence-kpi-evidence-form" class="presence-kpi-form">
-     <label>Measurement criterion<select id="presence-criterion" name="criterionKey" required></select></label>
-     <label>Evidence type<select name="evidenceType"><option value="manual_audit">Manual audit</option><option value="system_check">System check</option><option value="platform_export">Platform export</option><option value="official_record">Official record</option></select></label>
-     <label>Numerator<input name="numerator" type="number" min="0" step="1" required value="1"></label>
-     <label>Denominator<input name="denominator" type="number" min="1" step="1" required value="1"></label>
-     <label>Evidence URL<input name="evidenceUrl" type="url" placeholder="https://..." required></label>
-     <label>What was checked? (minimum 20 characters)<input name="evidenceNotes" minlength="20" maxlength="3000" required placeholder="Describe the test, sample size, result and any limitations."></label>
-     <label>Observed date<input id="presence-observed-at" name="observedAt" type="date" required></label>
-     <label>Evidence valid until<input id="presence-valid-until" name="validUntil" type="date" required></label>
-     <label>Submitted by<input name="submittedBy" maxlength="120" value="CampTech operator"></label>
-     <button class="btn primary" type="submit">Submit evidence for human review</button>
-    </form>
-    <div class="presence-kpi-bridge">
-     <h4>Generate evidence from editorial review</h4>
-     <p class="map-note">Build a pending KPI submission from the complete rolling 30-day editorial sample. Counts are calculated by the API; the operator cannot type or select the numerator or denominator. A separate reviewer must still approve it.</p>
-     <label>Editorial evidence criterion<select id="presence-editorial-criterion"><option value="verified_public_updates">Verified public updates</option><option value="source_attribution">Source attribution and factual review</option><option value="public_activity_evidence">Public activity evidence</option></select></label>
-     <button class="btn secondary" id="presence-editorial-generate" type="button">Generate pending evidence</button>
-    </div>
+   <section class="presence-kpi-panel"><h3>Automatic pass/fail checks</h3>
+    <p class="map-note">Choose a rule and run it against the rolling 30-day collected public-post sample. The system records PASS or FAIL automatically; no KPI reviewer is involved. These checks measure source and text structure, not factual truth, project completion or public approval.</p>
+    <label>Automatic criterion<select id="presence-editorial-criterion">
+      <option value="verified_public_updates">Public updates with source URLs</option>
+      <option value="source_attribution">Public URL and substantive text</option>
+      <option value="public_activity_evidence">Subject-name and Oyo-context match</option>
+    </select></label>
+    <button class="btn primary" id="presence-editorial-generate" type="button">Run automatic check</button>
    </section>
-   <section class="presence-kpi-panel"><div class="panel-head"><div><h3>Evidence register and review queue</h3><p class="map-note">Every submission, verification and rejection is retained in the audit trail.</p></div></div><div id="presence-kpi-evidence-list" class="presence-kpi-evidence-list"><div class="empty-state">No evidence loaded.</div></div></section>
+   <section class="presence-kpi-panel"><div class="panel-head"><div><h3>Automatic evidence register</h3><p class="map-note">Every automatic PASS and FAIL result is retained in the append-only audit trail.</p></div></div><div id="presence-kpi-evidence-list" class="presence-kpi-evidence-list"><div class="empty-state">No evidence loaded.</div></div></section>
   </div>
  </section>
  <section class="analytics-panel editorial-unlock">
