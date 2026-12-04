@@ -169,7 +169,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertEqual([], self.driver.find_elements(By.CSS_SELECTOR, '#sidebar nav [data-view="integrations"]'))
         self.driver.execute_script("document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-integrations').classList.add('active');")
         panel = self.driver.find_element(By.ID, "view-integrations")
-        self.assertIn("APC · Sharafadeen Alli source access", panel.text)
+        self.assertIn("APC · SHARAFADEEN ALLI SOURCE ACCESS", panel.text)
         tools = panel.find_element(By.ID, "cc-platform-tools")
         self.click_safely(tools.find_element(By.TAG_NAME, "summary"))
         self.assertIn("Open your own social accounts", panel.text)
