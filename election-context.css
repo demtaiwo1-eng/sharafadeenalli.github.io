@@ -17,3 +17,5 @@
 @media(max-width:760px){.election-countdown-grid,.election-field-list{grid-template-columns:1fr}.election-context-panel{padding:15px}.election-context-panel .panel-head,.election-field-head{display:block}.election-field-head>a{display:inline-block;margin-top:10px}.election-days strong{font-size:36px}}
 html[data-ephinta-theme="dark"] .election-context-panel{background:var(--panel,#151e2d);color:var(--text,#f1f5f9)}
 html[data-ephinta-theme="dark"] .election-countdown-card,html[data-ephinta-theme="dark"] .election-actor-card{background:var(--surface,#1c293b)}
+
+.register-card{border-style:dashed}.election-actor-card h4{overflow-wrap:anywhere}.election-field-list{align-items:stretch}
