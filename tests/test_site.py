@@ -193,6 +193,13 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
 
 
+    def test_rapid_public_post_scanner_is_visible(self):
+        self.open_dashboard()
+        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
+        self.assertIn("Bluesky live search", panel.text)
+        self.assertTrue(panel.find_element(By.ID, "cc-live-search-state").is_displayed())
+        self.assertTrue(panel.find_element(By.ID, "cc-live-search-detail").is_displayed())
+
     def test_whatsapp_business_workspace_is_present_and_private(self):
         self.open_dashboard()
         panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
