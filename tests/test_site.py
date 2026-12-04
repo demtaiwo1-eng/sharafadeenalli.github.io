@@ -45,6 +45,18 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
 
 
+
+    def test_geographic_source_coverage_controls_are_present(self):
+        self.open_dashboard()
+        panel = self.driver.find_element(By.CLASS_NAME, "geo-evidence-panel")
+        panel_text = panel.get_attribute("textContent")
+        self.assertIn("Geographic source mentions", panel_text)
+        for label in ("33 LGAs", "14 Federal constituencies", "32 State constituencies", "3 Senatorial districts"):
+            self.assertIn(label, panel_text)
+        self.assertIsNotNone(self.driver.find_element(By.ID, "geo-evidence-list"))
+        self.assertIn("not voter counts", panel_text.lower())
+        self.screenshot("geographic-source-coverage.png")
+
     def test_official_oyo_2027_candidate_registers(self):
         panel = self.wait.until(EC.presence_of_element_located((By.ID, "election-context")))
         self.wait.until(lambda d: "ALLI SHARAF ADEEN ABIODUN" in d.find_element(By.ID, "election-field-list").text)

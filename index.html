@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827"><meta name="description" content="Independent Oyo State public information hub: published biography, Oyo AHEAD policy proposals, constituency record, press sources and public-discourse monitoring.">
 <title>Oyo Public Information & Monitoring | Sharafadeen Alli</title><link rel="stylesheet" href="ephinta-global-theme-contract.css"><link rel="stylesheet" href="global.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ephinta-runtime-contrast.css"><link rel="stylesheet" href="dashboard-theme.css"><link rel="stylesheet" href="dashboard-redesign.css">
-<link rel="stylesheet" href="client-command-centre.css"><link rel="stylesheet" href="editorial-console.css"><link rel="stylesheet" href="presence-kpi.css"><link rel="stylesheet" href="frontdoor-simplified.css"><link rel="stylesheet" href="election-context.css"></head>
+<link rel="stylesheet" href="client-command-centre.css"><link rel="stylesheet" href="editorial-console.css"><link rel="stylesheet" href="presence-kpi.css"><link rel="stylesheet" href="frontdoor-simplified.css"><link rel="stylesheet" href="election-context.css"><link rel="stylesheet" href="geography-coverage.css"></head>
 <body class="camptech-dashboard">
 <section class="intro-page" id="intro-page" aria-label="Introduction to Senator Sharafadeen Alli" hidden>
   <header class="intro-nav">
@@ -143,6 +143,17 @@
 <div class="analysis-modules" id="analysis-modules"><div class="empty-state">Loading analysis framework…</div></div>
 <p class="map-note">These are analysis capabilities in scope, not completed findings. Reports require ingested, sourced records and documented methods.</p></article>
 </div>
+<article class="analytics-panel geo-evidence-panel">
+<div class="panel-head"><div><span class="eyebrow">LOCAL SOURCE COVERAGE</span><h2>Geographic source mentions</h2><p>Shows how many collected records explicitly name each Oyo area.</p></div><span class="muted" id="geo-evidence-meta">Loading geographic evidence…</span></div>
+<div class="geo-scope-tabs" role="group" aria-label="Geographic area type">
+<button class="btn primary" type="button" data-geo-scope="lgas">33 LGAs</button>
+<button class="btn secondary" type="button" data-geo-scope="federalConstituencies">14 Federal constituencies</button>
+<button class="btn secondary" type="button" data-geo-scope="stateConstituencies">32 State constituencies</button>
+<button class="btn secondary" type="button" data-geo-scope="senatorialDistricts">3 Senatorial districts</button>
+</div>
+<div id="geo-evidence-list" class="geo-evidence-list"><div class="empty-state">Loading area-level source counts…</div></div>
+<p class="map-note" id="geo-evidence-method">These are explicit source mentions, not voter counts, support, sentiment, turnout, candidate performance or election success. A record may mention multiple areas.</p>
+</article>
 <article class="analytics-panel recent-panel"><div class="panel-head"><div><div class="eyebrow">LIVE FEED</div><h2>Latest matching posts</h2></div><div class="feed-actions"><span class="muted">Auto-refresh every 5 seconds</span><button class="btn secondary" id="refresh-monitor">Refresh now</button></div></div><div id="hashtag-feed" class="hashtag-feed"><div class="empty-state">Connecting to the activity feed…</div></div></article>
 <div class="monitor-footnote"><span class="status-dot" id="monitor-dot"></span><span id="monitor-footnote">Counts include unique public-source records matching full-name combinations, spelling variants or fuzzy first-name candidates. Close and partial matches may require human review. Coverage depends on provider search, public indexing, API limits and permissions.</span></div>
 </section>
