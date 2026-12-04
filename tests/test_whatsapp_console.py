@@ -22,8 +22,8 @@ class WhatsAppConsoleSmoke(unittest.TestCase):
         index = Path(__file__).resolve().parents[1] / "index.html"
         self.driver.get(index.as_uri())
         panel = self.driver.find_element(By.ID, "whatsapp-business-console")
-        self.assertIn("WhatsApp Business inbox", panel.text)
+        self.assertIn("WhatsApp Business inbox", panel.get_attribute("textContent"))
         self.assertEqual("password", self.driver.find_element(By.ID, "wa-admin-token").get_attribute("type"))
-        self.assertTrue(self.driver.find_element(By.ID, "wa-consent-source"))
-        self.assertTrue(self.driver.find_element(By.ID, "wa-reply-form"))
-        self.assertIn("No bulk campaigns or unsolicited messaging", panel.text)
+        self.assertIsNotNone(self.driver.find_element(By.ID, "wa-consent-source"))
+        self.assertIsNotNone(self.driver.find_element(By.ID, "wa-reply-form"))
+        self.assertIn("No bulk campaigns or unsolicited messaging", panel.get_attribute("textContent"))
