@@ -36,6 +36,17 @@
         <button class="btn secondary" type="button" id="cc-refresh">Refresh brief</button>
       </div>
       <div class="cc-kpis" id="cc-kpis"><div class="cc-loading">Preparing your monitoring brief…</div></div>
+      <section class="cc-whatsapp" aria-labelledby="cc-whatsapp-title">
+        <div class="cc-whatsapp-head"><div><span class="eyebrow">BUSINESS MESSAGING</span><h3 id="cc-whatsapp-title">CampTech WhatsApp Business</h3><p>One CampTech business account · inbound messages · delivery status · approved templates</p></div><span id="cc-whatsapp-status" class="cc-status">Checking connection…</span></div>
+        <div id="cc-whatsapp-readiness" class="cc-whatsapp-readiness">Checking Cloud API configuration…</div>
+        <details class="cc-whatsapp-admin"><summary>Open the private WhatsApp inbox</summary>
+          <p>Enter the server admin token only when you are authorised. It is kept in this page's memory and is not saved to browser storage.</p>
+          <label for="cc-whatsapp-token">CampTech admin API token</label>
+          <input id="cc-whatsapp-token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the private admin token">
+          <button type="button" class="btn secondary" id="cc-whatsapp-load">Load recent conversations</button>
+          <div id="cc-whatsapp-inbox" aria-live="polite"><p>Inbox is private and will load after admin authentication.</p></div>
+        </details>
+      </section>
       <div class="cc-advice-head"><h3>Recommended next steps</h3><span id="cc-generated">Waiting for live data</span></div>
       <div class="cc-recommendations" id="cc-recommendations"><div class="cc-loading">Checking evidence and source health…</div></div>
       <details class="cc-team-details" id="cc-team-details">
@@ -50,11 +61,43 @@
     const heading=$(".dashboard-heading",home);
     if(heading)heading.insertAdjacentElement("afterend",panel);else home.prepend(panel);
     $("#cc-refresh",panel).addEventListener("click",loadBrief);
+    $("#cc-whatsapp-load",panel).addEventListener("click",loadWhatsAppInbox);
+    loadWhatsAppStatus();
+    setInterval(loadWhatsAppStatus,30000);
+    setInterval(loadBrief,15000);
     panel.addEventListener("click",event=>{
       const link=event.target.closest("[data-go]");
       if(link){event.preventDefault();document.querySelector('[data-view="integrations"]')?.click();}
     });
     loadBrief();
+  }
+
+  async function loadWhatsAppStatus(){
+    const status=$("#cc-whatsapp-status"),target=$("#cc-whatsapp-readiness");
+    if(!status||!target)return;
+    try{
+      const data=await get("/v1/whatsapp/status");
+      const ready=Boolean(data.configured);
+      status.textContent=ready?"Cloud API configured":"Setup required";
+      status.className="cc-status "+(ready?"cc-status-succeeded":"cc-status-partial");
+      target.innerHTML='<p><strong>Phone number ID:</strong> '+(data.phoneNumberConfigured?"configured":"missing")+' · <strong>WABA ID:</strong> '+(data.businessAccountConfigured?"configured":"missing")+' · <strong>Access token:</strong> '+(data.accessTokenConfigured?"configured":"missing")+' · <strong>Webhook:</strong> '+(data.webhookConfigured?"configured":"missing")+'</p><p>Graph API '+esc(data.graphVersion||"")+' · Callback <code>'+esc(data.callbackUrl||"")+'</code></p><p>Inbound webhook storage is enabled when the additive database migration and Meta subscription are active. Outbound messages require recorded recipient opt-in; free-form replies also require an open 24-hour service window.</p>';
+    }catch(error){
+      status.textContent="Status unavailable";status.className="cc-status cc-status-failed";
+      target.textContent="WhatsApp readiness could not be checked: "+error.message;
+    }
+  }
+  async function loadWhatsAppInbox(){
+    const token=$("#cc-whatsapp-token")?.value||"",target=$("#cc-whatsapp-inbox");
+    if(!target)return;
+    if(!token){target.textContent="Enter the private admin API token to authenticate.";return;}
+    target.textContent="Loading private conversations…";
+    try{
+      const response=await fetch(API+"/v1/whatsapp/inbox?limit=40",{headers:{Accept:"application/json",Authorization:"Bearer "+token}});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||"Inbox request failed ("+response.status+")");
+      const rows=data.items||[];
+      target.innerHTML=rows.length?rows.map(row=>'<article class="cc-whatsapp-conversation"><div><strong>'+esc(row.profile_name||row.wa_id)+'</strong><small>'+esc(row.wa_id)+' · '+esc(row.delivery_status||"no message")+'</small></div><p>'+esc(row.text_body||("["+esc(row.message_type||"message")+"]"))+'</p><small>'+esc(row.message_at?new Date(row.message_at).toLocaleString():"Time unavailable")+' · '+(row.opted_in?"opt-in recorded":"no opt-in recorded")+'</small></article>').join(""):'<p>No WhatsApp conversations have arrived yet.</p>';
+    }catch(error){target.textContent="Could not load the private inbox: "+error.message;}
   }
   function recommendation(title,body,level="info"){
     return '<article class="cc-recommendation cc-'+level+'"><span class="cc-level">'+(level==="urgent"?"Needs attention":level==="watch"?"Watch":"Insight")+'</span><div><h4>'+esc(title)+'</h4><p>'+esc(body)+'</p></div></article>';
