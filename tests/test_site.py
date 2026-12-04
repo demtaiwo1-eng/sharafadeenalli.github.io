@@ -95,7 +95,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
             self.driver.find_element(By.TAG_NAME, "html").get_attribute("data-ephinta-theme"),
         )
         self.assertTrue(self.driver.find_element(By.ID, "intro-page").is_displayed())
-        self.assertFalse(self.driver.find_element(By.ID, "client-command-centre").is_displayed())
+        self.assertFalse(self.driver.find_elements(By.ID, "client-command-centre"))
         self.assertIn("Oyo AHEAD: seven pillars, one plan.", self.driver.find_element(By.ID, "intro-page").text)
         self.screenshot("homepage-light.png")
 
