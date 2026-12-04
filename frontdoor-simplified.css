@@ -1,0 +1,63 @@
+/* Compact public front door: make the monitoring dashboard the primary destination. */
+.compact-intro-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.compact-intro-nav a{font-size:.84rem;font-weight:700}
+.compact-intro-nav .intro-enter{margin-left:auto}
+.compact-intro-content{max-width:1160px}
+.compact-hero{padding:clamp(24px,5vw,62px) 0;align-items:stretch}
+.compact-hero .intro-hero-copy{max-width:690px}
+.compact-hero h1{max-width:680px}
+.compact-checkin-card{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.compact-checkin-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#e8f5ed;color:#087b3d;font-size:1.8rem;font-weight:900}
+.compact-checkin-card h2{margin:0;font-size:1.35rem}
+.compact-checkin-card p{margin:0;line-height:1.6}
+.compact-checkin-card ul{margin:2px 0 8px;padding-left:20px;display:grid;gap:7px;color:var(--intro-muted,#65736b);font-size:.88rem}
+.compact-checkin-card .intro-enter{align-self:flex-start}
+.compact-return-section,.compact-routes-section,.compact-sources-section{margin:24px 0;padding:clamp(20px,3vw,32px);border:1px solid var(--intro-line,#e1e9e3);border-radius:20px;background:var(--intro-card,#fff)}
+.compact-return-section .intro-section-heading,.compact-routes-section .intro-section-heading{max-width:760px;margin-bottom:18px}
+.compact-return-section .intro-section-heading h2,.compact-routes-section .intro-section-heading h2,.compact-sources-section h2{margin:7px 0;font-size:clamp(1.35rem,2.8vw,2rem);letter-spacing:-.025em}
+.compact-return-section .intro-section-heading p,.compact-routes-section .intro-section-heading p,.compact-sources-section p{line-height:1.65;color:var(--intro-muted,#65736b)}
+.compact-benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.compact-benefit-grid article{padding:18px;border:1px solid var(--intro-line,#e1e9e3);border-radius:15px;background:var(--intro-soft,#f8fbf8)}
+.compact-benefit-grid article>span{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#e8f5ed;color:#087b3d;font-size:.76rem;font-weight:900}
+.compact-benefit-grid h3{margin:12px 0 6px;font-size:1rem}
+.compact-benefit-grid p{margin:0;color:var(--intro-muted,#65736b);font-size:.88rem;line-height:1.6}
+.compact-refresh-note{margin:16px 0 0;padding:13px 15px;border-left:4px solid #07833d;border-radius:9px;background:var(--intro-soft,#f8fbf8);color:var(--intro-text,#24372b);font-size:.88rem;line-height:1.6}
+.compact-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.compact-route-grid a{display:grid;gap:6px;padding:17px;border:1px solid var(--intro-line,#e1e9e3);border-radius:14px;text-decoration:none;background:var(--intro-card,#fff);transition:transform .18s ease,border-color .18s ease}
+.compact-route-grid a:hover{transform:translateY(-2px);border-color:#07833d}
+.compact-route-grid b{color:var(--intro-text,#203629);font-size:.98rem}
+.compact-route-grid span{color:var(--intro-muted,#65736b);font-size:.84rem;line-height:1.5}
+.compact-sources-section{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+.compact-source-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.compact-source-links a{padding:11px 12px;border:1px solid var(--intro-line,#e1e9e3);border-radius:10px;text-decoration:none;font-size:.82rem;font-weight:750}
+.compact-source-links a:hover{border-color:#07833d;background:var(--intro-soft,#f8fbf8)}
+.compact-final-cta{margin:24px 0}
+.dashboard-return-note{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 20px;padding:18px 20px;border:1px solid #d9e9df;border-left:5px solid #07833d;border-radius:14px;background:linear-gradient(105deg,#f0f8f2,#f5fafc)}
+.dashboard-return-note>div:first-child{max-width:760px}
+.dashboard-return-note .eyebrow{display:block;color:#07833d;font-size:.68rem;font-weight:850;letter-spacing:.12em;margin-bottom:5px}
+.dashboard-return-note strong{display:block;color:#17432b;font-size:1.03rem}
+.dashboard-return-note p{margin:6px 0 0;color:#627469;font-size:.84rem;line-height:1.55}
+.dashboard-return-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dashboard-return-actions .btn{white-space:nowrap}
+html[data-ephinta-theme="dark"] .compact-return-section,
+html[data-ephinta-theme="dark"] .compact-routes-section,
+html[data-ephinta-theme="dark"] .compact-sources-section,
+html[data-ephinta-theme="dark"] .compact-benefit-grid article{background:#17271e;border-color:#2c4535;color:#e8f2eb}
+html[data-ephinta-theme="dark"] .compact-checkin-mark,
+html[data-ephinta-theme="dark"] .compact-benefit-grid article>span{background:#244b31;color:#9be0b0}
+html[data-ephinta-theme="dark"] .compact-checkin-card ul,
+html[data-ephinta-theme="dark"] .compact-benefit-grid p,
+html[data-ephinta-theme="dark"] .compact-return-section .intro-section-heading p,
+html[data-ephinta-theme="dark"] .compact-routes-section .intro-section-heading p,
+html[data-ephinta-theme="dark"] .compact-sources-section p{color:#a7b9ac}
+html[data-ephinta-theme="dark"] .compact-route-grid a,
+html[data-ephinta-theme="dark"] .compact-source-links a{background:#1b3023;border-color:#35503c}
+html[data-ephinta-theme="dark"] .compact-route-grid b{color:#e7f3e9}
+html[data-ephinta-theme="dark"] .compact-route-grid span{color:#a7b9ac}
+html[data-ephinta-theme="dark"] .compact-refresh-note{background:#1b3023;color:#dcebe0;border-left-color:#34bce4}
+html[data-ephinta-theme="dark"] .dashboard-return-note{background:linear-gradient(105deg,#1b3a29,#17303a);border-color:#2c4c38;border-left-color:#34bce4}
+html[data-ephinta-theme="dark"] .dashboard-return-note strong{color:#e7f3e9}
+html[data-ephinta-theme="dark"] .dashboard-return-note p{color:#b5c5ba}
+html[data-ephinta-theme="dark"] .dashboard-return-note .eyebrow{color:#80d2a0}
+@media(max-width:820px){.compact-hero{grid-template-columns:1fr}.compact-checkin-card{max-width:none}.compact-benefit-grid{grid-template-columns:1fr}.compact-sources-section{grid-template-columns:1fr}.dashboard-return-note{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.compact-intro-nav{gap:11px;padding:10px 14px}.compact-intro-nav a{font-size:.76rem}.compact-intro-nav .intro-enter{margin-left:0}.compact-route-grid,.compact-source-links{grid-template-columns:1fr}.compact-hero{padding:24px 0}.compact-return-section,.compact-routes-section,.compact-sources-section{padding:17px}.dashboard-return-note{padding:15px}.dashboard-return-actions{width:100%}.dashboard-return-actions .btn{flex:1}}
