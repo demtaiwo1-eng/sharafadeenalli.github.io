@@ -16,3 +16,5 @@
 .url-submission-item a{display:block;overflow-wrap:anywhere;font-size:.86rem}
 .url-submission-item p{margin:7px 0 0;color:var(--muted,#65736a);font-size:.86rem;line-height:1.5}
 @media(max-width:640px){.public-url-submission .url-submit-form button{width:100%}.url-submission-history-head{align-items:flex-start;flex-direction:column}}
+
+.feed-match-note{display:block;margin-top:7px;color:var(--muted,#65736a);font-size:.76rem;line-height:1.45}
