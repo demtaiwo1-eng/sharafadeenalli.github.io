@@ -41,6 +41,10 @@
         <span id="cc-live-search-state" class="cc-status">Starting</span>
       </section>
 <div class="cc-kpis" id="cc-kpis"><div class="cc-loading">Preparing your monitoring brief…</div></div>
+<section class="cc-recent-feed" aria-labelledby="cc-recent-title">
+        <div class="cc-section-head"><div><span class="eyebrow">LATEST MATCHES</span><h3 id="cc-recent-title">Recently collected posts</h3><p id="cc-feed-updated">Waiting for the latest public records…</p></div><span class="cc-feed-live"><i></i> Auto refresh · 5 sec</span></div>
+        <div id="cc-recent-posts" class="cc-recent-posts"><div class="cc-loading">Loading recent public posts…</div></div>
+      </section>
       <section class="cc-whatsapp" aria-labelledby="cc-whatsapp-title">
         <div class="cc-whatsapp-head"><div><span class="eyebrow">BUSINESS MESSAGING</span><h3 id="cc-whatsapp-title">CampTech WhatsApp Business</h3><p>One CampTech business account · inbound messages · delivery status · approved templates</p></div><span id="cc-whatsapp-status" class="cc-status">Checking connection…</span></div>
         <div id="cc-whatsapp-readiness" class="cc-whatsapp-readiness">Checking Cloud API configuration…</div>
@@ -69,7 +73,9 @@
     $("#cc-whatsapp-load",panel).addEventListener("click",loadWhatsAppInbox);
     loadWhatsAppStatus();
     loadLiveSearchStatus();
+    loadRecentPosts();
     setInterval(loadLiveSearchStatus,5000);
+    setInterval(loadRecentPosts,5000);
     setInterval(loadWhatsAppStatus,30000);
     setInterval(loadBrief,15000);
     panel.addEventListener("click",event=>{
@@ -90,6 +96,24 @@
       state.className="cc-status "+(data.status==="succeeded"?"cc-status-succeeded":data.status==="rate_limited"?"cc-status-partial":"cc-status-failed");
       detail.textContent=(data.lastCheckedAt?"Last scan "+new Date(data.lastCheckedAt).toLocaleTimeString():"Waiting for scan")+" · "+number(data.postsReturned)+" matching results · "+number(data.newPosts)+" new records"+(data.retryAfterMs? " · backoff "+Math.ceil(data.retryAfterMs/1000)+"s":"");
     }catch(error){state.textContent="Unavailable";state.className="cc-status cc-status-failed";detail.textContent=error.message;}
+  }
+  async function loadRecentPosts(){
+    const target=$("#cc-recent-posts"),stamp=$("#cc-feed-updated");
+    if(!target)return;
+    try{
+      const data=await get("/v1/monitoring/collected?limit=8");
+      const rows=data.items||[];
+      target.innerHTML=rows.length?rows.map(row=>{
+        const source=String(row.platform||"public source").replaceAll("_"," ");
+        const excerpt=String(row.text||"").trim();
+        const url=row.sourceUrl&&/^https?:\\/\\//i.test(row.sourceUrl)?row.sourceUrl:"";
+        return '<article class="cc-post-card"><div class="cc-post-meta"><span>'+esc(source)+'</span><time>'+esc(row.publishedAt?new Date(row.publishedAt).toLocaleString():"Date unavailable")+'</time></div><p>'+esc(excerpt.length>420?excerpt.slice(0,417)+"…":excerpt)+'</p><div class="cc-post-foot"><span>'+esc(row.authorHandle||"Public post")+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View original ↗</a>':"")+'</div></article>';
+      }).join(""):'<div class="cc-empty-feed">No matching public posts have been collected yet. The feed will populate as authorised sources return records.</div>';
+      if(stamp)stamp.textContent="Updated "+new Date(data.generatedAt||Date.now()).toLocaleTimeString()+" · "+number(rows.length)+" shown";
+    }catch(error){
+      target.innerHTML='<div class="cc-empty-feed">Recent posts are temporarily unavailable: '+esc(error.message)+'</div>';
+      if(stamp)stamp.textContent="Feed unavailable";
+    }
   }
   async function loadWhatsAppStatus(){
     const status=$("#cc-whatsapp-status"),target=$("#cc-whatsapp-readiness");
