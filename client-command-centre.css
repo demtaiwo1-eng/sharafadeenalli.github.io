@@ -64,3 +64,89 @@ html[data-ephinta-theme="dark"] .cc-insights h4{color:var(--text,#eef5f0)}
 .cc-live-search>div{display:grid;gap:.2rem}
 .cc-live-search strong{font-size:.95rem}
 .cc-live-search small{color:var(--muted,#667782);font-size:.8rem}
+
+
+/* CampTech Oyo focused dashboard refresh */
+.intro-page[hidden]{display:none!important}
+body.camptech-dashboard{background:#f3f6fa;color:#17243a}
+body.camptech-dashboard .sidebar{background:linear-gradient(180deg,#10243b 0%,#142f4a 100%);border-right:0;color:#edf5ff}
+body.camptech-dashboard .brand{color:#fff;letter-spacing:.04em}
+body.camptech-dashboard .brand-mark{background:linear-gradient(145deg,#28c6a5,#1685a5);box-shadow:0 8px 20px rgba(27,190,165,.2)}
+body.camptech-dashboard .nav-link{color:#c4d4e5;border-radius:10px;margin:3px 10px;padding:11px 13px}
+body.camptech-dashboard .nav-link.active,body.camptech-dashboard .nav-link:hover{background:rgba(255,255,255,.12);color:#fff}
+body.camptech-dashboard .sidebar-bottom{color:#c4d4e5}
+body.camptech-dashboard .main{background:#f3f6fa}
+body.camptech-dashboard .topbar{background:rgba(255,255,255,.92);border-bottom:1px solid #e3eaf2;backdrop-filter:blur(14px)}
+body.camptech-dashboard .crumb{color:#71839a;font-weight:800;letter-spacing:.13em}
+body.camptech-dashboard .top-title{color:#142b43;font-weight:700}
+body.camptech-dashboard .content{max-width:1500px}
+body.camptech-dashboard #view-home>.dashboard-heading{align-items:center;margin-bottom:18px}
+body.camptech-dashboard #view-home>.dashboard-heading h1{font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.045em;color:#132c46}
+body.camptech-dashboard #view-home>.dashboard-heading p{color:#62758b}
+body.camptech-dashboard #view-home>.monitor-toolbar,
+body.camptech-dashboard #view-home>.metric-grid,
+body.camptech-dashboard #view-home>.analytics-grid{display:none!important}
+body.camptech-dashboard .client-command-centre{padding:clamp(16px,2vw,28px);border:1px solid #e3eaf2;border-radius:22px;background:#fff;box-shadow:0 16px 48px rgba(24,48,78,.07)}
+body.camptech-dashboard .cc-heading{align-items:center;padding:4px 2px 18px;border-bottom:1px solid #edf1f6}
+body.camptech-dashboard .cc-heading .eyebrow,
+body.camptech-dashboard .cc-section-head .eyebrow{color:#138d83;letter-spacing:.13em;font-weight:800}
+body.camptech-dashboard .cc-heading h2{font-size:clamp(1.25rem,2vw,1.65rem);color:#142d46}
+body.camptech-dashboard .cc-heading p{margin:0;color:#687b90}
+body.camptech-dashboard .cc-heading .btn{background:#142f4a;color:#fff;border:0;border-radius:10px;padding:11px 17px}
+body.camptech-dashboard .cc-live-search{border:1px solid #d8eee9;background:linear-gradient(105deg,#effaf7,#f3f8fc);border-radius:14px}
+body.camptech-dashboard .cc-live-search strong{color:#163a4c}
+body.camptech-dashboard .cc-status{padding:5px 9px;border-radius:999px;background:#e8f5ef}
+body.camptech-dashboard .cc-kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0 22px}
+body.camptech-dashboard .cc-kpi{border:1px solid #e5ecf3;background:#f8fafc;border-radius:15px;padding:16px}
+body.camptech-dashboard .cc-kpi span{font-weight:700;color:#63758b}
+body.camptech-dashboard .cc-kpi strong{font-size:clamp(1.35rem,2vw,1.85rem);color:#173a56}
+body.camptech-dashboard .cc-kpi small{color:#8291a3}
+body.camptech-dashboard .cc-whatsapp{margin:18px 0 22px;padding:18px;border:1px solid #d9e9e5;border-radius:17px;background:linear-gradient(110deg,#f3fbf8,#f8fbfd)}
+body.camptech-dashboard .cc-whatsapp-head h3{font-size:1.2rem;color:#163b4a}
+body.camptech-dashboard .cc-whatsapp-readiness{background:#fff;border:1px solid #e4efec;border-radius:12px;color:#52697a}
+body.camptech-dashboard .cc-whatsapp-admin summary{color:#166d63}
+body.camptech-dashboard .cc-advice-head h3{font-size:1.1rem;color:#18354f}
+body.camptech-dashboard .cc-recommendation{background:#fbfcfe;border-color:#e5ebf2;border-radius:14px}
+body.camptech-dashboard .cc-recommendation h4{color:#1c3852}
+body.camptech-dashboard .cc-recommendation p{color:#62758a}
+.cc-recent-feed{margin:22px 0;padding:18px;border:1px solid #e3eaf2;border-radius:17px;background:#fff}
+.cc-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cc-section-head h3{margin:3px 0;color:#17334e;font-size:1.12rem}
+.cc-section-head p{margin:3px 0;color:#7b8da1;font-size:.8rem}
+.cc-feed-live{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:#eaf7f3;color:#177d70;font-size:.73rem;font-weight:800}
+.cc-feed-live i{width:7px;height:7px;border-radius:50%;background:#1eaa87;box-shadow:0 0 0 4px rgba(30,170,135,.12)}
+.cc-recent-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cc-post-card{min-width:0;padding:14px;border:1px solid #e8edf3;border-radius:13px;background:#fbfcfe}
+.cc-post-meta,.cc-post-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cc-post-meta span{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:#148579}
+.cc-post-meta time,.cc-post-foot{font-size:.74rem;color:#8492a3}
+.cc-post-card p{margin:10px 0 12px;color:#30485f;font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}
+.cc-post-foot a{color:#087f79;font-weight:800;text-decoration:none}
+.cc-post-foot a:hover{text-decoration:underline}
+.cc-empty-feed{padding:20px;border:1px dashed #dce5ee;border-radius:12px;color:#718398;background:#f8fafc;font-size:.88rem}
+body.camptech-dashboard .cc-team-details{border-color:#e5ebf2}
+body.camptech-dashboard .cc-team-details>summary{color:#526a80}
+body.camptech-dashboard .cc-privacy-note{font-size:.78rem}
+body.camptech-dashboard .theme-toggle{border:1px solid #e2eaf1;border-radius:10px}
+body.camptech-dashboard .top-link{color:#688096;font-size:.78rem;font-weight:700}
+html[data-ephinta-theme="dark"] body.camptech-dashboard,
+html[data-ephinta-theme="dark"] body.camptech-dashboard .main{background:#0d1724;color:#e9f1fa}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .topbar{background:#111f30;border-color:#26374b}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .top-title,
+html[data-ephinta-theme="dark"] body.camptech-dashboard #view-home>.dashboard-heading h1{color:#eef5fc}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .client-command-centre,
+html[data-ephinta-theme="dark"] .cc-recent-feed{background:#142235;border-color:#293c52;color:#eaf2fb}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .cc-heading h2,
+html[data-ephinta-theme="dark"] .cc-section-head h3,
+html[data-ephinta-theme="dark"] body.camptech-dashboard .cc-advice-head h3{color:#edf5fc}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .cc-kpi,
+html[data-ephinta-theme="dark"] .cc-post-card{background:#192a3f;border-color:#2b4058}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .cc-kpi strong,
+html[data-ephinta-theme="dark"] .cc-post-card p{color:#e1ebf6}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .cc-whatsapp{background:#152d32;border-color:#27514f}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .cc-whatsapp-readiness{background:#172c37;border-color:#2c4655;color:#d4e2ed}
+html[data-ephinta-theme="dark"] .cc-empty-feed{background:#192a3f;border-color:#344960;color:#b9c9d9}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .cc-recommendation{background:#192a3f;border-color:#2b4058}
+@media(max-width:1100px){body.camptech-dashboard .cc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.cc-recent-posts{grid-template-columns:1fr}.cc-recent-feed{padding:14px}body.camptech-dashboard .cc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){body.camptech-dashboard #view-home>.dashboard-heading{display:block}.cc-section-head{align-items:flex-start}.cc-post-foot{align-items:flex-start}}

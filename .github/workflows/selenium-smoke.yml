@@ -47,12 +47,11 @@ jobs:
           driver = webdriver.Chrome(options=options)
           try:
               driver.get("http://127.0.0.1:8000/")
-              WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "intro-page").is_displayed())
-              assert "Oyo AHEAD" in driver.find_element(By.ID, "intro-page").text
-              enter = driver.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]")
-              driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", enter)
-              WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "enable-notifications").is_displayed())
-              assert driver.find_element(By.ID, "enable-notifications").is_displayed()
+              WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "client-command-centre").is_displayed())
+              panel = driver.find_element(By.ID, "client-command-centre")
+              assert "CampTech WhatsApp Business" in panel.text
+              assert panel.find_element(By.ID, "cc-recent-posts").is_displayed()
+              assert panel.find_element(By.ID, "cc-live-search-state").is_displayed()
               integrations = driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]")
               driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "view-integrations").is_displayed())
@@ -71,7 +70,7 @@ jobs:
                   .then(() => done(true)).catch(() => done(false));
               """)
               assert registration, "Service worker was not registered"
-              print("Dashboard navigation, personal account links, and notification service worker loaded.")
+              print("CampTech dashboard-first layout, WhatsApp workspace, live feed, account settings and service worker loaded.")
           finally:
               driver.quit()
           PY
