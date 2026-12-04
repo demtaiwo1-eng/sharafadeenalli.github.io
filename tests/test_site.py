@@ -200,7 +200,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertIn("CampTech WhatsApp Business", whatsapp.text)
         details = whatsapp.find_element(By.CSS_SELECTOR, "details.cc-whatsapp-admin")
         self.assertFalse(details.get_attribute("open"))
-        self.assertTrue(details.find_element(By.ID, "cc-whatsapp-token").get_attribute("type") == "password")
+        self.assertEqual("password", details.find_element(By.ID, "cc-whatsapp-token").get_attribute("type"))
+        self.click_safely(details.find_element(By.TAG_NAME, "summary"))
         self.assertTrue(details.find_element(By.ID, "cc-whatsapp-load").is_displayed())
 
 if __name__ == "__main__":
