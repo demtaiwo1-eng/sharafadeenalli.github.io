@@ -129,6 +129,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.open_dashboard()
         self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
         self.assertTrue(self.driver.find_element(By.ID, "view-integrations").is_displayed())
+        tools = self.driver.find_element(By.ID, "cc-platform-tools")
+        self.click_safely(tools.find_element(By.TAG_NAME, "summary"))
         self.assertTrue(self.driver.find_element(By.ID, "select-all-integrations").is_displayed())
         self.assertTrue(self.driver.find_element(By.ID, "clear-integrations").is_displayed())
         self.assertTrue(self.driver.find_element(By.ID, "refresh-integrations").is_displayed())
@@ -144,6 +146,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
         panel = self.driver.find_element(By.ID, "view-integrations")
         self.assertIn("Personal account research", panel.text)
+        tools = panel.find_element(By.ID, "cc-platform-tools")
+        self.click_safely(tools.find_element(By.TAG_NAME, "summary"))
         self.assertIn("Open your own social accounts", panel.text)
         for host in ("facebook.com", "instagram.com", "x.com", "youtube.com", "tiktok.com", "pinterest.com", "linkedin.com", "reddit.com"):
             self.assertTrue(
