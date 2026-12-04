@@ -385,54 +385,7 @@ function showDashboard(){document.body.classList.remove("intro-open");const intr
 function showIntroduction(){const intro=$("#intro-page");if(intro)intro.hidden=false;document.body.classList.add("intro-open");history.replaceState(null,"","#intro");$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");}
 document.querySelectorAll("[data-enter-dashboard]").forEach(button=>button.addEventListener("click",showDashboard));
 $("#return-intro")?.addEventListener("click",event=>{event.preventDefault();showIntroduction()});
-const ELECTION_FIELD_URL="./election-field.json";
-const ELECTION_CALENDAR=[
- {id:"national",label:"Presidential & National Assembly",campaignStart:"2026-08-19T00:00:00+01:00",campaignEnd:"2027-01-14T23:59:59+01:00",election:"2027-01-16T08:00:00+01:00",office:"National contests"},
- {id:"state",label:"Governorship & State House of Assembly",campaignStart:"2026-09-09T00:00:00+01:00",campaignEnd:"2027-02-04T23:59:59+01:00",election:"2027-02-06T08:00:00+01:00",office:"State contests"}
-];
-let electionActors=[];
-function daysUntil(value){return Math.max(0,Math.ceil((new Date(value).getTime()-Date.now())/86400000));}
-function electionDate(value){return new Date(value).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric",timeZone:"Africa/Lagos"});}
-function renderElectionCalendar(){
- const target=$("#election-countdowns"); if(!target)return;
- target.innerHTML=ELECTION_CALENDAR.map(item=>{
-  const start=new Date(item.campaignStart),end=new Date(item.campaignEnd),now=new Date();
-  const campaign=now<start?"Campaign opens in "+daysUntil(item.campaignStart)+" days":now<=end?"Campaign period is underway":"Campaign period closed";
-  const days=daysUntil(item.election);
-  return '<article class="election-countdown-card"><span class="eyebrow">'+esc(item.office)+'</span><h3>'+esc(item.label)+'</h3><div class="election-days"><strong>'+days+'</strong><span>days to election</span></div><p><b>Election day:</b> '+esc(electionDate(item.election))+'</p><p><b>Campaign:</b> '+esc(campaign)+'</p><p><b>Campaign closes:</b> '+esc(electionDate(item.campaignEnd))+'</p><a href="https://www.inecnigeria.org/" target="_blank" rel="noopener noreferrer">Check INEC calendar ↗</a></article>';
- }).join("");
-}
-function renderElectionField(){
- const target=$("#election-field-list");if(!target)return;
- const office=$("#election-office-filter")?.value||"all",party=$("#election-party-filter")?.value||"all";
- const rows=electionActors.filter(x=>(office==="all"||x.office===office)&&(party==="all"||x.party===party));
- const primary=rows.find(x=>x.name==="ALLI SHARAF ADEEN ABIODUN");
- const orderedRows=primary?[primary,...rows.filter(x=>x!==primary)]:rows;
- const registers=Array.isArray(window.__electionRegisters)?window.__electionRegisters:[];
- const candidateHtml=orderedRows.map(x=>{
-  const isPrimary=x.name==="ALLI SHARAF ADEEN ABIODUN";
-  return '<article class="election-actor-card'+(isPrimary?' primary-subject-card':'')+'"><div>'+(isPrimary?'<span class="primary-subject-tag">MAIN MONITORING SUBJECT</span>':'')+'<span class="eyebrow">'+esc(x.officeLabel||x.office)+'</span><h4>'+esc(x.name)+'</h4><p>'+esc(x.party||"Party not stated")+(x.constituency?" · "+esc(x.constituency):"")+(x.runningMate?" · Deputy: "+esc(x.runningMate):"")+'</p><small>'+esc(x.status||"INEC candidate list")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View INEC record ↗</a></article>';
- }).join("");
- const registerHtml=registers.map(x=>'<article class="election-actor-card register-card"><div><span class="eyebrow">OFFICIAL INEC REGISTER</span><h4>'+esc(x.title)+'</h4><p>'+esc(x.description)+'</p><small>INEC publication: '+esc(x.published||"31 October 2026")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open full list ↗</a></article>').join("");
- target.innerHTML=(candidateHtml+registerHtml)||'<div class="empty-state">No official candidate records match this filter. Check the INEC source register for updates.</div>';
-}
-async function loadElectionCalendar(){
- renderElectionCalendar();
- $("#election-calendar-checked") && ($("#election-calendar-checked").textContent="INEC calendar · checked "+new Date().toLocaleDateString("en-NG"));
- try{
-  const response=await fetch(ELECTION_FIELD_URL,{cache:"no-store"});
-  if(!response.ok)throw new Error("Election field register unavailable");
-  const data=await response.json();
-  electionActors=Array.isArray(data.candidates)?data.candidates.filter(x=>x&&x.name&&x.sourceUrl&&/^https?:/.test(x.sourceUrl)):[];
-  window.__electionRegisters=Array.isArray(data.registers)?data.registers.filter(x=>x&&x.title&&x.sourceUrl&&/^https?:/.test(x.sourceUrl)):[];
-  const partySelect=$("#election-party-filter");
-  if(partySelect){const parties=[...new Set(electionActors.map(x=>x.party).filter(Boolean))].sort();partySelect.innerHTML='<option value="all">All parties</option>'+parties.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join("");}
-  renderElectionField();
- }catch(error){const target=$("#election-field-list");if(target)target.innerHTML='<div class="empty-state">Verified candidate register could not be loaded. '+esc(error.message)+'. The official INEC source remains available above.</div>';}
-}
-$("#election-office-filter")?.addEventListener("change",renderElectionField);
-$("#election-party-filter")?.addEventListener("change",renderElectionField);
-const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadElectionCalendar();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();loadGeographicEvidence();monitorTimer=setInterval(loadHashtag,5000);setInterval(()=>{if(document.visibilityState==="visible")loadCollectedRecords()},5000);coverageTimer=setInterval(()=>{if(document.visibilityState==="visible")loadProviderCoverage()},30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadProviderCoverage()});
+const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();loadGeographicEvidence();monitorTimer=setInterval(loadHashtag,5000);setInterval(()=>{if(document.visibilityState==="visible")loadCollectedRecords()},5000);coverageTimer=setInterval(()=>{if(document.visibilityState==="visible")loadProviderCoverage()},30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadProviderCoverage()});
 
 
 
