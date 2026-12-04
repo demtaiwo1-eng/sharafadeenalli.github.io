@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate dashboard JavaScript syntax
-        run: node --check app.js
+        run: node --check app.js && node --check client-command-centre.js
       - name: Install stable Chrome
         uses: browser-actions/setup-chrome@v2
         with:
@@ -57,6 +57,8 @@ jobs:
               driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "view-integrations").is_displayed())
               panel = driver.find_element(By.ID, "view-integrations")
+              tools = panel.find_element(By.ID, "cc-platform-tools")
+              driver.execute_script("arguments[0].querySelector('summary').click();", tools)
               assert "Personal account research" in panel.text
               for element_id in ("oauth-readiness", "oauth-admin-token", "oauth-unlock", "oauth-provider-grid"):
                   assert panel.find_element(By.ID, element_id).is_displayed(), element_id + " missing"

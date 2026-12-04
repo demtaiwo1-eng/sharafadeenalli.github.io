@@ -129,6 +129,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.open_dashboard()
         self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
         self.assertTrue(self.driver.find_element(By.ID, "view-integrations").is_displayed())
+        tools = self.driver.find_element(By.ID, "cc-platform-tools")
+        self.click_safely(tools.find_element(By.TAG_NAME, "summary"))
         self.assertTrue(self.driver.find_element(By.ID, "select-all-integrations").is_displayed())
         self.assertTrue(self.driver.find_element(By.ID, "clear-integrations").is_displayed())
         self.assertTrue(self.driver.find_element(By.ID, "refresh-integrations").is_displayed())
@@ -144,6 +146,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
         panel = self.driver.find_element(By.ID, "view-integrations")
         self.assertIn("Personal account research", panel.text)
+        tools = panel.find_element(By.ID, "cc-platform-tools")
+        self.click_safely(tools.find_element(By.TAG_NAME, "summary"))
         self.assertIn("Open your own social accounts", panel.text)
         for host in ("facebook.com", "instagram.com", "x.com", "youtube.com", "tiktok.com", "pinterest.com", "linkedin.com", "reddit.com"):
             self.assertTrue(
@@ -175,6 +179,17 @@ class SarafadeenBrowserReview(unittest.TestCase):
             EC.text_to_be_present_in_element((By.ID, "local-reports"), "Selenium browser review")
         )
         self.assertIn("NOT SUBMITTED", self.driver.find_element(By.ID, "local-reports").text)
+
+
+    def test_client_command_centre_is_clear_and_team_details_are_collapsed(self):
+        self.open_dashboard()
+        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
+        self.assertIn("What is happening, and what needs attention?", panel.text)
+        self.assertTrue(panel.find_element(By.ID, "cc-kpis").is_displayed())
+        team_details = panel.find_element(By.ID, "cc-team-details")
+        self.assertFalse(team_details.get_attribute("open"))
+        self.assertIn("Monitoring team tools and source coverage", team_details.text)
+        self.screenshot("client-command-centre.png")
 
 
 if __name__ == "__main__":
