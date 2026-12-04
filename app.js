@@ -379,7 +379,10 @@ function renderElectionField(){
  const target=$("#election-field-list");if(!target)return;
  const office=$("#election-office-filter")?.value||"all",party=$("#election-party-filter")?.value||"all";
  const rows=electionActors.filter(x=>(office==="all"||x.office===office)&&(party==="all"||x.party===party));
- target.innerHTML=rows.length?rows.map(x=>'<article class="election-actor-card"><div><span class="eyebrow">'+esc(x.officeLabel||x.office)+'</span><h4>'+esc(x.name)+'</h4><p>'+esc(x.party||"Party not stated")+(x.constituency?" · "+esc(x.constituency):"")+'</p><small>'+esc(x.status||"Reported; confirmation pending")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View source ↗</a></article>').join(""):'<div class="empty-state">No independently verified candidate records are available for this filter. Names appear here only after an official nomination record or a credible public source is added.</div>';
+ const registers=Array.isArray(window.__electionRegisters)?window.__electionRegisters.filter(x=>office==="all"||x.office===office):[];
+ const candidateHtml=rows.map(x=>'<article class="election-actor-card"><div><span class="eyebrow">'+esc(x.officeLabel||x.office)+'</span><h4>'+esc(x.name)+'</h4><p>'+esc(x.party||"Party not stated")+(x.constituency?" · "+esc(x.constituency):"")+(x.runningMate?" · Deputy: "+esc(x.runningMate):"")+'</p><small>'+esc(x.status||"INEC candidate list")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View INEC record ↗</a></article>').join("");
+ const registerHtml=registers.map(x=>'<article class="election-actor-card register-card"><div><span class="eyebrow">OFFICIAL INEC REGISTER</span><h4>'+esc(x.title)+'</h4><p>'+esc(x.description)+'</p><small>INEC publication: '+esc(x.published||"31 October 2026")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open full list ↗</a></article>').join("");
+ target.innerHTML=(candidateHtml+registerHtml)||'<div class="empty-state">No official candidate records match this filter. Check the INEC source register for updates.</div>';
 }
 async function loadElectionCalendar(){
  renderElectionCalendar();
@@ -389,6 +392,7 @@ async function loadElectionCalendar(){
   if(!response.ok)throw new Error("Election field register unavailable");
   const data=await response.json();
   electionActors=Array.isArray(data.candidates)?data.candidates.filter(x=>x&&x.name&&x.sourceUrl&&/^https?:/.test(x.sourceUrl)):[];
+  window.__electionRegisters=Array.isArray(data.registers)?data.registers.filter(x=>x&&x.title&&x.sourceUrl&&/^https?:/.test(x.sourceUrl)):[];
   const partySelect=$("#election-party-filter");
   if(partySelect){const parties=[...new Set(electionActors.map(x=>x.party).filter(Boolean))].sort();partySelect.innerHTML='<option value="all">All parties</option>'+parties.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join("");}
   renderElectionField();
