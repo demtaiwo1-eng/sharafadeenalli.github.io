@@ -151,7 +151,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
         self.assertIn("Oyo public affairs at a glance", panel.text)
         self.assertTrue(panel.find_element(By.ID, "public-kpis").is_displayed())
-        for element_id in ("public-summary-text", "public-topic-chart", "public-source-chart", "public-trend-chart", "public-news-themes", "public-language-chart", "public-measurement-kpis", "public-research-summary", "public-evidence-report", "public-report-kpis", "public-report-platforms", "public-report-topics", "public-report-runs"):
+        for element_id in ("public-summary-text", "public-topic-chart", "public-source-chart", "public-trend-chart", "public-news-themes", "public-language-chart", "public-measurement-kpis", "public-research-summary", "public-evidence-report", "public-report-kpis", "public-report-platforms", "public-report-topics", "public-report-runs", "public-report-recommendations"):
             self.assertTrue(panel.find_element(By.ID, element_id).is_displayed(), element_id)
         self.assertNotIn("CampTech WhatsApp Business", panel.text)
         self.assertNotIn("Recently collected posts", panel.text)
