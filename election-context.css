@@ -1,0 +1,19 @@
+
+.election-context-panel{margin:22px 0;padding:22px;border:1px solid var(--line,#dbe3ec);border-radius:18px;background:var(--panel,#fff);color:var(--text,#172033)}
+.election-context-panel .panel-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.election-context-panel h2{margin:5px 0 8px}.election-context-panel h3{margin:6px 0}
+.election-countdown-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.election-countdown-card,.election-actor-card{border:1px solid var(--line,#dbe3ec);border-radius:14px;padding:17px;background:var(--surface,#f8fafc)}
+.election-countdown-card h3{font-size:17px}.election-days{display:flex;align-items:baseline;gap:9px;margin:10px 0}
+.election-days strong{font-size:42px;line-height:1;letter-spacing:-2px}.election-days span,.election-countdown-card p,.election-field-head p{color:var(--muted,#64748b);font-size:13px}
+.election-countdown-card a,.election-field-head>a,.election-actor-card>a{font-size:13px;font-weight:700;color:var(--accent,#2463eb)}
+.election-field-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid var(--line,#dbe3ec);padding-top:20px}
+.election-field-filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.election-field-filters label{display:grid;gap:6px;font-size:12px;font-weight:700}
+.election-field-filters select{min-width:170px;padding:9px 12px;border:1px solid var(--line,#cbd5e1);border-radius:9px;background:var(--panel,#fff);color:var(--text,#172033)}
+.election-field-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.election-actor-card{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.election-actor-card h4{margin:5px 0}.election-actor-card p,.election-actor-card small{margin:3px 0;color:var(--muted,#64748b);font-size:12px}
+@media(max-width:760px){.election-countdown-grid,.election-field-list{grid-template-columns:1fr}.election-context-panel{padding:15px}.election-context-panel .panel-head,.election-field-head{display:block}.election-field-head>a{display:inline-block;margin-top:10px}.election-days strong{font-size:36px}}
+html[data-ephinta-theme="dark"] .election-context-panel{background:var(--panel,#151e2d);color:var(--text,#f1f5f9)}
+html[data-ephinta-theme="dark"] .election-countdown-card,html[data-ephinta-theme="dark"] .election-actor-card{background:var(--surface,#1c293b)}
