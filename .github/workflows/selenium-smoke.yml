@@ -49,9 +49,11 @@ jobs:
               driver.get("http://127.0.0.1:8000/")
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "client-command-centre").is_displayed())
               panel = driver.find_element(By.ID, "client-command-centre")
-              assert "CampTech WhatsApp Business" in panel.text
-              assert panel.find_element(By.ID, "cc-recent-posts").is_displayed()
-              assert panel.find_element(By.ID, "cc-live-search-state").is_displayed()
+              assert "Oyo public affairs at a glance" in panel.text
+              for element_id in ("public-summary-text", "public-kpis", "public-topic-chart", "public-source-chart", "public-trend-chart", "public-news-themes"):
+                  assert panel.find_element(By.ID, element_id).is_displayed(), element_id + " missing"
+              assert "CampTech WhatsApp Business" not in panel.text
+              assert "Recently collected posts" not in panel.text
               integrations = driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]")
               driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "view-integrations").is_displayed())
@@ -70,7 +72,7 @@ jobs:
                   .then(() => done(true)).catch(() => done(false));
               """)
               assert registration, "Service worker was not registered"
-              print("CampTech dashboard-first layout, WhatsApp workspace, live feed, account settings and service worker loaded.")
+              print("CampTech public analytics dashboard, account settings and service worker loaded.")
           finally:
               driver.quit()
           PY
