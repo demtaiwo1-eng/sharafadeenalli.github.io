@@ -54,6 +54,19 @@
     try{await request("/evidence",{method:"POST",body:JSON.stringify(body)});event.target.reset();$("#presence-observed-at").value=new Date().toISOString().slice(0,10);$("#presence-valid-until").value=new Date(Date.now()+7*86400000).toISOString().slice(0,10);status("Evidence submitted for human review. It has not increased the score yet.");await loadEvidence();}
     catch(error){status(error.message,true);}
   });
+  $("#presence-editorial-generate")?.addEventListener("click",async event=>{
+    const button=event.currentTarget;
+    const criterionKey=$("#presence-editorial-criterion")?.value||"";
+    const submittedBy=$('#presence-kpi-evidence-form [name="submittedBy"]')?.value.trim()||"CampTech editorial operator";
+    button.disabled=true;
+    status("Calculating evidence from the complete rolling 30-day editorial sample…");
+    try{
+      const result=await request("/from-editorial",{method:"POST",body:JSON.stringify({criterionKey,submittedBy})});
+      status("Pending KPI evidence created from "+result.sample.numerator+"/"+result.sample.denominator+" editorial records. It contributes zero until independently reviewed.");
+      await Promise.all([loadEvidence(),loadScore()]);
+    }catch(error){status(error.message,true);}
+    finally{button.disabled=false;}
+  });
   $("#presence-kpi-evidence-list")?.addEventListener("click",async event=>{
     const button=event.target.closest("[data-presence-review]");
     if(button){
