@@ -105,7 +105,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def test_navigation_opens_each_primary_view(self):
         self.open_dashboard()
-        for view in ("updates", "monitoring", "integrations"):
+        for view in ("updates", "monitoring", "editorial"):
             link = self.driver.find_element(By.CSS_SELECTOR, '[data-view="' + view + '"]')
             self.driver.execute_script("arguments[0].click();", link)
             panel = self.driver.find_element(By.ID, "view-" + view)
@@ -113,7 +113,9 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def test_api_connections_view_exposes_source_picker_controls(self):
         self.open_dashboard()
-        self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
+        self.assertEqual([], self.driver.find_elements(By.CSS_SELECTOR, '#sidebar nav [data-view="integrations"]'))
+        self.assertNotIn("Settings", self.driver.find_element(By.ID, "sidebar").text)
+        self.driver.execute_script("document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-integrations').classList.add('active');")
         self.assertTrue(self.driver.find_element(By.ID, "view-integrations").is_displayed())
         tools = self.driver.find_element(By.ID, "cc-platform-tools")
         self.click_safely(tools.find_element(By.TAG_NAME, "summary"))
@@ -129,7 +131,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def test_dashboard_typography_and_personal_account_workspace(self):
         self.open_dashboard()
-        self.driver.find_element(By.CSS_SELECTOR, '[data-view="integrations"]').click()
+        self.assertEqual([], self.driver.find_elements(By.CSS_SELECTOR, '#sidebar nav [data-view="integrations"]'))
+        self.driver.execute_script("document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-integrations').classList.add('active');")
         panel = self.driver.find_element(By.ID, "view-integrations")
         self.assertIn("Personal account research", panel.text)
         tools = panel.find_element(By.ID, "cc-platform-tools")
