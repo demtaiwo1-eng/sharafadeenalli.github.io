@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827"><meta name="description" content="Independent Oyo State public information hub: published biography, Oyo AHEAD policy proposals, constituency record, press sources and public-discourse monitoring.">
 <title>Oyo Public Information & Monitoring | Sharafadeen Alli</title><link rel="stylesheet" href="ephinta-global-theme-contract.css"><link rel="stylesheet" href="global.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ephinta-runtime-contrast.css"><link rel="stylesheet" href="dashboard-theme.css"><link rel="stylesheet" href="dashboard-redesign.css">
-<link rel="stylesheet" href="client-command-centre.css"></head>
+<link rel="stylesheet" href="client-command-centre.css"><link rel="stylesheet" href="editorial-console.css"></head>
 <body class="camptech-dashboard">
 <section class="intro-page" id="intro-page" aria-label="Introduction to Senator Sharafadeen Alli" hidden>
   <header class="intro-nav">
@@ -184,6 +184,7 @@
 <a class="nav-link active" href="#dashboard" data-view="home">Dashboard</a>
 <a class="nav-link" href="#updates" data-view="updates">Live posts</a>
 <a class="nav-link" href="#monitoring" data-view="monitoring">Analytics</a>
+<a class="nav-link" href="#editorial" data-view="editorial">Review & tracking</a>
 
 
 <a class="nav-link" href="#integrations" data-view="integrations">Settings</a>
@@ -220,6 +221,36 @@
 
 <section class="view" id="view-updates"><div class="page-heading"><div class="eyebrow">PUBLIC INFORMATION</div><h1>Public updates</h1><p>Browse published information with source links and verification labels.</p></div><div class="toolbar"><input id="updates-search" type="search" placeholder="Search titles, topics or sources"><button class="btn secondary" id="refresh-updates">Refresh</button></div><div id="updates-list" class="record-list"><div class="empty-state">Connecting to the public updates service…</div></div></section>
 <section class="view" id="view-monitoring"><div class="page-heading"><div class="eyebrow">ANALYTICS</div><h1>Analytics</h1><p>Trends and issue analysis from collected public posts. Results depend on source availability and permissions.</p></div><form id="monitor-form" class="search-panel"><label for="monitor-query">Keyword or topic</label><div class="search-row"><input id="monitor-query" placeholder="e.g. Oyo State, public works, #Sarafadeen" required><button class="btn primary">Search records</button></div><small>Searches the 90-day archive of collected public-source records, including name variants and close spellings. Results link to original sources; provider access and indexing limits apply.</small></form><section class="analytics-panel keyword-insights-panel"><div class="panel-head"><div><span class="eyebrow">DISCOVERED TERMS</span><h2>Hashtags & keyword signals</h2></div><span class="muted" id="keyword-status">Waiting for indexed posts</span></div><div class="keyword-insights-grid"><div><h3>Emerging hashtags</h3><div id="discovered-hashtags" class="keyword-cloud"><div class="empty-state">No hashtag data loaded.</div></div></div><div><h3>Frequent words & phrases</h3><div id="discovered-keywords" class="keyword-list"><div class="empty-state">No keyword data loaded.</div></div></div></div><p class="map-note">Frequency extraction from collected public posts only. Counts are not sentiment, endorsement, or representative public-opinion estimates.</p></section><section class="analytics-panel discourse-analytics"><div class="panel-head"><div><span class="eyebrow">OYO PUBLIC-DISCOURSE INTELLIGENCE</span><h2>Issue & policy analytics</h2></div><span id="analytics-period" class="muted">Last 30 days</span></div><div class="analytics-report-tabs" role="group" aria-label="Analytics report type"><button class="btn primary" data-report="issue_map">Issue map</button><button class="btn" data-report="trend">Trends</button><button class="btn" data-report="sentiment">Language signals</button><button class="btn" data-report="swot">SWOT</button><button class="btn" data-report="pestle">PESTLE</button><button class="btn" data-report="risk">Risks</button><button class="btn" data-report="performance">Posts + comments</button></div><div class="analytics-report-tabs" id="performance-period-tabs" role="group" aria-label="Post and comment reporting period" hidden><button class="btn primary" data-performance-period="90">Last 90 days</button><button class="btn" data-performance-period="all">All time</button></div><div id="analytics-report-content" class="analytics-report-content"><div class="empty-state">Loading aggregate analysis from collected public posts…</div></div><p class="map-note">Descriptive automated analysis only. It is not a representative poll, verified fact finding, or a measure of voter preference. Geographic relevance and claims require human review.</p></section><section class="analytics-panel provider-coverage"><div class="panel-head"><div><span class="eyebrow">COLLECTION OPERATIONS</span><h2>Source coverage & collection health</h2></div><button class="btn secondary" id="refresh-coverage" type="button">Refresh</button></div><div id="provider-coverage-grid" class="coverage-grid"><div class="empty-state">Checking configured source collection…</div></div><p class="map-note">Status reflects the latest recorded collector run. This panel refreshes automatically every 30 seconds; the Refresh button reloads saved diagnostics and does not start a new provider scan. New source scans run on the server’s configured schedule. Missing credentials, provider permissions, rate limits and source availability can limit coverage; this is not an exhaustive social-platform feed.</p></section><section class="analytics-panel recent-panel"><div class="panel-head"><div><span class="eyebrow">PUBLIC SOURCE COLLECTION</span><h2>Latest collected Oyo records</h2></div><button class="btn secondary" id="refresh-collected" type="button">Refresh</button></div><div id="collected-feed" class="hashtag-feed"><div class="empty-state">Loading collected public-source records…</div></div><p class="map-note">These are public-source headlines and excerpts collected for review. Collection does not mean a claim has been independently verified.</p></section><div id="monitor-results" class="record-list"><div class="empty-state">Enter a keyword to search connected public-source records.</div></div></section>
+
+<section class="view" id="view-editorial">
+ <div class="page-heading"><div class="eyebrow">ADMINISTRATIVE WORKSPACE</div><h1>Editorial review & promotion tracking</h1><p>Review source records, verify evidence, select a post for compliance review and track a separately authorised 14-day promotion. This workspace does not create, target or launch ads.</p></div>
+ <section class="analytics-panel editorial-unlock">
+  <div class="panel-head"><div><span class="eyebrow">SECURE ADMIN ACCESS</span><h2>Unlock review workspace</h2></div><span class="badge">Token held in memory only</span></div>
+  <div class="editorial-unlock-row"><label for="editorial-admin-token">CampTech administrator key<input id="editorial-admin-token" type="password" autocomplete="off" spellcheck="false" placeholder="Enter ADMIN_API_TOKEN"></label><button class="btn primary" id="editorial-unlock" type="button">Unlock</button><button class="btn secondary" id="editorial-lock" type="button">Lock</button></div>
+  <p id="editorial-status" class="map-note" role="status" aria-live="polite">Locked. No administrator key is stored in browser storage.</p>
+ </section>
+ <section class="analytics-panel" id="editorial-review-panel" hidden>
+  <div class="panel-head"><div><span class="eyebrow">HUMAN FACT CHECK</span><h2>Posts awaiting editorial review</h2></div><button class="btn secondary" id="editorial-refresh" type="button">Refresh queue</button></div>
+  <p class="map-note">Evidence-readiness scores measure source traceability, date and text completeness, Oyo geographic context and subject context. They are not popularity, political-support or persuasion scores. A person must verify the source before selection.</p>
+  <div id="editorial-queue" class="editorial-queue"><div class="empty-state">Unlock the workspace to load real collected records.</div></div>
+ </section>
+ <section class="analytics-panel" id="editorial-programme-panel" hidden>
+  <div class="panel-head"><div><span class="eyebrow">14-CALENDAR-DAY WINDOW</span><h2>Create promotion tracking record</h2></div><span class="badge">Human approval required</span></div>
+  <form id="editorial-programme-form" class="editorial-form">
+   <label>Verified selected post<select id="editorial-post-select" required><option value="">Review and select a verified post first</option></select></label>
+   <label>Tracking programme name<input id="editorial-programme-title" maxlength="180" required placeholder="e.g. Public information post — 14-day report"></label>
+   <div class="editorial-form-grid"><label>Start date<input id="editorial-start-date" type="date" required></label><label>Approved budget<input id="editorial-budget" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Currency<select id="editorial-currency"><option value="NGN">NGN — Nigerian naira</option><option value="USD">USD — US dollar</option><option value="GBP">GBP — pound sterling</option></select></label></div>
+   <div class="editorial-compliance"><strong>Human compliance confirmations</strong><label><input type="checkbox" id="editorial-authorised" required> I confirmed the platform/ad-account authorisation for this specific activity.</label><label><input type="checkbox" id="editorial-disclaimer" required> I confirmed the applicable sponsor/disclaimer and transparency requirements.</label><label><input type="checkbox" id="editorial-policy" required> I reviewed the applicable platform policies and the post's factual accuracy.</label></div>
+   <button class="btn primary" type="submit">Create 14-day tracking record</button>
+  </form>
+  <p class="map-note">Creating a record does not spend money or launch an advertisement. Any external promotion must be created and authorised separately in the platform by an authorised human operator.</p>
+ </section>
+ <section class="analytics-panel" id="editorial-programmes-panel" hidden>
+  <div class="panel-head"><div><span class="eyebrow">BUDGET & OUTCOME LEDGER</span><h2>14-day programme records</h2></div><button class="btn secondary" id="editorial-programmes-refresh" type="button">Refresh</button></div>
+  <div id="editorial-programmes" class="editorial-programmes"><div class="empty-state">No programme records loaded.</div></div>
+ </section>
+</section>
+
 <section class="view" id="view-operations"><div class="page-heading"><div class="eyebrow">DELIVERY MANAGEMENT</div><h1>Operations</h1><p>Project visibility and coordination. Private records require authenticated team access in the production API.</p></div><div id="projects-list" class="record-list"><div class="empty-state">Loading projects…</div></div></section>
 <section class="view" id="view-integrations">
 <div class="page-heading"><div class="eyebrow">Personal account research</div><h1>Secure social account connections</h1><p>Connect your own accounts through each platform’s official permission screen. Approve only the access you want to grant; the dashboard will use only data the platform actually authorises.</p></div>
@@ -324,5 +355,5 @@ document.addEventListener("click", function(event) {
 });
 </script>
 
-<script src="config.js"></script><script src="app.js"></script><script src="client-command-centre.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="client-command-centre.js"></script><script src="editorial-console.js"></script>
 </body></html>

@@ -25,3 +25,9 @@ The expected project-site URL is normally `https://demtaiwo1-eng.github.io/shara
 GitHub Pages/CDN can serve the static interface, but the API/database are separate services. For high concurrency, use edge caching, WAF/DDoS protection, stateless autoscaling API instances, pooled managed PostgreSQL, queues for ingestion and report generation, monitoring and load tests. One million concurrent users is a measured capacity target, not something GitHub Pages alone guarantees.
 
 Do not publish secrets in `config.js` or any frontend file. Browser code is public.
+
+
+## Editorial review and 14-day promotion tracking
+The **Review & tracking** workspace connects to the existing CampTech API. It uses collected public-source posts and requires the CampTech administrator key to unlock review and tracking actions. Review scores describe evidence completeness only; they are not popularity or political-persuasion scores.
+
+A verified post can be selected for a 14-calendar-day tracking record after the operator confirms platform authorisation, required disclosure and policy review. Daily reach, impressions, clicks, interactions and spend are recorded against an approved budget. The tracker does not create, target or launch ads; any external ad must be separately authorised and created by a human operator in the platform. No administrator key is stored in browser storage.
