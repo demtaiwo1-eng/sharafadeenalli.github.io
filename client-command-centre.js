@@ -35,7 +35,12 @@
         <div><span class="eyebrow">YOUR MONITORING BRIEF</span><h2 id="client-command-title">What is happening, and what needs attention?</h2><p>Plain-language summary of collected public information. Numbers describe accessible records, not everyone’s views.</p></div>
         <button class="btn secondary" type="button" id="cc-refresh">Refresh brief</button>
       </div>
-      <div class="cc-kpis" id="cc-kpis"><div class="cc-loading">Preparing your monitoring brief…</div></div>
+      
+      <section class="cc-live-search" aria-live="polite">
+        <div><span class="eyebrow">RAPID PUBLIC-POST SCANNER</span><strong>Bluesky live search</strong><small id="cc-live-search-detail">Waiting for first scan…</small></div>
+        <span id="cc-live-search-state" class="cc-status">Starting</span>
+      </section>
+<div class="cc-kpis" id="cc-kpis"><div class="cc-loading">Preparing your monitoring brief…</div></div>
       <section class="cc-whatsapp" aria-labelledby="cc-whatsapp-title">
         <div class="cc-whatsapp-head"><div><span class="eyebrow">BUSINESS MESSAGING</span><h3 id="cc-whatsapp-title">CampTech WhatsApp Business</h3><p>One CampTech business account · inbound messages · delivery status · approved templates</p></div><span id="cc-whatsapp-status" class="cc-status">Checking connection…</span></div>
         <div id="cc-whatsapp-readiness" class="cc-whatsapp-readiness">Checking Cloud API configuration…</div>
@@ -63,6 +68,8 @@
     $("#cc-refresh",panel).addEventListener("click",loadBrief);
     $("#cc-whatsapp-load",panel).addEventListener("click",loadWhatsAppInbox);
     loadWhatsAppStatus();
+    loadLiveSearchStatus();
+    setInterval(loadLiveSearchStatus,5000);
     setInterval(loadWhatsAppStatus,30000);
     setInterval(loadBrief,15000);
     panel.addEventListener("click",event=>{
@@ -72,6 +79,18 @@
     loadBrief();
   }
 
+
+  async function loadLiveSearchStatus(){
+    const state=$("#cc-live-search-state"),detail=$("#cc-live-search-detail");
+    if(!state||!detail)return;
+    try{
+      const data=await get("/v1/monitoring/live-search-status");
+      const label=String(data.status||"unknown").replaceAll("_"," ");
+      state.textContent=label;
+      state.className="cc-status "+(data.status==="succeeded"?"cc-status-succeeded":data.status==="rate_limited"?"cc-status-partial":"cc-status-failed");
+      detail.textContent=(data.lastCheckedAt?"Last scan "+new Date(data.lastCheckedAt).toLocaleTimeString():"Waiting for scan")+" · "+number(data.postsReturned)+" matching results · "+number(data.newPosts)+" new records"+(data.retryAfterMs? " · backoff "+Math.ceil(data.retryAfterMs/1000)+"s":"");
+    }catch(error){state.textContent="Unavailable";state.className="cc-status cc-status-failed";detail.textContent=error.message;}
+  }
   async function loadWhatsAppStatus(){
     const status=$("#cc-whatsapp-status"),target=$("#cc-whatsapp-readiness");
     if(!status||!target)return;
