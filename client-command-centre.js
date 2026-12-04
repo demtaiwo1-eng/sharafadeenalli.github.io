@@ -41,6 +41,7 @@
       <details class="cc-team-details">
         <summary>Monitoring team tools and source coverage</summary>
         <div class="cc-watchlist" id="cc-watchlist"><p>Checking the public Page watchlist…</p></div>
+        <div class="cc-webhook" id="cc-webhook"><p>Checking Meta webhook readiness…</p></div>
         <div class="cc-source-health" id="cc-source-health"><p>Checking source health…</p></div>
         <p class="cc-privacy-note">A watched Page is checked only through Meta’s permitted Graph API access. Public Pages you do not manage require Meta Page Public Content Access approval. No automatic liking, following or artificial engagement is used.</p>
         <p><a href="#integrations" data-go="integrations">Open account connections and source settings →</a></p>
@@ -63,11 +64,12 @@
     kpis.innerHTML='<div class="cc-loading">Refreshing the monitoring brief…</div>';
     advice.innerHTML="";
     try{
-      const [performance,coverage,trend,watchlist]=await Promise.all([
+      const [performance,coverage,trend,watchlist,webhook]=await Promise.all([
         get("/v1/monitoring/performance?days=30"),
         get("/v1/monitoring/coverage"),
         get("/v1/monitoring/analytics?type=trend&days=14"),
-        get("/v1/monitoring/page-watchlist")
+        get("/v1/monitoring/page-watchlist"),
+        get("/v1/monitoring/webhook-readiness")
       ]);
       const sample=performance.sample||{},metrics=performance.metrics||{};
       const providers=coverage.providers||[];
@@ -97,6 +99,7 @@
       advice.innerHTML=items.join("");
       stamp.textContent="Updated "+new Date().toLocaleTimeString();
       const ids=watchlist.pageIds||[];
+      $("#cc-webhook").innerHTML='<h4>Meta event notifications</h4><p><strong>Callback URL:</strong> <code>'+esc(webhook.callbackUrl)+'</code></p><p>Verification token: <strong>'+(webhook.verificationTokenConfigured?'configured':'not configured')+'</strong> · Meta app secret: <strong>'+(webhook.appSecretConfigured?'configured':'not configured')+'</strong></p><p>Subscribe the Meta app to Facebook Page <code>feed</code> events and Instagram <code>comments</code>/<code>mentions</code> events. The Page or professional account must also be subscribed and Meta must approve the relevant permissions.</p><p>Set a long random <code>META_WEBHOOK_VERIFY_TOKEN</code> privately in Render. Do not paste it into this dashboard or chat. Webhook events trigger a fresh permitted collection; they do not bypass provider permissions.</p>';
       $("#cc-watchlist").innerHTML=watched?'<p><strong>'+watched+' Page IDs configured</strong></p><div class="cc-page-ids">'+ids.map(id=>'<code>'+esc(id)+'</code>').join("")+'</div><p>To change this list, edit <code>META_WATCH_PAGE_IDS</code> in the backend service environment and redeploy. IDs are configuration only; they do not prove that Meta has approved access.</p>':'<p><strong>No public Pages are on the watchlist yet.</strong></p><p>In the backend service environment, set <code>META_WATCH_PAGE_IDS</code> to comma-separated public Facebook Page IDs. Keep this list focused on Pages relevant to the monitoring brief.</p>';
       $("#cc-source-health").innerHTML=providers.length?providers.map(item=>{
         const d=item.diagnostics||{};
