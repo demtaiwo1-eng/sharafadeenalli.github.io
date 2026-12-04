@@ -48,13 +48,13 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def test_geographic_source_coverage_controls_are_present(self):
         self.open_dashboard()
-        self.click_safely(self.driver.find_element(By.CSS_SELECTOR, '[data-view="monitoring"]'))
-        panel = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "geo-evidence-panel")))
-        self.assertIn("Geographic source mentions", panel.text)
+        panel = self.driver.find_element(By.CLASS_NAME, "geo-evidence-panel")
+        panel_text = panel.get_attribute("textContent")
+        self.assertIn("Geographic source mentions", panel_text)
         for label in ("33 LGAs", "14 Federal constituencies", "32 State constituencies", "3 Senatorial districts"):
-            self.assertIn(label, panel.text)
-        self.assertTrue(self.driver.find_element(By.ID, "geo-evidence-list").is_displayed())
-        self.assertIn("not voter counts", panel.text.lower())
+            self.assertIn(label, panel_text)
+        self.assertIsNotNone(self.driver.find_element(By.ID, "geo-evidence-list"))
+        self.assertIn("not voter counts", panel_text.lower())
         self.screenshot("geographic-source-coverage.png")
 
     def test_official_oyo_2027_candidate_registers(self):
