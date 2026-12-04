@@ -104,9 +104,9 @@ jobs:
                 const done = arguments[0];
                 fetch("./election-field.json", {cache:"no-store"}).then(r => r.json()).then(done).catch(() => done(null));
               """)
-              assert register_data and len(register_data["candidates"]) == 54
+              assert register_data and len(register_data["candidates"]) == 55
               assert len([x for x in register_data["candidates"] if x["office"] == "governor"]) == 17
-              assert len([x for x in register_data["candidates"] if x["office"] == "senate"]) == 37
+              assert len([x for x in register_data["candidates"] if x["office"] == "senate"]) == 38
               assert len(register_data["registers"]) == 4
               assert driver.find_element(By.ID, "election-office-filter")
               assert driver.find_element(By.ID, "election-party-filter")
