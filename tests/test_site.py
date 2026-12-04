@@ -177,5 +177,16 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertIn("NOT SUBMITTED", self.driver.find_element(By.ID, "local-reports").text)
 
 
+    def test_client_command_centre_is_clear_and_team_details_are_collapsed(self):
+        self.open_dashboard()
+        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
+        self.assertIn("What is happening, and what needs attention?", panel.text)
+        self.assertTrue(panel.find_element(By.ID, "cc-kpis").is_displayed())
+        team_details = panel.find_element(By.ID, "cc-team-details")
+        self.assertFalse(team_details.get_attribute("open"))
+        self.assertIn("Monitoring team tools and source coverage", team_details.text)
+        self.screenshot("client-command-centre.png")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
