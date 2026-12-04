@@ -106,7 +106,7 @@
       target.innerHTML=rows.length?rows.map(row=>{
         const source=String(row.platform||"public source").replaceAll("_"," ");
         const excerpt=String(row.text||"").trim();
-        const url=row.sourceUrl&&/^https?:\\/\\//i.test(row.sourceUrl)?row.sourceUrl:"";
+        const url=row.sourceUrl&&(String(row.sourceUrl).startsWith("https://")||String(row.sourceUrl).startsWith("http://"))?row.sourceUrl:"";
         return '<article class="cc-post-card"><div class="cc-post-meta"><span>'+esc(source)+'</span><time>'+esc(row.publishedAt?new Date(row.publishedAt).toLocaleString():"Date unavailable")+'</time></div><p>'+esc(excerpt.length>420?excerpt.slice(0,417)+"…":excerpt)+'</p><div class="cc-post-foot"><span>'+esc(row.authorHandle||"Public post")+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View original ↗</a>':"")+'</div></article>';
       }).join(""):'<div class="cc-empty-feed">No matching public posts have been collected yet. The feed will populate as authorised sources return records.</div>';
       if(stamp)stamp.textContent="Updated "+new Date(data.generatedAt||Date.now()).toLocaleTimeString()+" · "+number(rows.length)+" shown";
