@@ -48,12 +48,14 @@ jobs:
           try:
               driver.get("http://127.0.0.1:8000/")
               intro = driver.find_element(By.ID, "intro-page")
+              assert intro.is_displayed()
               intro_text = intro.get_attribute("textContent")
               assert "Senator Sharafadeen Abiodun Alli" in intro_text
               assert "A PUBLIC-SERVICE JOURNEY" in intro_text
               assert "Oyo AHEAD: seven pillars, one plan." in intro_text
               assert "Leadership, public service and the issues shaping Oyo." not in intro_text
               assert len(driver.find_elements(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]")) >= 2
+              driver.find_element(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]").click()
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "client-command-centre").is_displayed())
               assert "Follow the APC and Sharafadeen Alli public record as it changes." in driver.find_element(By.ID, "view-home").get_attribute("textContent")
               menu_links = driver.find_elements(By.CSS_SELECTOR, "#sidebar nav .nav-link")
