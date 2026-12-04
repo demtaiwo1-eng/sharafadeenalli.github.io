@@ -74,9 +74,9 @@ class SarafadeenBrowserReview(unittest.TestCase):
               .then(r => r.json()).then(done).catch(() => done(null));
         """)
         self.assertIsNotNone(payload)
-        self.assertEqual(54, len(payload["candidates"]))
+        self.assertEqual(55, len(payload["candidates"]))
         self.assertEqual(17, sum(x["office"] == "governor" for x in payload["candidates"]))
-        self.assertEqual(37, sum(x["office"] == "senate" for x in payload["candidates"]))
+        self.assertEqual(38, sum(x["office"] == "senate" for x in payload["candidates"]))
         self.assertEqual(4, len(payload["registers"]))
         self.assertTrue(all(x["sourceUrl"].startswith("https://") for x in payload["registers"]))
         self.screenshot("election-registers.png")
