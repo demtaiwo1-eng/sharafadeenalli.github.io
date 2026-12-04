@@ -358,8 +358,6 @@ function showDashboard(){document.body.classList.remove("intro-open");const intr
 function showIntroduction(){const intro=$("#intro-page");if(intro)intro.hidden=false;document.body.classList.add("intro-open");history.replaceState(null,"","#intro");$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");}
 document.querySelectorAll("[data-enter-dashboard]").forEach(button=>button.addEventListener("click",showDashboard));
 $("#return-intro")?.addEventListener("click",event=>{event.preventDefault();showIntroduction()});
-const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadElectionCalendar();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();monitorTimer=setInterval(loadHashtag,5000);setInterval(()=>{if(document.visibilityState==="visible")loadCollectedRecords()},5000);coverageTimer=setInterval(()=>{if(document.visibilityState==="visible")loadProviderCoverage()},30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadProviderCoverage()});
-
 const ELECTION_FIELD_URL="./election-field.json";
 const ELECTION_CALENDAR=[
  {id:"national",label:"Presidential & National Assembly",campaignStart:"2026-08-19T00:00:00+01:00",campaignEnd:"2027-01-14T23:59:59+01:00",election:"2027-01-16T08:00:00+01:00",office:"National contests"},
@@ -398,6 +396,9 @@ async function loadElectionCalendar(){
 }
 $("#election-office-filter")?.addEventListener("change",renderElectionField);
 $("#election-party-filter")?.addEventListener("change",renderElectionField);
+const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadElectionCalendar();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();monitorTimer=setInterval(loadHashtag,5000);setInterval(()=>{if(document.visibilityState==="visible")loadCollectedRecords()},5000);coverageTimer=setInterval(()=>{if(document.visibilityState==="visible")loadProviderCoverage()},30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadProviderCoverage()});
+
+
 
 window.__camptechAppReady=true;
 })();
