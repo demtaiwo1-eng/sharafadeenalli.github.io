@@ -48,7 +48,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         panel = self.wait.until(EC.visibility_of_element_located((By.ID, "client-command-centre")))
         self.assertTrue(self.driver.find_element(By.ID, "intro-page").get_attribute("hidden"))
         self.assertIn("CAMPTECH OYO", self.driver.find_element(By.CLASS_NAME, "brand").text)
-        self.assertIn("What is happening, and what needs attention?", panel.text)
+        self.assertIn("Oyo public affairs at a glance", panel.text)
         self.screenshot("homepage-dashboard.png")
 
     def screenshot(self, name):
@@ -80,8 +80,9 @@ class SarafadeenBrowserReview(unittest.TestCase):
             "return getComputedStyle(document.querySelector('.sidebar')).backgroundImage"
         )
         self.assertIn("linear-gradient", sidebar_bg)
-        self.assertTrue(self.driver.find_element(By.ID, "cc-kpis").is_displayed())
-        self.assertTrue(self.driver.find_element(By.ID, "cc-recent-posts").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "public-kpis").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "public-topic-chart").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "public-source-chart").is_displayed())
 
     def test_theme_toggle_switches_and_persists(self):
         self.open_dashboard()
@@ -145,42 +146,27 @@ class SarafadeenBrowserReview(unittest.TestCase):
         )
         self.assertIn("Inter", font)
 
-    def test_client_command_centre_is_clear_and_team_details_are_collapsed(self):
+    def test_client_dashboard_is_analytics_first(self):
         self.open_dashboard()
         panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
-        self.assertIn("What is happening, and what needs attention?", panel.text)
-        self.assertTrue(panel.find_element(By.ID, "cc-kpis").is_displayed())
-        team_details = panel.find_element(By.ID, "cc-team-details")
-        self.assertFalse(team_details.get_attribute("open"))
-        self.assertIn("Monitoring team tools and source coverage", team_details.text)
+        self.assertIn("Oyo public affairs at a glance", panel.text)
+        self.assertTrue(panel.find_element(By.ID, "public-kpis").is_displayed())
+        for element_id in ("public-summary-text", "public-topic-chart", "public-source-chart", "public-trend-chart", "public-news-themes", "public-language-chart"):
+            self.assertTrue(panel.find_element(By.ID, element_id).is_displayed(), element_id)
+        self.assertNotIn("CampTech WhatsApp Business", panel.text)
+        self.assertNotIn("Recently collected posts", panel.text)
+        self.assertNotIn("Bluesky live search", panel.text)
         self.screenshot("client-command-centre.png")
 
-
-
-    def test_rapid_public_post_scanner_is_visible(self):
-        self.open_dashboard()
-        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
-        self.assertIn("Bluesky live search", panel.text)
-        self.assertTrue(panel.find_element(By.ID, "cc-live-search-state").is_displayed())
-        self.assertTrue(panel.find_element(By.ID, "cc-live-search-detail").is_displayed())
-
-    def test_latest_public_post_feed_is_visible_and_auto_refresh_label_is_present(self):
+    def test_customer_home_does_not_show_individual_stories_or_admin_tools(self):
         self.open_dashboard()
         panel = self.driver.find_element(By.ID, "client-command-centre")
-        self.assertIn("Recently collected posts", panel.text)
-        self.assertIn("Auto refresh", panel.text)
-        self.assertTrue(panel.find_element(By.ID, "cc-recent-posts").is_displayed())
+        self.assertNotIn("CampTech WhatsApp Business", panel.text)
+        self.assertNotIn("Recently collected posts", panel.text)
+        self.assertNotIn("Monitoring team tools and source coverage", panel.text)
+        self.assertTrue(panel.find_element(By.ID, "public-topic-chart").is_displayed())
+        self.assertTrue(panel.find_element(By.ID, "public-source-chart").is_displayed())
 
-    def test_whatsapp_business_workspace_is_present_and_private(self):
-        self.open_dashboard()
-        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
-        whatsapp = panel.find_element(By.CSS_SELECTOR, ".cc-whatsapp")
-        self.assertIn("CampTech WhatsApp Business", whatsapp.text)
-        details = whatsapp.find_element(By.CSS_SELECTOR, "details.cc-whatsapp-admin")
-        self.assertFalse(details.get_attribute("open"))
-        self.assertEqual("password", details.find_element(By.ID, "cc-whatsapp-token").get_attribute("type"))
-        self.click_safely(details.find_element(By.TAG_NAME, "summary"))
-        self.assertTrue(details.find_element(By.ID, "cc-whatsapp-load").is_displayed())
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
