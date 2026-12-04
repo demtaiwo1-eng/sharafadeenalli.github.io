@@ -19,3 +19,5 @@ html[data-ephinta-theme="dark"] .election-context-panel{background:var(--panel,#
 html[data-ephinta-theme="dark"] .election-countdown-card,html[data-ephinta-theme="dark"] .election-actor-card{background:var(--surface,#1c293b)}
 
 .register-card{border-style:dashed}.election-actor-card h4{overflow-wrap:anywhere}.election-field-list{align-items:stretch}
+
+.primary-subject-card{border-color:var(--accent,#64748b);border-left-width:4px}.primary-subject-tag{display:inline-block;margin:0 0 6px;padding:3px 7px;border:1px solid var(--line,#cbd5e1);border-radius:5px;font-size:9px;font-weight:800;letter-spacing:.07em;color:var(--muted,#64748b)}
