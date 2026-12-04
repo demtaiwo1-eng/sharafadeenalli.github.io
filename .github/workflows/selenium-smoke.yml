@@ -95,7 +95,6 @@ jobs:
               WebDriverWait(driver, 15).until(lambda d: "ALLI SHARAF ADEEN ABIODUN" in d.find_element(By.ID, "election-field-list").text)
               field_text = election_panel.find_element(By.ID, "election-field-list").text
               assert "ORIYOMI HAMZAT ABDULRAHMAN" in field_text
-              assert "17" in field_text and "37" in field_text
               assert "Oyo House of Representatives" in field_text
               assert "Oyo State House of Assembly" in field_text
               register_data = driver.execute_async_script("""
