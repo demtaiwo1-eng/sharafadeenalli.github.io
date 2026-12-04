@@ -184,8 +184,8 @@ function renderIntegrations(){
  if(!groups)return;
  if(!integrationCatalog.length){groups.innerHTML='<div class="empty-state">No integration catalogue was returned by the API.</div>';return}
  const selected=new Set(selectedIntegrations());
- const names={social:"Social platforms",video:"Video and livestream platforms",community:"Community platforms",publisher:"News and publisher feeds",public_data:"Government and public datasets",aggregator:"Unified API providers"};
- const ordered=["social","video","community","publisher","public_data","aggregator"];
+ const names={social:"Social platforms",messaging:"Business messaging",video:"Video and livestream platforms",community:"Community platforms",publisher:"News and publisher feeds",public_data:"Government and public datasets",aggregator:"Unified API providers"};
+ const ordered=["social","messaging","video","community","publisher","public_data","aggregator"];
  groups.innerHTML=ordered.map(kind=>{
   const items=integrationCatalog.filter(x=>x.kind===kind);
   if(!items.length)return "";
