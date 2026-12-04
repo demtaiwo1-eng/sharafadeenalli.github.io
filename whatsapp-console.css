@@ -1,0 +1,44 @@
+
+/* CampTech single-account WhatsApp inbox */
+#whatsapp-business-console{margin:18px 0;padding:22px;border:1px solid var(--border,#dfe7e2);border-radius:18px;background:var(--surface,#fff);color:var(--text,#17251e)}
+#whatsapp-business-console *{box-sizing:border-box}
+.wa-intro{color:var(--muted,#5b6a61);line-height:1.6;max-width:900px}
+.wa-unlock{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:16px 0}
+.wa-unlock label,.wa-consent-form label,.wa-reply-form label{display:grid;gap:6px;font-weight:650;min-width:0}
+.wa-unlock input,.wa-consent-form input,.wa-reply-form input,.wa-reply-form textarea,.wa-template-select select{width:100%;min-height:44px;border:1px solid var(--border,#cfd9d2);border-radius:9px;padding:10px 12px;background:var(--surface,#fff);color:var(--text,#17251e)}
+.wa-unlock label{flex:1 1 320px}
+.wa-status{padding:12px;border-radius:10px;background:var(--surface-soft,#f5f8f6);color:var(--text,#17251e);line-height:1.5}
+.wa-status[data-state="error"]{border:1px solid #dca49b;color:#8a3027}
+.wa-status-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wa-mode{font-size:.76rem;padding:4px 8px;border-radius:99px;background:#e5f2ea;color:#1d6842}
+.wa-checks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.wa-checks span{font-size:.78rem;padding:5px 8px;border-radius:8px;background:var(--surface-soft,#f5f8f6)}
+.wa-checks .ok{color:#187345}.wa-checks .missing{color:#a13d32}
+.wa-note{color:var(--muted,#59675f);font-size:.86rem}
+.wa-tools{margin-top:16px}
+.wa-tool-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wa-tool-grid{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.5fr);gap:16px;margin-top:12px}
+.wa-sidebar,.wa-thread{min-width:0;border:1px solid var(--border,#dfe7e2);border-radius:13px;padding:12px;background:var(--surface,#fff)}
+.wa-sidebar h3,.wa-thread h3{margin:0 0 10px;font-size:1rem}
+.wa-conversations{display:grid;gap:7px;max-height:520px;overflow:auto}
+.wa-conversation{display:grid;text-align:left;gap:4px;padding:10px;border:1px solid var(--border,#e2e9e4);border-radius:9px;background:var(--surface-soft,#f7faf8);color:var(--text,#17251e);cursor:pointer;min-height:64px}
+.wa-conversation.active{border-color:var(--accent,#277a55);outline:2px solid color-mix(in srgb,var(--accent,#277a55) 18%,transparent)}
+.wa-conversation small,.wa-message small{color:var(--muted,#647168);font-size:.72rem}
+.wa-conversation span{font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wa-thread-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wa-messages{display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:420px;overflow:auto;padding:8px 2px}
+.wa-message{max-width:88%;padding:10px 12px;border-radius:12px;background:var(--surface-soft,#f3f6f4);color:var(--text,#17251e)}
+.wa-message.outbound{align-self:flex-end;background:#e5f2ea}
+.wa-message p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.wa-reply-form{display:grid;gap:8px;margin-top:10px}
+.wa-reply-form textarea{min-height:78px;resize:vertical}
+.wa-template-row{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:10px}
+.wa-template-select{display:grid;gap:6px;flex:1 1 240px}
+.wa-consent-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border,#dfe7e2)}
+.wa-consent-form h3{grid-column:1/-1;margin:0}
+.wa-consent-form button{align-self:end;min-height:44px}
+.wa-empty{padding:14px;color:var(--muted,#65736a);font-size:.88rem}
+@media(max-width:760px){.wa-tool-grid{grid-template-columns:1fr}.wa-conversations{max-height:260px}.wa-consent-form{grid-template-columns:1fr}.wa-message{max-width:96%}#whatsapp-business-console{padding:14px}}
+html[data-ephinta-theme="dark"] #whatsapp-business-console{background:var(--surface,#17231d);color:var(--text,#eef5f0);border-color:var(--border,#34433a)}
+html[data-ephinta-theme="dark"] .wa-sidebar,html[data-ephinta-theme="dark"] .wa-thread{background:var(--surface,#17231d);border-color:var(--border,#34433a)}
+html[data-ephinta-theme="dark"] .wa-conversation,html[data-ephinta-theme="dark"] .wa-status,html[data-ephinta-theme="dark"] .wa-message{background:var(--surface-soft,#202e26);color:var(--text,#eef5f0);border-color:var(--border,#34433a)}
