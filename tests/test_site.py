@@ -44,7 +44,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
         if intro.is_displayed():
             self.click_safely(intro.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]"))
         self.wait.until(EC.visibility_of_element_located((By.ID, "view-home")))
-        self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
+        self.wait.until(EC.presence_of_element_located((By.ID, "metric-total")))
+        self.wait.until(EC.presence_of_element_located((By.ID, "hashtag-feed")))
 
 
 
@@ -71,19 +72,17 @@ class SarafadeenBrowserReview(unittest.TestCase):
                        "Agriculture & Solid Minerals", "Defending Lives & Property"):
             self.assertIn(pillar, page_text)
         self.assertIn("APC", page_text)
-        self.assertFalse(self.driver.find_element(By.ID, "client-command-centre").is_displayed())
+        self.assertFalse(self.driver.find_elements(By.ID, "client-command-centre"))
         self.screenshot("apc-campaign-landing.png")
 
     def test_dashboard_is_apc_and_subject_scoped(self):
         self.open_dashboard()
-        panel = self.wait.until(EC.visibility_of_element_located((By.ID, "client-command-centre")))
         self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
         self.assertIn("APC · BSA OYO", self.driver.find_element(By.CLASS_NAME, "brand").text)
         self.assertIn("APC · Sharafadeen Alli dashboard", self.driver.find_element(By.ID, "view-home").text)
         self.assertFalse(self.driver.find_elements(By.ID, "election-context"))
         self.assertFalse(self.driver.find_elements(By.ID, "election-field-list"))
         self.assertNotIn("Other candidates, parties & offices", self.driver.page_source)
-        self.assertIn("Oyo public affairs at a glance", panel.text)
         self.screenshot("homepage-dashboard.png")
 
     def screenshot(self, name):
@@ -111,14 +110,14 @@ class SarafadeenBrowserReview(unittest.TestCase):
         stylesheets = self.driver.execute_script(
             "return Array.from(document.styleSheets).map(s => s.href || '').join('\\n')"
         )
-        self.assertIn("client-command-centre.css", stylesheets)
+        self.assertIn("apc-bsa-frontdoor.css", stylesheets)
         sidebar_bg = self.driver.execute_script(
-            "return getComputedStyle(document.querySelector('.sidebar')).backgroundImage"
+            "return getComputedStyle(document.querySelector('.brand-mark')).backgroundImage"
         )
         self.assertIn("linear-gradient", sidebar_bg)
-        self.assertTrue(self.driver.find_element(By.ID, "public-kpis").is_displayed())
-        self.assertTrue(self.driver.find_element(By.ID, "public-topic-chart").is_displayed())
-        self.assertTrue(self.driver.find_element(By.ID, "public-source-chart").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "metric-total").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "activity-chart").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "platform-breakdown").is_displayed())
 
     def test_theme_toggle_switches_and_persists(self):
         self.open_dashboard()
@@ -185,27 +184,17 @@ class SarafadeenBrowserReview(unittest.TestCase):
         )
         self.assertIn("Inter", font)
 
-    def test_client_dashboard_is_analytics_first(self):
+    def test_dashboard_home_is_subject_specific(self):
         self.open_dashboard()
-        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
-        self.assertIn("Oyo public affairs at a glance", panel.text)
-        self.assertTrue(panel.find_element(By.ID, "public-kpis").is_displayed())
-        for element_id in ("public-summary-text", "public-topic-chart", "public-source-chart", "public-trend-chart", "public-news-themes", "public-language-chart", "public-measurement-kpis", "public-research-summary", "public-evidence-report", "public-report-kpis", "public-report-platforms", "public-report-topics", "public-report-runs", "public-report-recommendations"):
-            self.assertTrue(panel.find_element(By.ID, element_id).is_displayed(), element_id)
-        self.assertNotIn("CampTech WhatsApp Business", panel.text)
-        self.assertNotIn("Recently collected posts", panel.text)
-        self.assertNotIn("Bluesky live search", panel.text)
-        self.screenshot("client-command-centre.png")
-
-    def test_customer_home_does_not_show_individual_stories_or_admin_tools(self):
-        self.open_dashboard()
-        panel = self.driver.find_element(By.ID, "client-command-centre")
-        self.assertNotIn("CampTech WhatsApp Business", panel.text)
-        self.assertNotIn("Recently collected posts", panel.text)
-        self.assertNotIn("Monitoring team tools and source coverage", panel.text)
-        self.assertTrue(panel.find_element(By.ID, "public-topic-chart").is_displayed())
-        self.assertTrue(panel.find_element(By.ID, "public-source-chart").is_displayed())
-
+        home = self.driver.find_element(By.ID, "view-home")
+        self.assertIn("APC · Sharafadeen Alli dashboard", home.text)
+        self.assertIn("Sharafadeen", home.text)
+        for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources",
+                           "activity-chart", "platform-breakdown", "hashtag-feed"):
+            self.assertTrue(home.find_element(By.ID, element_id).is_displayed(), element_id)
+        self.assertFalse(self.driver.find_elements(By.ID, "client-command-centre"))
+        self.assertFalse(self.driver.find_elements(By.ID, "public-summary-text"))
+        self.screenshot("subject-dashboard.png")
 
     def test_public_post_url_submission_panel_is_present_and_secure(self):
         self.open_dashboard()
