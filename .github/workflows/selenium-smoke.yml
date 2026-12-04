@@ -54,10 +54,11 @@ jobs:
                   assert panel.find_element(By.ID, element_id).is_displayed(), element_id + " missing"
               assert "CampTech WhatsApp Business" not in panel.text
               editorial = driver.find_element(By.ID, "view-editorial")
-              assert "Editorial review & promotion tracking" in editorial.text
+              editorial_text = editorial.get_attribute("textContent")
+              assert "Editorial review & promotion tracking" in editorial_text
               assert driver.find_element(By.ID, "editorial-admin-token").get_attribute("type") == "password"
               assert driver.find_element(By.ID, "editorial-programme-form")
-              assert "does not create, target or launch ads" in editorial.get_attribute("textContent")
+              assert "does not create, target or launch ads" in editorial_text
               assert "Recently collected posts" not in panel.text
               integrations = driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]")
               driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
