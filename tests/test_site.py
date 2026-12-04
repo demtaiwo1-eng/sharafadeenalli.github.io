@@ -48,7 +48,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         panel = self.wait.until(EC.visibility_of_element_located((By.ID, "client-command-centre")))
         self.assertTrue(self.driver.find_element(By.ID, "intro-page").get_attribute("hidden"))
         self.assertIn("CAMPTECH OYO", self.driver.find_element(By.CLASS_NAME, "brand").text)
-        self.assertIn("Your monitoring at a glance", panel.text)
+        self.assertIn("What is happening, and what needs attention?", panel.text)
         self.screenshot("homepage-dashboard.png")
 
     def screenshot(self, name):
