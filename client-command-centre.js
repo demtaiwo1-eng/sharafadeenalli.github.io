@@ -64,10 +64,9 @@
     kpis.innerHTML='<div class="cc-loading">Refreshing the monitoring brief…</div>';
     advice.innerHTML="";
     try{
-      const [performance,coverage,trend,watchlist,webhook]=await Promise.all([
+      const [performance,coverage,watchlist,webhook]=await Promise.all([
         get("/v1/monitoring/performance?days=30"),
         get("/v1/monitoring/coverage"),
-        get("/v1/monitoring/analytics?type=trend&days=14"),
         get("/v1/monitoring/page-watchlist"),
         get("/v1/monitoring/webhook-readiness")
       ]);
@@ -77,12 +76,12 @@
       const sourceRate=providers.length?successful/providers.length*100:0;
       const publicFacebook=providers.find(item=>item.platform==="facebook")?.diagnostics||{};
       const watched=Number(watchlist.count||0);
-      const daily=(trend.findings?.dailyTrend||[]).slice(-14);
-      const recent=daily.slice(-7).reduce((sum,item)=>sum+Number(item.posts||0),0);
-      const previous=daily.slice(0,7).reduce((sum,item)=>sum+Number(item.posts||0),0);
-      const growth=previous>0?(recent-previous)/previous*100:null;
+      const recent=Number(metrics.recent7Posts||0);
+      const previous=Number(metrics.previous7Posts||0);
+      const growth=metrics.discussionGrowthPct==null?null:Number(metrics.discussionGrowthPct);
       kpis.innerHTML=[
         ['Collected posts',number(sample.posts),'Last 30 days'],
+        ['Mention velocity',Number(metrics.mentionVelocityPerDay||0).toFixed(2)+'/day','Average collected posts per day'],
         ['Comments collected',number(sample.comments),'From accessible sources'],
         ['Questions in comments',pct(metrics.questionSharePct),'Question-mark indicators'],
         ['Source checks succeeding',providers.length?pct(sourceRate):'—',successful+' of '+providers.length+' sources']
@@ -101,11 +100,11 @@
       const ids=watchlist.pageIds||[];
       $("#cc-webhook").innerHTML='<h4>Meta event notifications</h4><p><strong>Callback URL:</strong> <code>'+esc(webhook.callbackUrl)+'</code></p><p>Verification token: <strong>'+(webhook.verificationTokenConfigured?'configured':'not configured')+'</strong> · Meta app secret: <strong>'+(webhook.appSecretConfigured?'configured':'not configured')+'</strong></p><p>Subscribe the Meta app to Facebook Page <code>feed</code> events and Instagram <code>comments</code>/<code>mentions</code> events. The Page or professional account must also be subscribed and Meta must approve the relevant permissions.</p><p>Set a long random <code>META_WEBHOOK_VERIFY_TOKEN</code> privately in Render. Do not paste it into this dashboard or chat. Webhook events trigger a fresh permitted collection; they do not bypass provider permissions.</p>';
       $("#cc-watchlist").innerHTML=watched?'<p><strong>'+watched+' Page IDs configured</strong></p><div class="cc-page-ids">'+ids.map(id=>'<code>'+esc(id)+'</code>').join("")+'</div><p>To change this list, edit <code>META_WATCH_PAGE_IDS</code> in the backend service environment and redeploy. IDs are configuration only; they do not prove that Meta has approved access.</p>':'<p><strong>No public Pages are on the watchlist yet.</strong></p><p>In the backend service environment, set <code>META_WATCH_PAGE_IDS</code> to comma-separated public Facebook Page IDs. Keep this list focused on Pages relevant to the monitoring brief.</p>';
-      $("#cc-source-health").innerHTML=providers.length?providers.map(item=>{
+      $("#cc-source-health").innerHTML='<p>Median response time: not available until the collector can distinguish an authorised Page response from another commenter. Content interaction rate: not available until approved Page reach/impression metrics are collected.</p>'+(providers.length?providers.map(item=>{
         const d=item.diagnostics||{};
         const label=item.platform==="facebook"&&d.publicPagesConfigured?Number(d.publicPagesChecked||0)+" of "+Number(d.publicPagesConfigured)+" public Pages checked":"";
         return '<div class="cc-source-row"><strong>'+esc(item.platform)+'</strong><span class="cc-status cc-status-'+esc(item.status||"unknown")+'">'+esc(String(item.status||"unknown").replaceAll("_"," "))+'</span><small>'+esc(label||Number(item.postsSeen||0)+" matching records saved · "+Number(item.errors||0)+" errors")+'</small></div>';
-      }).join(""):'<p>No collection runs have been recorded yet.</p>';
+      }).join(""):'<p>No collection runs have been recorded yet.</p>');
     }catch(error){
       kpis.innerHTML='<div class="cc-loading">The live summary is unavailable: '+esc(error.message)+'. The main dashboard remains available; check the API connection.</div>';
       advice.innerHTML=recommendation("Check the monitoring service","Refresh after the API and database connection are available.","watch");
