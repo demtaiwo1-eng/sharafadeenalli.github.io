@@ -48,7 +48,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def test_geographic_source_coverage_controls_are_present(self):
         self.open_dashboard()
-        self.driver.find_element(By.CSS_SELECTOR, '[data-view="monitoring"]').click()
+        self.click_safely(self.driver.find_element(By.CSS_SELECTOR, '[data-view="monitoring"]'))
         panel = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "geo-evidence-panel")))
         self.assertIn("Geographic source mentions", panel.text)
         for label in ("33 LGAs", "14 Federal constituencies", "32 State constituencies", "3 Senatorial districts"):
