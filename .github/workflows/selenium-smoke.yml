@@ -62,7 +62,7 @@ jobs:
               menu_text = " ".join(link.text for link in menu_links)
               assert "Settings" not in menu_text
               assert not driver.find_elements(By.CSS_SELECTOR, "#sidebar nav [data-view='integrations']")
-              assert [link.text for link in menu_links] == ["Dashboard", "Latest updates", "Analytics & sources", "Evidence & progress"]
+              assert [link.text for link in menu_links] == ["Dashboard", "APC & subject updates", "Analytics & sources", "Evidence & progress"]
               home = driver.find_element(By.ID, "view-home")
               assert "APC · Sharafadeen Alli dashboard" in home.text
               for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources", "activity-chart", "platform-breakdown", "hashtag-feed"):
