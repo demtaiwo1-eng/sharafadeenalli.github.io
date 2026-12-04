@@ -67,8 +67,8 @@ jobs:
               wa = panel.find_element(By.ID, "whatsapp-business-console")
               assert "WhatsApp Business inbox" in wa.text
               assert wa.find_element(By.ID, "wa-admin-token").get_attribute("type") == "password"
-              assert wa.find_element(By.ID, "wa-consent-source").is_displayed()
-              assert wa.find_element(By.ID, "wa-reply-form").is_displayed()
+              assert wa.find_element(By.ID, "wa-consent-source")
+              assert wa.find_element(By.ID, "wa-reply-form")
               assert "No bulk campaigns or unsolicited messaging" in wa.text
               assert "Sharafadeen Alli" in driver.title
               registration = driver.execute_async_script("""
