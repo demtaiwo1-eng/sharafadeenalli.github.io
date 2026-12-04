@@ -163,16 +163,6 @@
       "runningMate": "ADETUNJI ADENIYI TEMITOPE"
     },
     {
-      "name": "AZZAN WAHEED OLANREWAJU",
-      "office": "governor",
-      "officeLabel": "Oyo State Governorship",
-      "party": "ZLP",
-      "constituency": "Oyo State",
-      "status": "INEC final list · 31 October 2026",
-      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
-      "runningMate": "OLADOKUN AJIBOLA JOHNSON"
-    },
-    {
       "name": "JIMOH SHAKIRULAHI ORANKAN",
       "office": "senate",
       "officeLabel": "Senatorial District",
@@ -517,7 +507,7 @@
     {
       "office": "governor",
       "title": "Oyo governorship · complete official list",
-      "description": "All 17 gubernatorial tickets, including deputy-governorship nominees.",
+      "description": "All 16 gubernatorial tickets, including deputy-governorship nominees.",
       "published": "31 October 2026",
       "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
     },
@@ -526,7 +516,7 @@
       "title": "Oyo House of Representatives · official list",
       "description": "Candidates across Oyo State’s federal constituencies.",
       "published": "31 October 2026",
-      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/c45831d4-7d94-4bff-8af2-bd6f1c8b1b78-final-list-oyo-house-of-representatives.pdf"
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c45831d4-7d94-4bff-8af2-bd6f1c8b1b78-final-list-oyo-house-of-representatives.pdf"
     },
     {
       "office": "assembly",
