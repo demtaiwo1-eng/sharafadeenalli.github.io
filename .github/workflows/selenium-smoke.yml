@@ -60,9 +60,14 @@ jobs:
               assert driver.find_element(By.ID, "editorial-programme-form")
               assert "Public presence score" in editorial_text
               assert driver.find_element(By.ID, "presence-admin-token").get_attribute("type") == "password"
-              assert driver.find_element(By.ID, "presence-kpi-evidence-form")
+              kpi_panel = driver.find_element(By.XPATH, "//*[@id='presence-kpi-title']/ancestor::section[contains(@class,'presence-kpi-panel')]")
+              kpi_text = kpi_panel.get_attribute("textContent")
+              assert "Automatic pass/fail checks" in kpi_text
+              assert "Run automatic check" in kpi_text
+              assert not driver.find_elements(By.ID, "presence-kpi-evidence-form")
+              assert not driver.find_elements(By.CSS_SELECTOR, "[data-presence-review]")
               assert driver.find_element(By.ID, "presence-kpi-evidence-list")
-              assert "Unmeasured, pending, rejected or expired evidence earns zero" in editorial_text
+              assert "Only current automatic PASS results earn points" in editorial_text
               assert "does not create, target or launch ads" in editorial_text
               assert "Recently collected posts" not in panel.text
               integrations = driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]")
