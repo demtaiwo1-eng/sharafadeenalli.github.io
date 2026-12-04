@@ -1,6 +1,8 @@
 name: CampTech dashboard Selenium smoke test
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "37 * * * *"
