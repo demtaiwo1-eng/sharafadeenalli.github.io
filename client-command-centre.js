@@ -76,6 +76,7 @@
       </div>
       <div class="public-research-archive" id="public-research-archive"><div class="public-chart-head"><span class="eyebrow">EXPANDED WEB DISCOVERY</span><h3>Search-index research archive</h3></div><div id="public-research-summary" class="public-research-summary"><span>Search discovery archive is waiting for its first scheduled collection.</span></div><p class="public-note">Search results are research leads, not verified news. Items remain unpublished until reviewed.</p></div>
       <div class="public-measurement-panel" id="public-measurement-panel"><div class="public-chart-head"><span class="eyebrow">RESEARCH-GRADE DESCRIPTIVE INDICATORS</span><h3>Media presence &amp; data quality</h3></div><div id="public-measurement-kpis" class="public-measurement-kpis"><div class="cc-loading">Calculating coverage indicators…</div></div><p class="public-note">These are descriptive measures of the accessible sample, not a rating of a person or party, public approval, voter preference or election forecast.</p></div>
+      <section class="public-report-panel" id="public-evidence-report"><div class="public-chart-head"><span class="eyebrow">AUTOMATED PERIODIC REPORT</span><h3>Public evidence report · 30 days</h3></div><div id="public-report-kpis" class="public-report-kpis"><div class="cc-loading">Preparing evidence report…</div></div><div class="public-report-grid"><div><h4>Platform coverage</h4><div id="public-report-platforms"><p class="public-chart-empty">Waiting for live collection report.</p></div></div><div><h4>Issue distribution</h4><div id="public-report-topics"><p class="public-chart-empty">Waiting for topic analysis.</p></div></div><div><h4>Latest collection runs</h4><div id="public-report-runs"><p class="public-chart-empty">Waiting for latest source checks.</p></div></div></div><p id="public-report-interpretation" class="public-note">The report summarises accessible records and collection status; it does not infer public approval or electoral outcomes.</p></section>
       <div class="public-lower-grid">
         ${chartCard("Top news themes","SHORT NEWS SUMMARY",'<div id="public-news-themes" class="public-theme-list"><div class="cc-loading">Summarising collected news…</div></div>')}
         ${chartCard("Language signals","AUTOMATED TEXT INDICATORS",'<div id="public-language-chart" class="public-chart-body"><div class="cc-loading">Reviewing language…</div></div><p class="public-note">These are simple word-pattern indicators in collected text, not a poll, verified sentiment measure or evidence of public support.</p>')}
@@ -90,7 +91,7 @@
     const summary=$("#public-summary-text"),kpis=$("#public-kpis");if(!summary||!kpis)return;
     summary.textContent="Refreshing the public overview…";
     try{
-      const [performance,collection,analytics,researchSummary]=await Promise.all([get("/v1/monitoring/performance?days=30"),get("/v1/monitoring/collected?limit=100"),get("/v1/monitoring/analytics?type=issue_map&days=30"),get("/v1/monitoring/research/summary?days=30").catch(()=>null)]);
+      const [performance,collection,analytics,researchSummary,evidenceReport]=await Promise.all([get("/v1/monitoring/performance?days=30"),get("/v1/monitoring/collected?limit=100"),get("/v1/monitoring/analytics?type=issue_map&days=30"),get("/v1/monitoring/research/summary?days=30").catch(()=>null),get("/v1/monitoring/report?days=30").catch(()=>null)]);
       const items=collection.items||[],groups=classify(items),sample=performance.sample||{},metrics=performance.metrics||{};
       summary.textContent=makeSummary(items,groups.topics,performance);
       $("#public-updated").textContent="Updated "+new Date(collection.generatedAt||Date.now()).toLocaleTimeString();
@@ -103,6 +104,23 @@
         }else{
           researchTarget.textContent="The expanded search archive is not connected yet. Existing platform and news monitoring remains available.";
         }
+      }
+      const reportKpis=$("#public-report-kpis"),reportPlatforms=$("#public-report-platforms"),reportTopics=$("#public-report-topics"),reportRuns=$("#public-report-runs");
+      if(evidenceReport){
+        const o=evidenceReport.overview||{};
+        if(reportKpis)reportKpis.innerHTML=[
+          ["Records in period",number(o.periodRecords||0)],["Last 7 days",number(o.last7Days||0)],["Active platforms",number(o.activePlatforms||0)],
+          ["Dated records",pct(o.datedRecordsPct||0)],["Source links",pct(o.sourceLinkPct||0)],["Explicit Oyo evidence",pct(o.explicitOyoEvidencePct||0)]
+        ].map(x=>'<article class="public-report-kpi"><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong></article>').join("");
+        if(reportPlatforms)reportPlatforms.innerHTML=(evidenceReport.platforms||[]).map(x=>'<div class="public-report-row"><span>'+esc(x.platform)+'</span><strong>'+number(x.records)+'</strong></div>').join("")||'<p class="public-chart-empty">No dated records in this period.</p>';
+        if(reportTopics)reportTopics.innerHTML=(evidenceReport.topics||[]).slice(0,7).map(x=>'<div class="public-report-row"><span>'+esc(x.topic)+'</span><strong>'+number(x.records)+'</strong></div>').join("")||'<p class="public-chart-empty">No classified topics yet.</p>';
+        if(reportRuns)reportRuns.innerHTML=(evidenceReport.latestRuns||[]).slice(0,8).map(x=>'<div class="public-report-row"><span>'+esc(x.platform)+' · '+esc(x.status)+'</span><small>'+number(x.posts_seen||0)+' posts / '+number(x.errors_count||0)+' errors</small></div>').join("")||'<p class="public-chart-empty">No collection runs are recorded.</p>';
+        const reportNote=$("#public-report-interpretation");if(reportNote)reportNote.textContent=evidenceReport.interpretation||"Descriptive indicators from accessible records only.";
+      }else{
+        if(reportKpis)reportKpis.textContent="The full evidence report is waiting for the updated analytics API deployment.";
+        if(reportPlatforms)reportPlatforms.innerHTML='<p class="public-chart-empty">Waiting for live collection report.</p>';
+        if(reportTopics)reportTopics.innerHTML='<p class="public-chart-empty">Waiting for topic analysis.</p>';
+        if(reportRuns)reportRuns.innerHTML='<p class="public-chart-empty">Waiting for latest source checks.</p>';
       }
       const measurement=analytics?.findings?.mediaMeasurements;
       const indicators=measurement?.indicators||{};
