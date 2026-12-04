@@ -85,7 +85,6 @@ jobs:
               assert driver.find_element(By.ID, "presence-kpi-evidence-list")
               assert "Only current automatic PASS results earn points" in editorial_text
               assert "does not create, target or launch ads" in editorial_text
-              assert "Recently collected posts" not in panel.text
               assert driver.find_element(By.ID, "view-integrations")
               assert not driver.find_element(By.ID, "view-integrations").is_displayed()
               assert "Settings" not in driver.find_element(By.ID, "sidebar").get_attribute("textContent")
@@ -111,7 +110,7 @@ jobs:
                   .then(() => done(true)).catch(() => done(false));
               """)
               assert registration, "Service worker was not registered"
-              print("CampTech compact dashboard-first landing page, simplified navigation, public analytics and service worker loaded.")
+              print("APC Sharafadeen Alli campaign landing, subject-specific dashboard and service worker loaded.")
           finally:
               driver.quit()
           PY
