@@ -35,12 +35,14 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def setUp(self):
         self.driver.get(BASE_URL)
-        self.wait.until(EC.visibility_of_element_located((By.ID, "view-home")))
 
     def click_safely(self, element):
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", element)
 
     def open_dashboard(self):
+        intro = self.driver.find_element(By.ID, "intro-page")
+        if intro.is_displayed():
+            self.click_safely(intro.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]"))
         self.wait.until(EC.visibility_of_element_located((By.ID, "view-home")))
         self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
 
@@ -57,34 +59,30 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertIn("not voter counts", panel_text.lower())
         self.screenshot("geographic-source-coverage.png")
 
-    def test_official_oyo_2027_candidate_registers(self):
-        panel = self.wait.until(EC.presence_of_element_located((By.ID, "election-context")))
-        self.wait.until(lambda d: "ALLI SHARAF ADEEN ABIODUN" in d.find_element(By.ID, "election-field-list").text)
-        field = panel.find_element(By.ID, "election-field-list")
-        self.assertIn("ORIYOMI HAMZAT ABDULRAHMAN", field.text)
-        first_candidate = field.find_elements(By.CSS_SELECTOR, ".election-actor-card")[0]
-        self.assertIn("MAIN MONITORING SUBJECT", first_candidate.get_attribute("textContent"))
-        self.assertIn("ALLI SHARAF ADEEN ABIODUN", first_candidate.get_attribute("textContent"))
-        self.assertIn("Oyo House of Representatives", field.text)
-        self.assertIn("Oyo State House of Assembly", field.text)
-        self.assertGreaterEqual(len(field.find_elements(By.CSS_SELECTOR, ".election-actor-card")), 58)
-        payload = self.driver.execute_async_script("""
-            const done = arguments[0];
-            fetch("./election-field.json", {cache:"no-store"})
-              .then(r => r.json()).then(done).catch(() => done(null));
-        """)
-        self.assertIsNotNone(payload)
-        self.assertEqual(55, len(payload["candidates"]))
-        self.assertEqual(17, sum(x["office"] == "governor" for x in payload["candidates"]))
-        self.assertEqual(38, sum(x["office"] == "senate" for x in payload["candidates"]))
-        self.assertEqual(4, len(payload["registers"]))
-        self.assertTrue(all(x["sourceUrl"].startswith("https://") for x in payload["registers"]))
-        self.screenshot("election-registers.png")
+    def test_apc_campaign_landing_has_published_manifesto_and_journey(self):
+        intro = self.wait.until(EC.visibility_of_element_located((By.ID, "intro-page")))
+        page_text = intro.get_attribute("textContent")
+        self.assertIn("Senator Sharafadeen Abiodun Alli", page_text)
+        self.assertIn("Oyo AHEAD: seven pillars, one plan.", page_text)
+        self.assertIn("A PUBLIC-SERVICE JOURNEY", page_text)
+        self.assertIn("17 APR 2026", page_text)
+        for pillar in ("Autonomy for Local Governments", "Advancing Infrastructure", "Health",
+                       "Education & Human Capital", "Economy, Investment & Jobs",
+                       "Agriculture & Solid Minerals", "Defending Lives & Property"):
+            self.assertIn(pillar, page_text)
+        self.assertIn("APC", page_text)
+        self.assertFalse(self.driver.find_element(By.ID, "client-command-centre").is_displayed())
+        self.screenshot("apc-campaign-landing.png")
 
-    def test_dashboard_is_the_first_screen(self):
+    def test_dashboard_is_apc_and_subject_scoped(self):
+        self.open_dashboard()
         panel = self.wait.until(EC.visibility_of_element_located((By.ID, "client-command-centre")))
-        self.assertTrue(self.driver.find_element(By.ID, "intro-page").get_attribute("hidden"))
-        self.assertIn("CAMPTECH OYO", self.driver.find_element(By.CLASS_NAME, "brand").text)
+        self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
+        self.assertIn("APC · BSA OYO", self.driver.find_element(By.CLASS_NAME, "brand").text)
+        self.assertIn("APC · Sharafadeen Alli dashboard", self.driver.find_element(By.ID, "view-home").text)
+        self.assertFalse(self.driver.find_elements(By.ID, "election-context"))
+        self.assertFalse(self.driver.find_elements(By.ID, "election-field-list"))
+        self.assertNotIn("Other candidates, parties & offices", self.driver.page_source)
         self.assertIn("Oyo public affairs at a glance", panel.text)
         self.screenshot("homepage-dashboard.png")
 
@@ -97,8 +95,9 @@ class SarafadeenBrowserReview(unittest.TestCase):
             "light",
             self.driver.find_element(By.TAG_NAME, "html").get_attribute("data-ephinta-theme"),
         )
-        self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
-        self.assertTrue(self.driver.find_element(By.ID, "client-command-centre").is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, "intro-page").is_displayed())
+        self.assertFalse(self.driver.find_element(By.ID, "client-command-centre").is_displayed())
+        self.assertIn("Oyo AHEAD: seven pillars, one plan.", self.driver.find_element(By.ID, "intro-page").text)
         self.screenshot("homepage-light.png")
 
     def test_dashboard_opens_without_an_intro_or_extra_step(self):
