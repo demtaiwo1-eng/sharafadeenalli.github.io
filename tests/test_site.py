@@ -192,5 +192,16 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.screenshot("client-command-centre.png")
 
 
+
+    def test_whatsapp_business_workspace_is_present_and_private(self):
+        self.open_dashboard()
+        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
+        whatsapp = panel.find_element(By.CSS_SELECTOR, ".cc-whatsapp")
+        self.assertIn("CampTech WhatsApp Business", whatsapp.text)
+        details = whatsapp.find_element(By.CSS_SELECTOR, "details.cc-whatsapp-admin")
+        self.assertFalse(details.get_attribute("open"))
+        self.assertTrue(details.find_element(By.ID, "cc-whatsapp-token").get_attribute("type") == "password")
+        self.assertTrue(details.find_element(By.ID, "cc-whatsapp-load").is_displayed())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
