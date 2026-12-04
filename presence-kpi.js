@@ -35,7 +35,7 @@
   async function loadScore(){const data=await request("/score");renderScore(data);}
   async function loadCriteria(){
     const result=await request("/criteria");criteria=result.items||[];
-    $("#presence-criterion").innerHTML=criteria.map(item=>'<option value="'+esc(item.criterionKey)+'">'+esc(item.title)+' ('+Number(item.points)+' pts)</option>').join("");
+    $("#presence-criterion").innerHTML=criteria.map(item=>'<option value="'+esc(item.criterionKey)+'" data-freshness-days="'+Number(item.freshnessDays)+'">'+esc(item.title)+' ('+Number(item.points)+' pts)</option>').join("");
   }
   async function loadEvidence(){
     const result=await request("/evidence"),items=result.items||[];
@@ -51,7 +51,7 @@
     const body=Object.fromEntries(form.entries());
     body.numerator=Number(body.numerator);body.denominator=Number(body.denominator);
     body.observedAt=new Date(body.observedAt).toISOString();body.validUntil=new Date(body.validUntil+"T23:59:59").toISOString();
-    try{await request("/evidence",{method:"POST",body:JSON.stringify(body)});event.target.reset();$("#presence-observed-at").value=new Date().toISOString().slice(0,10);$("#presence-valid-until").value=new Date(Date.now()+14*86400000).toISOString().slice(0,10);status("Evidence submitted for human review. It has not increased the score yet.");await loadEvidence();}
+    try{await request("/evidence",{method:"POST",body:JSON.stringify(body)});event.target.reset();$("#presence-observed-at").value=new Date().toISOString().slice(0,10);$("#presence-valid-until").value=new Date(Date.now()+7*86400000).toISOString().slice(0,10);status("Evidence submitted for human review. It has not increased the score yet.");await loadEvidence();}
     catch(error){status(error.message,true);}
   });
   $("#presence-kpi-evidence-list")?.addEventListener("click",async event=>{
