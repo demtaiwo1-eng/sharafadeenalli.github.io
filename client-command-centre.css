@@ -59,3 +59,8 @@ html[data-ephinta-theme="dark"] .cc-insights h4{color:var(--text,#eef5f0)}
 .cc-whatsapp-conversation>div{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
 .cc-whatsapp-conversation p{margin:.45rem 0;overflow-wrap:anywhere}
 .cc-whatsapp-conversation small{display:block;color:var(--muted,#667782);font-size:.78rem}
+
+.cc-live-search{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.9rem 0 1.1rem;padding:.9rem 1rem;border:1px solid var(--border,#dce5e8);border-radius:12px;background:var(--surface-muted,#f4f7f8);color:var(--text,#17212b)}
+.cc-live-search>div{display:grid;gap:.2rem}
+.cc-live-search strong{font-size:.95rem}
+.cc-live-search small{color:var(--muted,#667782);font-size:.8rem}
