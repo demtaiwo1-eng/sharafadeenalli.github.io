@@ -87,6 +87,14 @@ jobs:
               assert not driver.find_element(By.ID, "view-integrations").is_displayed()
               assert "Settings" not in driver.find_element(By.ID, "sidebar").get_attribute("textContent")
               assert "Sharafadeen Alli" in driver.title
+              election_panel = driver.find_element(By.ID, "election-context")
+              assert "Election dates & the wider field" in election_panel.text
+              assert "Presidential & National Assembly" in election_panel.text
+              assert "Governorship & State House of Assembly" in election_panel.text
+              assert "Other candidates, parties & offices" in election_panel.text
+              assert "No independently verified candidate records" in election_panel.text
+              assert driver.find_element(By.ID, "election-office-filter")
+              assert driver.find_element(By.ID, "election-party-filter")
               registration = driver.execute_async_script("""
                 const done = arguments[0];
                 navigator.serviceWorker.register("./sw.js")
