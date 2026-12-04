@@ -244,6 +244,12 @@
      <label>Submitted by<input name="submittedBy" maxlength="120" value="CampTech operator"></label>
      <button class="btn primary" type="submit">Submit evidence for human review</button>
     </form>
+    <div class="presence-kpi-bridge">
+     <h4>Generate evidence from editorial review</h4>
+     <p class="map-note">Build a pending KPI submission from the complete rolling 30-day editorial sample. Counts are calculated by the API; the operator cannot type or select the numerator or denominator. A separate reviewer must still approve it.</p>
+     <label>Editorial evidence criterion<select id="presence-editorial-criterion"><option value="verified_public_updates">Verified public updates</option><option value="source_attribution">Source attribution and factual review</option><option value="public_activity_evidence">Public activity evidence</option></select></label>
+     <button class="btn secondary" id="presence-editorial-generate" type="button">Generate pending evidence</button>
+    </div>
    </section>
    <section class="presence-kpi-panel"><div class="panel-head"><div><h3>Evidence register and review queue</h3><p class="map-note">Every submission, verification and rejection is retained in the audit trail.</p></div></div><div id="presence-kpi-evidence-list" class="presence-kpi-evidence-list"><div class="empty-state">No evidence loaded.</div></div></section>
   </div>
