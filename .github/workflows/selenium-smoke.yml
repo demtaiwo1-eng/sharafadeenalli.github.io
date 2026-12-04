@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate dashboard JavaScript syntax
-        run: node --check app.js && node --check client-command-centre.js
+        run: node --check app.js && node --check client-command-centre.js && node --check whatsapp-console.js
       - name: Install stable Chrome
         uses: browser-actions/setup-chrome@v2
         with:
@@ -64,6 +64,12 @@ jobs:
                   assert panel.find_element(By.ID, element_id).is_displayed(), element_id + " missing"
               for host in ("facebook.com", "instagram.com", "x.com", "youtube.com", "tiktok.com", "pinterest.com", "linkedin.com", "reddit.com"):
                   assert panel.find_element(By.CSS_SELECTOR, 'a[href*="' + host + '"]').is_displayed(), host + " account link missing"
+              wa = panel.find_element(By.ID, "whatsapp-business-console")
+              assert "WhatsApp Business inbox" in wa.text
+              assert wa.find_element(By.ID, "wa-admin-token").get_attribute("type") == "password"
+              assert wa.find_element(By.ID, "wa-consent-source").is_displayed()
+              assert wa.find_element(By.ID, "wa-reply-form").is_displayed()
+              assert "No bulk campaigns or unsolicited messaging" in wa.text
               assert "Sharafadeen Alli" in driver.title
               registration = driver.execute_async_script("""
                 const done = arguments[0];
