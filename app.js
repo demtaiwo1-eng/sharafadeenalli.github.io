@@ -12,7 +12,7 @@ function updateCards(list,target){target.innerHTML=list.length?list.map(x=>'<art
 function projectCards(list){$("#projects-list").innerHTML=list.length?list.map(x=>'<article class="record"><div class="record-meta">PROJECT · '+esc(x.status||"status not set")+'</div><h3>'+esc(x.name||"Untitled project")+'</h3><p>'+esc(x.description||"No description supplied.")+'</p><small class="muted">Last updated: '+esc(date(x.updatedAt))+'</small></article>').join(""):'<div class="empty-state">No project records available from the connected service.</div>'}
 async function loadAll(){try{const [u,p]=await Promise.all([request("/v1/public/updates?limit=30"),request("/v1/operations/projects")]);updates=Array.isArray(u)?u:(u.items||[]);projects=Array.isArray(p)?p:(p.items||[]);setStatus(true,"API responded successfully");if($("#updates-count"))$("#updates-count").textContent=updates.length;if($("#projects-count"))$("#projects-count").textContent=projects.length;updateCards(updates,$("#updates-list"));projectCards(projects)}catch(e){setStatus(false,e.message);if($("#updates-count"))$("#updates-count").textContent="—";if($("#projects-count"))$("#projects-count").textContent="—";$("#updates-list").innerHTML='<div class="empty-state">Public updates are not connected yet. Configure the API service to load real, sourced records.</div>';$("#projects-list").innerHTML='<div class="empty-state">Project records are not connected yet. No demonstration projects are being presented as real.</div>'}}
 
-async function renderGeographicEvidence(type=geoCoverageType){
+function renderGeographicEvidence(type=geoCoverageType){
  const target=$("#geo-evidence-list");if(!target||!geographyCoverage)return;
  geoCoverageType=type;
  const rows=Array.isArray(geographyCoverage[type])?geographyCoverage[type]:[];
@@ -38,7 +38,7 @@ async function loadGeographicEvidence(){
 }
 document.querySelectorAll("[data-geo-scope]").forEach(button=>button.addEventListener("click",()=>renderGeographicEvidence(button.dataset.geoScope)));
 
-function loadOyoScope(){
+async function loadOyoScope(){
  const coverage=$("#oyo-coverage"), modules=$("#analysis-modules");
  try{
   const result=await request("/v1/monitoring/scope");
