@@ -35,3 +35,9 @@ html[data-ephinta-theme="dark"] .cc-kpi{background:var(--surface-soft,#202e26);b
 html[data-ephinta-theme="dark"] .cc-kpi strong,html[data-ephinta-theme="dark"] .cc-recommendation h4,html[data-ephinta-theme="dark"] .cc-team-details>summary,html[data-ephinta-theme="dark"] .cc-advanced-details>summary{color:var(--text,#eef5f0)}
 html[data-ephinta-theme="dark"] .cc-recommendation{background:var(--surface,#17231d);border-color:var(--border,#34433a)}
 html[data-ephinta-theme="dark"] .cc-page-ids code{background:var(--surface-soft,#202e26);color:var(--text,#eef5f0)}
+
+.cc-insights{padding:12px 0;border-top:1px solid var(--border,#e2e9e4);color:var(--muted,#59675f);font-size:.88rem;line-height:1.6}
+.cc-insights h4{margin:0 0 8px;color:var(--text,#17251e)}
+.cc-insights-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:12px;margin:8px 0;border:1px solid var(--border,#e2e9e4);border-radius:10px;background:var(--surface-soft,#f7faf8)}
+.cc-insights-card strong,.cc-insights-card small{grid-column:1/-1}
+html[data-ephinta-theme="dark"] .cc-insights h4{color:var(--text,#eef5f0)}
