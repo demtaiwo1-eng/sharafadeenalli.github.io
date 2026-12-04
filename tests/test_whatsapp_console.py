@@ -1,11 +1,29 @@
+import unittest
 from pathlib import Path
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 
-def test_whatsapp_console_is_present_and_privacy_controls_are_visible(driver):
-    driver.get("file://" + str((Path(__file__).resolve().parents[1] / "index.html")))
-    panel = driver.find_element(By.ID, "whatsapp-business-console")
-    assert "WhatsApp Business inbox" in panel.text
-    assert driver.find_element(By.ID, "wa-admin-token").get_attribute("type") == "password"
-    assert driver.find_element(By.ID, "wa-consent-source")
-    assert driver.find_element(By.ID, "wa-reply-form")
-    assert "No bulk campaigns or unsolicited messaging" in panel.text
+class WhatsAppConsoleSmoke(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        options = Options()
+        options.add_argument("--headless=new")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
+        options.add_argument("--disable-gpu")
+        cls.driver = webdriver.Chrome(options=options)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.driver.quit()
+
+    def test_whatsapp_console_is_present_and_consent_controls_are_visible(self):
+        index = Path(__file__).resolve().parents[1] / "index.html"
+        self.driver.get(index.as_uri())
+        panel = self.driver.find_element(By.ID, "whatsapp-business-console")
+        self.assertIn("WhatsApp Business inbox", panel.text)
+        self.assertEqual("password", self.driver.find_element(By.ID, "wa-admin-token").get_attribute("type"))
+        self.assertTrue(self.driver.find_element(By.ID, "wa-consent-source"))
+        self.assertTrue(self.driver.find_element(By.ID, "wa-reply-form"))
+        self.assertIn("No bulk campaigns or unsolicited messaging", panel.text)
