@@ -208,5 +208,14 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertTrue(panel.find_element(By.ID, "public-source-chart").is_displayed())
 
 
+    def test_public_post_url_submission_panel_is_present_and_secure(self):
+        self.open_dashboard()
+        panel = self.driver.find_element(By.ID, "public-url-submission")
+        self.assertIn("Submit a public post URL", panel.text)
+        self.assertEqual("password", self.driver.find_element(By.ID, "url-submission-admin-token").get_attribute("type"))
+        self.assertIsNotNone(self.driver.find_element(By.ID, "public-post-url-form"))
+        self.assertIsNotNone(self.driver.find_element(By.ID, "url-submission-history"))
+        self.assertIn("never counted as collected", panel.text)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
