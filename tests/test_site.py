@@ -62,6 +62,9 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.wait.until(lambda d: "ALLI SHARAF ADEEN ABIODUN" in d.find_element(By.ID, "election-field-list").text)
         field = panel.find_element(By.ID, "election-field-list")
         self.assertIn("ORIYOMI HAMZAT ABDULRAHMAN", field.text)
+        first_candidate = field.find_elements(By.CSS_SELECTOR, ".election-actor-card")[0]
+        self.assertIn("MAIN MONITORING SUBJECT", first_candidate.get_attribute("textContent"))
+        self.assertIn("ALLI SHARAF ADEEN ABIODUN", first_candidate.get_attribute("textContent"))
         self.assertIn("Oyo House of Representatives", field.text)
         self.assertIn("Oyo State House of Assembly", field.text)
         self.assertGreaterEqual(len(field.find_elements(By.CSS_SELECTOR, ".election-actor-card")), 58)
