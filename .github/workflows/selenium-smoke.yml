@@ -57,7 +57,7 @@ jobs:
               assert "Editorial review & promotion tracking" in editorial.text
               assert driver.find_element(By.ID, "editorial-admin-token").get_attribute("type") == "password"
               assert driver.find_element(By.ID, "editorial-programme-form")
-              assert "does not create, target or launch ads" in editorial.text
+              assert "does not create, target or launch ads" in editorial.get_attribute("textContent")
               assert "Recently collected posts" not in panel.text
               integrations = driver.find_element(By.CSS_SELECTOR, "[data-view=integrations]")
               driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations)
