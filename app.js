@@ -4,15 +4,17 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=s=>{if(!s)return "Date not supplied";const d=new Date(s);return Number.isNaN(d.getTime())?esc(s):d.toLocaleString()};
 let updates=[],projects=[];
-const SUBJECT_SCOPE_NAME_RE=/\\b(?:sharafadeen|sarafadeen)\\w*\\b|\\balli\\s+sharaf\\s+adeen\\b/i;
+const SUBJECT_SCOPE_NAME_RE=/\b(?:sharafadeen|sarafadeen)\w*\b|\balli\s+sharaf\s+adeen\b/i;
 function isSubjectScopedRecord(record){
  const text=[record?.title,record?.summary,record?.topic,record?.category,record?.sourceName,record?.name,record?.description,record?.location,record?.subject].filter(Boolean).join(" ");
  const nameMatch=SUBJECT_SCOPE_NAME_RE.test(text);
- const manifestoMatch=/\\boyo\\s+ahead\\b/i.test(text);
- const apcMatch=/\\b(?:apc|all progressives congress)\\b/i.test(text);
- const oyoMatch=/\\b(?:oyo|ibadan)\\b/i.test(text);
- return nameMatch||manifestoMatch||(apcMatch&&oyoMatch);
+ const manifestoMatch=/\boyo\s+ahead\b/i.test(text);
+ const apcMatch=/\b(?:apc|all progressives congress)\b/i.test(text);
+ const oyoMatch=/\b(?:oyo|ibadan)\b/i.test(text);
+ const senatorMatch=/\bsen(?:ator)?\s+alli\b/i.test(text)&&oyoMatch;
+ return nameMatch||senatorMatch||manifestoMatch||(apcMatch&&oyoMatch);
 }
+
 let geographyCoverage=null,geoCoverageType="lgas";
 let monitorTimer=null,coverageTimer=null;
 async function request(path){if(!API)throw new Error("API not configured");const r=await fetch(API+path,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error("Service returned "+r.status);return r.json()}
