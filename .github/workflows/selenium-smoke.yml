@@ -93,6 +93,9 @@ jobs:
               assert "Governorship & State House of Assembly" in election_panel.text
               assert "Other candidates, parties & offices" in election_panel.text
               WebDriverWait(driver, 15).until(lambda d: "ALLI SHARAF ADEEN ABIODUN" in d.find_element(By.ID, "election-field-list").text)
+              office_filter = driver.find_element(By.ID, "election-office-filter")
+              driver.execute_script("arguments[0].value = 'all'; arguments[0].dispatchEvent(new Event('change', {bubbles:true}));", office_filter)
+              WebDriverWait(driver, 10).until(lambda d: "Oyo House of Representatives" in d.find_element(By.ID, "election-field-list").text)
               field_text = election_panel.find_element(By.ID, "election-field-list").text
               assert "ORIYOMI HAMZAT ABDULRAHMAN" in field_text
               assert "Oyo House of Representatives" in field_text
