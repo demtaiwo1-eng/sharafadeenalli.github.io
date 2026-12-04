@@ -92,7 +92,22 @@ jobs:
               assert "Presidential & National Assembly" in election_panel.text
               assert "Governorship & State House of Assembly" in election_panel.text
               assert "Other candidates, parties & offices" in election_panel.text
-              WebDriverWait(driver, 15).until(lambda d: "No independently verified candidate records" in d.find_element(By.ID, "election-field-list").text)
+              WebDriverWait(driver, 15).until(lambda d: "ALLI SHARAF ADEEN ABIODUN" in d.find_element(By.ID, "election-field-list").text)
+              office_filter = driver.find_element(By.ID, "election-office-filter")
+              driver.execute_script("arguments[0].value = 'all'; arguments[0].dispatchEvent(new Event('change', {bubbles:true}));", office_filter)
+              WebDriverWait(driver, 10).until(lambda d: "Oyo House of Representatives" in d.find_element(By.ID, "election-field-list").text)
+              field_text = election_panel.find_element(By.ID, "election-field-list").text
+              assert "ORIYOMI HAMZAT ABDULRAHMAN" in field_text
+              assert "Oyo House of Representatives" in field_text
+              assert "Oyo State House of Assembly" in field_text
+              register_data = driver.execute_async_script("""
+                const done = arguments[0];
+                fetch("./election-field.json", {cache:"no-store"}).then(r => r.json()).then(done).catch(() => done(null));
+              """)
+              assert register_data and len(register_data["candidates"]) == 54
+              assert len([x for x in register_data["candidates"] if x["office"] == "governor"]) == 17
+              assert len([x for x in register_data["candidates"] if x["office"] == "senate"]) == 37
+              assert len(register_data["registers"]) == 4
               assert driver.find_element(By.ID, "election-office-filter")
               assert driver.find_element(By.ID, "election-party-filter")
               registration = driver.execute_async_script("""

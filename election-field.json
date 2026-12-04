@@ -1,5 +1,540 @@
 {
-  "updatedAt": null,
-  "sourcePolicy": "Only official nominations or credible public records with a direct source URL. Social-media mentions alone do not establish candidacy.",
-  "candidates": []
+  "updatedAt": "2026-10-31",
+  "sourcePolicy": "Candidate names and parties transcribed from INEC final lists dated 31 October 2026. The official PDF is authoritative; corrections, substitutions and court orders must be checked against subsequent INEC notices. Social-media mentions do not establish candidacy.",
+  "candidates": [
+    {
+      "name": "ORIYOMI HAMZAT ABDULRAHMAN",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "A",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "ADESOKAN TAIWO BIMPE"
+    },
+    {
+      "name": "OLADELE SAHEED",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "AAC",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "JAYE DAMOLA TUNRAYO"
+    },
+    {
+      "name": "ADEGOKE TAOFEEK ADEGBOYEGA",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "ADC",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "SALAKO ADEROJU OLADAYO"
+    },
+    {
+      "name": "OLATUNJI KUNLE JAMES",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "ADP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OLANREWAJU TAOFEEK"
+    },
+    {
+      "name": "ALLI SHARAF ADEEN ABIODUN",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "APC",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "ADEDEJI ADESOJI MICHAEL"
+    },
+    {
+      "name": "SALAMI GBOLAGADE TAJUDEEN",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "APGA",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OYEWOLE EMMANUEL OYETAYO"
+    },
+    {
+      "name": "ADEKANMBI ABIMBOLA",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "APM",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "SALAWU MUFTAU OPEN"
+    },
+    {
+      "name": "TIJANI ISMAILA AKINBOYE",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "APP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "FANEYE YEMISI"
+    },
+    {
+      "name": "KAREEM THOMPSON SOLA",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "LP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OLABODE SIMEON BOLAJI"
+    },
+    {
+      "name": "YUSUF AKIM ADEBOLA",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "NDC",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OLOWOOKERE MONSURAT AYOADE"
+    },
+    {
+      "name": "TAIWO IBIYEMI OTEGBEYE",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "NDP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "ADENIJI SELIAT OLAJUMOKE"
+    },
+    {
+      "name": "OGUNJIMI ADEWUMI JOSEPH",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "NNPP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "FOLAWIYO MOSHOOD OLADIPUPO"
+    },
+    {
+      "name": "AFOLABI TAOFEEK ADEMOLA",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "NRM",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OYINOLA OLUWAKEMI TOYIN"
+    },
+    {
+      "name": "GBOLARUMI HAZEEM OLA",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "PDP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "ADEROJU ADEMOLA EMMANUEL"
+    },
+    {
+      "name": "YINUSA KAZEEM AYANDOYE",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "PRP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OLAIFA SOLA OTOLOLA"
+    },
+    {
+      "name": "ADEYEMI IDOWU ADEDEJI",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "YPP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "ADETUNJI ADENIYI TEMITOPE"
+    },
+    {
+      "name": "AZZAN WAHEED OLANREWAJU",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "ZLP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OLADOKUN AJIBOLA JOHNSON"
+    },
+    {
+      "name": "JIMOH SHAKIRULAHI ORANKAN",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "A",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "KAMIL AKINLABI MUDASHIRU",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "ADC",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "HAMMED ABIMBOLA",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "ADP",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "AKINTUNDE YUNUS ABIODUN",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "APC",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OGUNTOYINBO OLUFEMI AJADI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "APM",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "ADEYEYE ABIODUN",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "LP",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "SALAWU AKEEM",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "NDC",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "ADEDJI-OGUNSANYA FUNMILAYO AYONADE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "NDP",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OLUNLOYO AYOBAMI AKINYODE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "PDP",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "AKINPADE TEMITOPE FOLASHADE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "PRP",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OLATUNJI ALADE ISMAILA",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "SDP",
+      "constituency": "Oyo Central",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "MUSLIM YISA YUSUFF",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "A",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "AGORO LANRE ADEHIRAH",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "ADC",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "IGE SALAWUDEEN ADEYEMI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "ADP",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OGUNESAN HANNAH OLAWUMI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "APC",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "PELLER SHINA ABIOLA",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "APM",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OWOYEMI OBAFEMI EMMANUEL",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "LP",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OJEKUNLE ABIGAIL OLANIKE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "NDC",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "ADEOYE BEULAH OLUFEMI AYODEJI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "PDP",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "TAIWO AJIBOYE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "PRP",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "ADEBOYE BRAHEEM SAHEED",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "SDP",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OBISESAN DAVID OLUWAFEMI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "YPP",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OJO JAMES",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "ZLP",
+      "constituency": "Oyo North",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OWOLABI OLUDARE AMOS",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "A",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "KOLAWOLE DAYO",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "AA",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "LUKMAN ADEOLA ADETUNJI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "ADC",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OLOYEDE ESTHER",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "ADP",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OSENI ABASI ADEREMI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "APC",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "ADEDEJI STANLEY OLAJIDE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "APM",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "ONI AYOBAMI OPEYEMI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "LP",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "ADOYI PAUL OCHE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "NDC",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OLUWAFEMI AKINOLA SOLOMON",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "NNPP",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "OMOTOSHO TAOHFEED ADEKUNLE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "NRM",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "SARUMI-ALIYU CAROLINE BOLANLE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "PDP",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "ABDULATEEF GBOLAGADE",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "PRP",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "BAALE AYOADE RAIMI",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "SDP",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "AKINOLA OLANREWAJU",
+      "office": "senate",
+      "officeLabel": "Senatorial District",
+      "party": "YPP",
+      "constituency": "Oyo South",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    }
+  ],
+  "registers": [
+    {
+      "office": "senate",
+      "title": "Oyo Senate districts · complete official list",
+      "description": "Official candidates for Oyo Central, Oyo North and Oyo South.",
+      "published": "31 October 2026",
+      "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "office": "governor",
+      "title": "Oyo governorship · complete official list",
+      "description": "All 17 gubernatorial tickets, including deputy-governorship nominees.",
+      "published": "31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+    },
+    {
+      "office": "house",
+      "title": "Oyo House of Representatives · official list",
+      "description": "Candidates across Oyo State’s federal constituencies.",
+      "published": "31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/c45831d4-7d94-4bff-8af2-bd6f1c8b1b78-final-list-oyo-house-of-representatives.pdf"
+    },
+    {
+      "office": "assembly",
+      "title": "Oyo State House of Assembly · official list",
+      "description": "Candidates across the 32 state constituencies.",
+      "published": "31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/11/a752f3ef-224f-4d5b-8ffb-fbfe23436e4a-final-list-oyo-state-house-of-assembly.pdf"
+    }
+  ],
+  "officialUpdatePage": "https://inecnigeria.org/press"
 }

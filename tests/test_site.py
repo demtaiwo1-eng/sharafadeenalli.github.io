@@ -44,6 +44,28 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.wait.until(EC.visibility_of_element_located((By.ID, "view-home")))
         self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
 
+
+    def test_official_oyo_2027_candidate_registers(self):
+        panel = self.wait.until(EC.presence_of_element_located((By.ID, "election-context")))
+        self.wait.until(lambda d: "ALLI SHARAF ADEEN ABIODUN" in d.find_element(By.ID, "election-field-list").text)
+        field = panel.find_element(By.ID, "election-field-list")
+        self.assertIn("ORIYOMI HAMZAT ABDULRAHMAN", field.text)
+        self.assertIn("Oyo House of Representatives", field.text)
+        self.assertIn("Oyo State House of Assembly", field.text)
+        self.assertGreaterEqual(len(field.find_elements(By.CSS_SELECTOR, ".election-actor-card")), 58)
+        payload = self.driver.execute_async_script("""
+            const done = arguments[0];
+            fetch("./election-field.json", {cache:"no-store"})
+              .then(r => r.json()).then(done).catch(() => done(null));
+        """)
+        self.assertIsNotNone(payload)
+        self.assertEqual(54, len(payload["candidates"]))
+        self.assertEqual(17, sum(x["office"] == "governor" for x in payload["candidates"]))
+        self.assertEqual(37, sum(x["office"] == "senate" for x in payload["candidates"]))
+        self.assertEqual(4, len(payload["registers"]))
+        self.assertTrue(all(x["sourceUrl"].startswith("https://") for x in payload["registers"]))
+        self.screenshot("election-registers.png")
+
     def test_dashboard_is_the_first_screen(self):
         panel = self.wait.until(EC.visibility_of_element_located((By.ID, "client-command-centre")))
         self.assertTrue(self.driver.find_element(By.ID, "intro-page").get_attribute("hidden"))
