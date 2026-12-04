@@ -282,7 +282,7 @@ html[data-ephinta-theme="dark"] body:not(.intro-open) .tag-chip{color:#092116}
 body:not(.intro-open) .metric-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 18px}
 body:not(.intro-open) .metric-card{min-height:122px;padding:19px 20px}
 body:not(.intro-open) .metric-card:after{display:none}
-body:not(.intro-open) .metric-card.metric-primary{background:var(--ct-surface);border-color:color-mix(in srgb,var(--ct-accent) 42%,var(--ct-line));box-shadow:inset 3px 0 var(--ct-accent),var(--ct-shadow)}
+body:not(.intro-open) .metric-card.metric-primary{background:linear-gradient(135deg,color-mix(in srgb,var(--ct-accent) 9%,var(--ct-surface)),var(--ct-surface) 78%);border-color:color-mix(in srgb,var(--ct-accent) 42%,var(--ct-line));box-shadow:inset 3px 0 var(--ct-accent),var(--ct-shadow)}
 body:not(.intro-open) .metric-label{color:var(--ct-muted);font-size:9px;font-weight:800;letter-spacing:.12em}
 body:not(.intro-open) .metric-card strong{display:block;margin:9px 0 4px;color:var(--ct-ink);font-size:32px;font-weight:850;letter-spacing:-.04em}
 body:not(.intro-open) .metric-card small,body:not(.intro-open) .muted,body:not(.intro-open) .updated-stamp,body:not(.intro-open) .map-note{color:var(--ct-muted)}
