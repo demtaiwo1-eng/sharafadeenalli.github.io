@@ -56,18 +56,19 @@ jobs:
               assert "Leadership, public service and the issues shaping Oyo." not in intro_text
               assert len(driver.find_elements(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]")) >= 2
               driver.find_element(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]").click()
-              WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "client-command-centre").is_displayed())
+              WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "metric-total").is_displayed())
               assert "Follow the APC and Sharafadeen Alli public record as it changes." in driver.find_element(By.ID, "view-home").get_attribute("textContent")
               menu_links = driver.find_elements(By.CSS_SELECTOR, "#sidebar nav .nav-link")
               menu_text = " ".join(link.text for link in menu_links)
               assert "Settings" not in menu_text
               assert not driver.find_elements(By.CSS_SELECTOR, "#sidebar nav [data-view='integrations']")
               assert [link.text for link in menu_links] == ["Dashboard", "Latest updates", "Analytics & sources", "Evidence & progress"]
-              panel = driver.find_element(By.ID, "client-command-centre")
-              assert "Oyo public affairs at a glance" in panel.text
-              for element_id in ("public-summary-text", "public-kpis", "public-topic-chart", "public-source-chart", "public-trend-chart", "public-news-themes"):
-                  assert panel.find_element(By.ID, element_id).is_displayed(), element_id + " missing"
-              assert "CampTech WhatsApp Business" not in panel.text
+              home = driver.find_element(By.ID, "view-home")
+              assert "APC · Sharafadeen Alli dashboard" in home.text
+              for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources", "activity-chart", "platform-breakdown", "hashtag-feed"):
+                  assert home.find_element(By.ID, element_id).is_displayed(), element_id
+              assert not driver.find_elements(By.ID, "client-command-centre")
+              assert not driver.find_elements(By.ID, "public-summary-text")
               editorial = driver.find_element(By.ID, "view-editorial")
               editorial_text = editorial.get_attribute("textContent")
               assert "Editorial review & promotion tracking" in editorial_text
