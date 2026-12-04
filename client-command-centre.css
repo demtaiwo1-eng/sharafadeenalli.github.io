@@ -150,3 +150,76 @@ html[data-ephinta-theme="dark"] body.camptech-dashboard .cc-recommendation{backg
 @media(max-width:1100px){body.camptech-dashboard .cc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.cc-recent-posts{grid-template-columns:1fr}.cc-recent-feed{padding:14px}body.camptech-dashboard .cc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){body.camptech-dashboard #view-home>.dashboard-heading{display:block}.cc-section-head{align-items:flex-start}.cc-post-foot{align-items:flex-start}}
+
+
+/* Public-facing APC-colour analytics home */
+body.camptech-dashboard #view-home>.monitor-toolbar[hidden],
+body.camptech-dashboard #view-home>.metric-grid[hidden],
+body.camptech-dashboard #view-home>.analytics-grid[hidden],
+body.camptech-dashboard #view-home>.recent-panel[hidden],
+body.camptech-dashboard #view-home>.monitor-footnote[hidden]{display:none!important}
+body.camptech-dashboard{--apc-green:#07833d;--apc-blue:#34bce4;--apc-red:#d51f35;--apc-gold:#f2c94c}
+body.camptech-dashboard .sidebar{background:linear-gradient(180deg,#075b32 0%,#087b3d 58%,#064c2b 100%)}
+body.camptech-dashboard .brand-mark{background:linear-gradient(140deg,#fff 0 32%,#34bce4 32% 66%,#d51f35 66%);color:#075b32}
+body.camptech-dashboard .nav-link.active,body.camptech-dashboard .nav-link:hover{background:rgba(255,255,255,.17);box-shadow:inset 3px 0 #f2c94c}
+body.camptech-dashboard .main{background:#f3f7f4}
+body.camptech-dashboard .topbar{border-bottom:3px solid #07833d}
+body.camptech-dashboard #view-home>.dashboard-heading .eyebrow{color:#07833d}
+body.camptech-dashboard #view-home>.dashboard-heading h1{color:#12432b}
+body.camptech-dashboard .public-facing-dashboard{margin-top:4px;padding:clamp(15px,2vw,26px);border:1px solid #dce9df;border-radius:22px;background:#fff;box-shadow:0 14px 42px rgba(7,75,42,.07)}
+body.camptech-dashboard .public-heading{border-bottom:1px solid #e7eee9;padding-bottom:15px}
+body.camptech-dashboard .public-heading h2{font-size:clamp(1.25rem,2vw,1.65rem);color:#164a2f}
+body.camptech-dashboard .public-heading .eyebrow,.public-chart-head>span{color:#07833d;font-size:.68rem;font-weight:850;letter-spacing:.12em}
+body.camptech-dashboard .public-heading p{color:#6a7d70}
+body.camptech-dashboard .public-heading .btn{background:#07833d;color:#fff;border:0;border-radius:10px}
+.public-summary{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:18px 0;padding:18px 20px;border-left:5px solid #07833d;border-radius:12px;background:linear-gradient(100deg,#edf7ef,#f2faff 72%,#fff5f5)}
+.public-summary .eyebrow{color:#07833d;font-weight:850;font-size:.68rem;letter-spacing:.12em}
+.public-summary p{margin:7px 0 0;color:#234b35;font-size:1rem;line-height:1.65;font-weight:550}
+.public-summary>small{white-space:nowrap;color:#708274;font-size:.72rem}
+.public-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0 20px}
+.public-kpi{padding:15px;border:1px solid #e0eae3;border-radius:14px;background:#fbfdfb;display:grid;gap:6px;min-width:0}
+.public-kpi:nth-child(1){border-top:4px solid #07833d}.public-kpi:nth-child(2){border-top:4px solid #34bce4}.public-kpi:nth-child(3){border-top:4px solid #d51f35}.public-kpi:nth-child(4){border-top:4px solid #f2c94c}
+.public-kpi span{color:#687b6e;font-size:.76rem;font-weight:700}
+.public-kpi strong{color:#183e2a;font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:-.035em}
+.public-kpi small{color:#87958b;font-size:.72rem}
+.public-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.public-chart-card{min-width:0;padding:17px;border:1px solid #e2ebe5;border-radius:16px;background:#fff}
+.public-chart-head h3{margin:5px 0 14px;color:#1c4430;font-size:1rem}
+.public-chart-body{min-height:175px;display:flex;align-items:center;justify-content:center}
+.public-donut-wrap{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;width:100%}
+.public-donut{width:148px;height:148px;flex:0 0 148px;border-radius:50%;display:grid;place-items:center}
+.public-donut-hole{width:94px;height:94px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 1px #edf1ed}
+.public-donut-hole strong{font-size:1.25rem;color:#183e2a}.public-donut-hole small{font-size:.66rem;color:#829187}
+.public-legend{display:grid;gap:9px;min-width:135px;flex:1}
+.public-legend>div{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:8px;font-size:.75rem;color:#52685a}
+.public-legend i{width:9px;height:9px;border-radius:50%}.public-legend b{color:#294b36;font-variant-numeric:tabular-nums}
+.public-chart-empty{color:#85948a;font-size:.82rem;text-align:center;padding:22px}
+.public-bars{width:100%;display:grid;gap:13px}
+.public-bar-row{display:grid;grid-template-columns:76px minmax(30px,1fr) 28px;align-items:center;gap:9px;font-size:.72rem;color:#617469}
+.public-bar-row>div{height:10px;border-radius:20px;background:#edf2ee;overflow:hidden}
+.public-bar-row i{height:100%;display:block;border-radius:20px}
+.public-bar-row b{font-size:.72rem;color:#294b36;text-align:right}
+.public-lower-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+.public-theme-list{display:grid;gap:0}
+.public-theme-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #edf2ee}
+.public-theme-row:last-child{border-bottom:0}
+.public-theme-number{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#eaf5ed;color:#07833d;font-weight:850;font-size:.78rem}
+.public-theme-row div{display:grid;gap:3px}.public-theme-row strong{color:#284c36;font-size:.84rem}.public-theme-row small{color:#839187;font-size:.7rem}
+.public-note,.public-disclaimer{color:#829087;font-size:.7rem;line-height:1.55}
+.public-disclaimer{margin:17px 2px 0;padding-top:12px;border-top:1px solid #e9efea}
+html[data-ephinta-theme="dark"] body.camptech-dashboard,html[data-ephinta-theme="dark"] body.camptech-dashboard .main{background:#101b16}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .sidebar{background:linear-gradient(180deg,#063c24,#075b32)}
+html[data-ephinta-theme="dark"] body.camptech-dashboard #view-home>.dashboard-heading h1{color:#eaf5ed}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .public-facing-dashboard,html[data-ephinta-theme="dark"] .public-chart-card{background:#17271e;border-color:#2c4535;color:#e8f2eb}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .public-heading h2,html[data-ephinta-theme="dark"] .public-chart-head h3,html[data-ephinta-theme="dark"] .public-donut-hole strong,html[data-ephinta-theme="dark"] .public-kpi strong,html[data-ephinta-theme="dark"] .public-theme-row strong{color:#e7f3e9}
+html[data-ephinta-theme="dark"] body.camptech-dashboard .public-heading p,html[data-ephinta-theme="dark"] .public-legend>div,html[data-ephinta-theme="dark"] .public-theme-row small,html[data-ephinta-theme="dark"] .public-note,html[data-ephinta-theme="dark"] .public-disclaimer{color:#a7b9ac}
+html[data-ephinta-theme="dark"] .public-summary{background:linear-gradient(100deg,#1b3a29,#17303a 72%,#3a2027);border-left-color:#34bce4}
+html[data-ephinta-theme="dark"] .public-summary p,html[data-ephinta-theme="dark"] .public-legend b,html[data-ephinta-theme="dark"] .public-bar-row b{color:#e5f2e8}
+html[data-ephinta-theme="dark"] .public-summary>small{color:#b5c5ba}
+html[data-ephinta-theme="dark"] .public-kpi{background:#1c3023;border-color:#35503c}
+html[data-ephinta-theme="dark"] .public-donut-hole{background:#17271e;box-shadow:0 0 0 1px #344c3a}
+html[data-ephinta-theme="dark"] .public-bar-row{color:#b5c5ba}
+html[data-ephinta-theme="dark"] .public-bar-row>div{background:#2b4032}
+html[data-ephinta-theme="dark"] .public-theme-number{background:#244b31;color:#9be0b0}
+@media(max-width:900px){.public-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.public-chart-grid,.public-lower-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.public-summary{display:block;padding:14px}.public-summary>small{display:block;margin-top:9px}.public-kpi{padding:11px}.public-donut-wrap{gap:14px}.public-donut{width:130px;height:130px;flex-basis:130px}.public-donut-hole{width:82px;height:82px}.public-bar-row{grid-template-columns:65px minmax(25px,1fr) 24px}}
