@@ -1,0 +1,30 @@
+.editorial-unlock,.editorial-queue,.editorial-programmes{display:grid;gap:14px}
+.editorial-unlock-row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.editorial-unlock-row label{display:grid;gap:6px;flex:1 1 280px;font-weight:650}
+.editorial-unlock-row input,.editorial-form input,.editorial-form select,.editorial-form textarea,.editorial-metric-form input,.editorial-metric-form select,.editorial-status-form input,.editorial-status-form select,.editorial-post textarea{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--border,#d9e2dc);border-radius:9px;background:var(--surface,#fff);color:var(--text,#17251e)}
+.editorial-form{display:grid;gap:14px}.editorial-form>label,.editorial-form-grid label{display:grid;gap:6px;font-weight:650}
+.editorial-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.editorial-compliance{display:grid;gap:9px;padding:14px;border:1px solid var(--border,#d9e2dc);border-radius:12px;background:var(--surface-soft,#f7faf8)}
+.editorial-compliance label{display:flex;align-items:flex-start;gap:9px;font-weight:500}.editorial-compliance input{width:auto;min-height:0;margin-top:4px}
+.editorial-post,.editorial-programme{padding:16px;border:1px solid var(--border,#dfe7e2);border-radius:14px;background:var(--surface,#fff);color:var(--text,#17251e)}
+.editorial-post-head,.editorial-programme-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.editorial-source{font-size:.76rem;color:var(--muted,#637168);text-transform:uppercase;letter-spacing:.04em}
+.editorial-post h3,.editorial-programme h3{margin:5px 0;font-size:1rem}
+.editorial-post-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:var(--text,#17251e)}
+.editorial-score{display:grid;text-align:center;min-width:78px;padding:8px;border-radius:10px;background:var(--surface-soft,#f4f7f5)}
+.editorial-score strong{font-size:1.5rem}.editorial-score small{font-size:.7rem;color:var(--muted,#637168)}
+.editorial-checks{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.editorial-checks span{font-size:.72rem;padding:5px 8px;border-radius:7px;background:var(--surface-soft,#f5f7f6);color:var(--muted,#536158)}
+.editorial-checks .pass{color:#176b43;background:#e8f5ed}.editorial-checks .pending{color:#8a5b13;background:#fff4dc}
+.editorial-post label{display:grid;gap:5px;margin-top:9px;font-size:.86rem;font-weight:650}
+.editorial-post textarea{min-height:55px;resize:vertical}.editorial-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.editorial-decision,.editorial-reference{font-size:.82rem;color:var(--muted,#637168)}
+.editorial-programme{display:grid;gap:12px}.editorial-programme-head>strong{white-space:nowrap}
+.editorial-programme-head p{color:var(--muted,#637168);line-height:1.5}
+.editorial-budget{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.83rem}.editorial-budget>div{grid-column:1/-1;height:9px;border-radius:9px;background:var(--surface-soft,#e9efeb);overflow:hidden}.editorial-budget i{display:block;height:100%;background:var(--accent,#25764f)}
+.editorial-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.editorial-kpis span{display:grid;padding:10px;border:1px solid var(--border,#e2e8e3);border-radius:9px;font-size:.76rem;color:var(--muted,#637168)}.editorial-kpis b{font-size:1rem;color:var(--text,#17251e)}
+.editorial-programme details{border-top:1px solid var(--border,#e2e8e3);padding-top:10px}.editorial-programme summary{cursor:pointer;font-weight:700}
+.editorial-metric-form,.editorial-status-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.editorial-metric-form label,.editorial-status-form label{display:grid;gap:4px;font-size:.8rem;font-weight:650}
+@media(max-width:760px){.editorial-form-grid,.editorial-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-metric-form,.editorial-status-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.editorial-form-grid,.editorial-kpis,.editorial-metric-form,.editorial-status-form{grid-template-columns:1fr}.editorial-post-head,.editorial-programme-head{align-items:flex-start}.editorial-actions button{width:100%}}
