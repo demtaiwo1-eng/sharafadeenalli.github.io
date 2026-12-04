@@ -38,7 +38,7 @@
       <div class="cc-kpis" id="cc-kpis"><div class="cc-loading">Preparing your monitoring brief…</div></div>
       <div class="cc-advice-head"><h3>Recommended next steps</h3><span id="cc-generated">Waiting for live data</span></div>
       <div class="cc-recommendations" id="cc-recommendations"><div class="cc-loading">Checking evidence and source health…</div></div>
-      <details class="cc-team-details">
+      <details class="cc-team-details" id="cc-team-details">
         <summary>Monitoring team tools and source coverage</summary>
         <div class="cc-watchlist" id="cc-watchlist"><p>Checking the public Page watchlist…</p></div>
         <div class="cc-webhook" id="cc-webhook"><p>Checking Meta webhook readiness…</p></div>
