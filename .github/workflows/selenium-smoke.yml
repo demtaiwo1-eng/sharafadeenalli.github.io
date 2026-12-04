@@ -92,7 +92,7 @@ jobs:
               assert "Presidential & National Assembly" in election_panel.text
               assert "Governorship & State House of Assembly" in election_panel.text
               assert "Other candidates, parties & offices" in election_panel.text
-              assert "No independently verified candidate records" in election_panel.text
+              WebDriverWait(driver, 15).until(lambda d: "No independently verified candidate records" in d.find_element(By.ID, "election-field-list").text)
               assert driver.find_element(By.ID, "election-office-filter")
               assert driver.find_element(By.ID, "election-party-filter")
               registration = driver.execute_async_script("""
