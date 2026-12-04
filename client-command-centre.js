@@ -74,6 +74,7 @@
         ${chartCard("Coverage by source","WHERE THE RECORDS COME FROM",'<div id="public-source-chart" class="public-chart-body"><div class="cc-loading">Checking sources…</div></div>')}
         ${chartCard("Discussion over time","RECENT ACTIVITY",'<div id="public-trend-chart" class="public-chart-body"><div class="cc-loading">Building activity trend…</div></div>')}
       </div>
+      <div class="public-research-archive" id="public-research-archive"><div class="public-chart-head"><span class="eyebrow">EXPANDED WEB DISCOVERY</span><h3>Search-index research archive</h3></div><div id="public-research-summary" class="public-research-summary"><span>Search discovery archive is waiting for its first scheduled collection.</span></div><p class="public-note">Search results are research leads, not verified news. Items remain unpublished until reviewed.</p></div>
       <div class="public-measurement-panel" id="public-measurement-panel"><div class="public-chart-head"><span class="eyebrow">RESEARCH-GRADE DESCRIPTIVE INDICATORS</span><h3>Media presence &amp; data quality</h3></div><div id="public-measurement-kpis" class="public-measurement-kpis"><div class="cc-loading">Calculating coverage indicators…</div></div><p class="public-note">These are descriptive measures of the accessible sample, not a rating of a person or party, public approval, voter preference or election forecast.</p></div>
       <div class="public-lower-grid">
         ${chartCard("Top news themes","SHORT NEWS SUMMARY",'<div id="public-news-themes" class="public-theme-list"><div class="cc-loading">Summarising collected news…</div></div>')}
@@ -89,11 +90,20 @@
     const summary=$("#public-summary-text"),kpis=$("#public-kpis");if(!summary||!kpis)return;
     summary.textContent="Refreshing the public overview…";
     try{
-      const [performance,collection,analytics]=await Promise.all([get("/v1/monitoring/performance?days=30"),get("/v1/monitoring/collected?limit=100"),get("/v1/monitoring/analytics?type=issue_map&days=30")]);
+      const [performance,collection,analytics,researchSummary]=await Promise.all([get("/v1/monitoring/performance?days=30"),get("/v1/monitoring/collected?limit=100"),get("/v1/monitoring/analytics?type=issue_map&days=30"),get("/v1/monitoring/research/summary?days=30").catch(()=>null)]);
       const items=collection.items||[],groups=classify(items),sample=performance.sample||{},metrics=performance.metrics||{};
       summary.textContent=makeSummary(items,groups.topics,performance);
       $("#public-updated").textContent="Updated "+new Date(collection.generatedAt||Date.now()).toLocaleTimeString();
       const sources=groups.platforms.length,velocity=Number(metrics.mentionVelocityPerDay||0);
+      const researchTarget=$("#public-research-summary");
+      if(researchTarget){
+        if(researchSummary){
+          const totals=researchSummary.totals||{};
+          researchTarget.innerHTML='<div class="public-research-stats"><strong>'+number(totals.total||0)+'</strong><span>discovered pages</span><strong>'+number(researchSummary.newRecordsInPeriod||0)+'</strong><span>new in 30 days</span><strong>'+number(totals.needs_review||0)+'</strong><span>awaiting review</span></div><div class="public-research-domains">'+(researchSummary.sources||[]).slice(0,6).map(item=>'<span>'+esc(item.source)+' · '+number(item.records)+'</span>').join('')+'</div><div class="public-research-terms">'+(researchSummary.discoveredTerms||[]).slice(0,12).map(item=>'<span>'+esc(item.term)+'</span>').join('')+'</div>';
+        }else{
+          researchTarget.textContent="The expanded search archive is not connected yet. Existing platform and news monitoring remains available.";
+        }
+      }
       const measurement=analytics?.findings?.mediaMeasurements;
       const indicators=measurement?.indicators||{};
       const measurementRows=[
