@@ -76,7 +76,7 @@
       </div>
       <div class="public-research-archive" id="public-research-archive"><div class="public-chart-head"><span class="eyebrow">EXPANDED WEB DISCOVERY</span><h3>Search-index research archive</h3></div><div id="public-research-summary" class="public-research-summary"><span>Search discovery archive is waiting for its first scheduled collection.</span></div><p class="public-note">Search results are research leads, not verified news. Items remain unpublished until reviewed.</p></div>
       <div class="public-measurement-panel" id="public-measurement-panel"><div class="public-chart-head"><span class="eyebrow">RESEARCH-GRADE DESCRIPTIVE INDICATORS</span><h3>Media presence &amp; data quality</h3></div><div id="public-measurement-kpis" class="public-measurement-kpis"><div class="cc-loading">Calculating coverage indicators…</div></div><p class="public-note">These are descriptive measures of the accessible sample, not a rating of a person or party, public approval, voter preference or election forecast.</p></div>
-      <section class="public-report-panel" id="public-evidence-report"><div class="public-chart-head"><span class="eyebrow">AUTOMATED PERIODIC REPORT</span><h3>Public evidence report · 30 days</h3></div><div id="public-report-kpis" class="public-report-kpis"><div class="cc-loading">Preparing evidence report…</div></div><div class="public-report-grid"><div><h4>Platform coverage</h4><div id="public-report-platforms"></div></div><div><h4>Issue distribution</h4><div id="public-report-topics"></div></div><div><h4>Latest collection runs</h4><div id="public-report-runs"></div></div></div><p id="public-report-interpretation" class="public-note">The report summarises accessible records and collection status; it does not infer public approval or electoral outcomes.</p></section>
+      <section class="public-report-panel" id="public-evidence-report"><div class="public-chart-head"><span class="eyebrow">AUTOMATED PERIODIC REPORT</span><h3>Public evidence report · 30 days</h3></div><div id="public-report-kpis" class="public-report-kpis"><div class="cc-loading">Preparing evidence report…</div></div><div class="public-report-grid"><div><h4>Platform coverage</h4><div id="public-report-platforms"><p class="public-chart-empty">Waiting for live collection report.</p></div></div><div><h4>Issue distribution</h4><div id="public-report-topics"><p class="public-chart-empty">Waiting for topic analysis.</p></div></div><div><h4>Latest collection runs</h4><div id="public-report-runs"><p class="public-chart-empty">Waiting for latest source checks.</p></div></div></div><p id="public-report-interpretation" class="public-note">The report summarises accessible records and collection status; it does not infer public approval or electoral outcomes.</p></section>
       <div class="public-lower-grid">
         ${chartCard("Top news themes","SHORT NEWS SUMMARY",'<div id="public-news-themes" class="public-theme-list"><div class="cc-loading">Summarising collected news…</div></div>')}
         ${chartCard("Language signals","AUTOMATED TEXT INDICATORS",'<div id="public-language-chart" class="public-chart-body"><div class="cc-loading">Reviewing language…</div></div><p class="public-note">These are simple word-pattern indicators in collected text, not a poll, verified sentiment measure or evidence of public support.</p>')}
@@ -118,9 +118,9 @@
         const reportNote=$("#public-report-interpretation");if(reportNote)reportNote.textContent=evidenceReport.interpretation||"Descriptive indicators from accessible records only.";
       }else{
         if(reportKpis)reportKpis.textContent="The full evidence report is waiting for the updated analytics API deployment.";
-        if(reportPlatforms)reportPlatforms.textContent="";
-        if(reportTopics)reportTopics.textContent="";
-        if(reportRuns)reportRuns.textContent="";
+        if(reportPlatforms)reportPlatforms.innerHTML='<p class="public-chart-empty">Waiting for live collection report.</p>';
+        if(reportTopics)reportTopics.innerHTML='<p class="public-chart-empty">Waiting for topic analysis.</p>';
+        if(reportRuns)reportRuns.innerHTML='<p class="public-chart-empty">Waiting for latest source checks.</p>';
       }
       const measurement=analytics?.findings?.mediaMeasurements;
       const indicators=measurement?.indicators||{};
