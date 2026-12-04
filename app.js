@@ -4,6 +4,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=s=>{if(!s)return "Date not supplied";const d=new Date(s);return Number.isNaN(d.getTime())?esc(s):d.toLocaleString()};
 let updates=[],projects=[];
+let geographyCoverage=null,geoCoverageType="lgas";
 let monitorTimer=null,coverageTimer=null;
 async function request(path){if(!API)throw new Error("API not configured");const r=await fetch(API+path,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error("Service returned "+r.status);return r.json()}
 function setStatus(ok,msg){const label=$("#connection-label"),dot=$(".status-dot"),status=$("#api-status"),detail=$("#api-detail");if(label)label.textContent=ok?"API connected":"API not connected";if(dot)dot.classList.toggle("online",ok);if(status)status.textContent=ok?"Connected":"Not connected";if(detail)detail.textContent=msg}
@@ -11,7 +12,33 @@ function updateCards(list,target){target.innerHTML=list.length?list.map(x=>'<art
 function projectCards(list){$("#projects-list").innerHTML=list.length?list.map(x=>'<article class="record"><div class="record-meta">PROJECT · '+esc(x.status||"status not set")+'</div><h3>'+esc(x.name||"Untitled project")+'</h3><p>'+esc(x.description||"No description supplied.")+'</p><small class="muted">Last updated: '+esc(date(x.updatedAt))+'</small></article>').join(""):'<div class="empty-state">No project records available from the connected service.</div>'}
 async function loadAll(){try{const [u,p]=await Promise.all([request("/v1/public/updates?limit=30"),request("/v1/operations/projects")]);updates=Array.isArray(u)?u:(u.items||[]);projects=Array.isArray(p)?p:(p.items||[]);setStatus(true,"API responded successfully");if($("#updates-count"))$("#updates-count").textContent=updates.length;if($("#projects-count"))$("#projects-count").textContent=projects.length;updateCards(updates,$("#updates-list"));projectCards(projects)}catch(e){setStatus(false,e.message);if($("#updates-count"))$("#updates-count").textContent="—";if($("#projects-count"))$("#projects-count").textContent="—";$("#updates-list").innerHTML='<div class="empty-state">Public updates are not connected yet. Configure the API service to load real, sourced records.</div>';$("#projects-list").innerHTML='<div class="empty-state">Project records are not connected yet. No demonstration projects are being presented as real.</div>'}}
 
-async function loadOyoScope(){
+async function renderGeographicEvidence(type=geoCoverageType){
+ const target=$("#geo-evidence-list");if(!target||!geographyCoverage)return;
+ geoCoverageType=type;
+ const rows=Array.isArray(geographyCoverage[type])?geographyCoverage[type]:[];
+ const named=rows.filter(x=>Number(x.recordCount)>0).length;
+ const sample=geographyCoverage.sample||{};
+ const days=Number(geographyCoverage.periodDays||180);
+ $("#geo-evidence-meta").textContent="Last "+days+" days · "+Number(sample.totalRecords||0).toLocaleString()+" source records · "+named+"/"+rows.length+" areas named";
+ const ordered=[...rows].sort((a,b)=>Number(b.recordCount)-Number(a.recordCount)||a.name.localeCompare(b.name));
+ target.innerHTML=ordered.map(item=>'<div class="geo-evidence-row"><div class="geo-evidence-place"><b>'+esc(item.name)+'</b><small>'+esc(item.zone||({federalConstituencies:"Federal constituency",stateConstituencies:"State constituency",senatorialDistricts:"Senatorial district"}[type]||"Local government area"))+'</small></div><strong class="geo-evidence-count">'+Number(item.recordCount||0).toLocaleString()+'</strong><span class="geo-evidence-last">'+(item.lastMentionAt?"Last named "+esc(date(item.lastMentionAt)):"No explicit mention found")+'</span></div>').join("")||'<div class="empty-state">No geographic areas are available for this selection.</div>';
+ $("#geo-evidence-method").textContent=geographyCoverage.methodology||"Counts reflect explicit source mentions only; they are not measures of voter support or election success.";
+ document.querySelectorAll("[data-geo-scope]").forEach(button=>button.classList.toggle("primary",button.dataset.geoScope===type));
+ document.querySelectorAll("[data-geo-scope]").forEach(button=>button.classList.toggle("secondary",button.dataset.geoScope!==type));
+}
+async function loadGeographicEvidence(){
+ const target=$("#geo-evidence-list");if(!target)return;
+ try{
+  geographyCoverage=await request("/v1/monitoring/geography?days=180");
+  renderGeographicEvidence(geoCoverageType);
+ }catch(error){
+  target.innerHTML='<div class="empty-state">Geographic source coverage is unavailable: '+esc(error.message)+'.</div>';
+  const meta=$("#geo-evidence-meta");if(meta)meta.textContent="Source coverage unavailable";
+ }
+}
+document.querySelectorAll("[data-geo-scope]").forEach(button=>button.addEventListener("click",()=>renderGeographicEvidence(button.dataset.geoScope)));
+
+function loadOyoScope(){
  const coverage=$("#oyo-coverage"), modules=$("#analysis-modules");
  try{
   const result=await request("/v1/monitoring/scope");
@@ -400,7 +427,7 @@ async function loadElectionCalendar(){
 }
 $("#election-office-filter")?.addEventListener("change",renderElectionField);
 $("#election-party-filter")?.addEventListener("change",renderElectionField);
-const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadElectionCalendar();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();monitorTimer=setInterval(loadHashtag,5000);setInterval(()=>{if(document.visibilityState==="visible")loadCollectedRecords()},5000);coverageTimer=setInterval(()=>{if(document.visibilityState==="visible")loadProviderCoverage()},30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadProviderCoverage()});
+const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadElectionCalendar();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();loadGeographicEvidence();monitorTimer=setInterval(loadHashtag,5000);setInterval(()=>{if(document.visibilityState==="visible")loadCollectedRecords()},5000);coverageTimer=setInterval(()=>{if(document.visibilityState==="visible")loadProviderCoverage()},30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadProviderCoverage()});
 
 
 
