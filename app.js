@@ -4,13 +4,22 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=s=>{if(!s)return "Date not supplied";const d=new Date(s);return Number.isNaN(d.getTime())?esc(s):d.toLocaleString()};
 let updates=[],projects=[];
+const SUBJECT_SCOPE_NAME_RE=/\\b(?:sharafadeen|sarafadeen)\\w*\\b|\\balli\\s+sharaf\\s+adeen\\b/i;
+function isSubjectScopedRecord(record){
+ const text=[record?.title,record?.summary,record?.topic,record?.category,record?.sourceName,record?.name,record?.description,record?.location,record?.subject].filter(Boolean).join(" ");
+ const nameMatch=SUBJECT_SCOPE_NAME_RE.test(text);
+ const manifestoMatch=/\\boyo\\s+ahead\\b/i.test(text);
+ const apcMatch=/\\b(?:apc|all progressives congress)\\b/i.test(text);
+ const oyoMatch=/\\b(?:oyo|ibadan)\\b/i.test(text);
+ return nameMatch||manifestoMatch||(apcMatch&&oyoMatch);
+}
 let geographyCoverage=null,geoCoverageType="lgas";
 let monitorTimer=null,coverageTimer=null;
 async function request(path){if(!API)throw new Error("API not configured");const r=await fetch(API+path,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error("Service returned "+r.status);return r.json()}
 function setStatus(ok,msg){const label=$("#connection-label"),dot=$(".status-dot"),status=$("#api-status"),detail=$("#api-detail");if(label)label.textContent=ok?"API connected":"API not connected";if(dot)dot.classList.toggle("online",ok);if(status)status.textContent=ok?"Connected":"Not connected";if(detail)detail.textContent=msg}
 function updateCards(list,target){target.innerHTML=list.length?list.map(x=>'<article class="record"><div class="record-meta">'+esc(x.topic||x.category||"Public update")+' · '+esc(date(x.publishedAt||x.createdAt))+'</div><h3>'+esc(x.title||"Untitled update")+'</h3><p>'+esc(x.summary||"No summary supplied.")+'</p><span class="badge">'+esc(x.verificationStatus||"unreviewed")+'</span>'+(x.sourceUrl?'<p><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open original source ↗</a></p>':"")+'</article>').join(""):'<div class="empty-state">No matching records were returned. No sample data is being substituted for live records.</div>'}
 function projectCards(list){$("#projects-list").innerHTML=list.length?list.map(x=>'<article class="record"><div class="record-meta">PROJECT · '+esc(x.status||"status not set")+'</div><h3>'+esc(x.name||"Untitled project")+'</h3><p>'+esc(x.description||"No description supplied.")+'</p><small class="muted">Last updated: '+esc(date(x.updatedAt))+'</small></article>').join(""):'<div class="empty-state">No project records available from the connected service.</div>'}
-async function loadAll(){try{const [u,p]=await Promise.all([request("/v1/public/updates?limit=30"),request("/v1/operations/projects")]);updates=Array.isArray(u)?u:(u.items||[]);projects=Array.isArray(p)?p:(p.items||[]);setStatus(true,"API responded successfully");if($("#updates-count"))$("#updates-count").textContent=updates.length;if($("#projects-count"))$("#projects-count").textContent=projects.length;updateCards(updates,$("#updates-list"));projectCards(projects)}catch(e){setStatus(false,e.message);if($("#updates-count"))$("#updates-count").textContent="—";if($("#projects-count"))$("#projects-count").textContent="—";$("#updates-list").innerHTML='<div class="empty-state">Public updates are not connected yet. Configure the API service to load real, sourced records.</div>';$("#projects-list").innerHTML='<div class="empty-state">Project records are not connected yet. No demonstration projects are being presented as real.</div>'}}
+async function loadAll(){try{const [u,p]=await Promise.all([request("/v1/public/updates?limit=100"),request("/v1/operations/projects")]);updates=(Array.isArray(u)?u:(u.items||[])).filter(isSubjectScopedRecord);projects=(Array.isArray(p)?p:(p.items||[])).filter(isSubjectScopedRecord);setStatus(true,"APC / Sharafadeen Alli scope applied");if($("#updates-count"))$("#updates-count").textContent=updates.length;if($("#projects-count"))$("#projects-count").textContent=projects.length;updateCards(updates,$("#updates-list"));projectCards(projects)}catch(e){setStatus(false,e.message);if($("#updates-count"))$("#updates-count").textContent="—";if($("#projects-count"))$("#projects-count").textContent="—";$("#updates-list").innerHTML='<div class="empty-state">APC and Senator Alli updates are not connected yet. No unrelated Oyo records are substituted.</div>';$("#projects-list").innerHTML='<div class="empty-state">No APC / Senator Alli campaign project records are available.</div>'}}
 
 function renderGeographicEvidence(type=geoCoverageType){
  const target=$("#geo-evidence-list");if(!target||!geographyCoverage)return;
