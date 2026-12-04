@@ -210,12 +210,13 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def test_public_post_url_submission_panel_is_present_and_secure(self):
         self.open_dashboard()
+        self.driver.execute_script("document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-monitoring').classList.add('active');")
         panel = self.driver.find_element(By.ID, "public-url-submission")
-        self.assertIn("Submit a public post URL", panel.text)
+        self.assertIn("Submit a public post URL", panel.get_attribute("textContent"))
         self.assertEqual("password", self.driver.find_element(By.ID, "url-submission-admin-token").get_attribute("type"))
         self.assertIsNotNone(self.driver.find_element(By.ID, "public-post-url-form"))
         self.assertIsNotNone(self.driver.find_element(By.ID, "url-submission-history"))
-        self.assertIn("never counted as collected", panel.text)
+        self.assertIn("never counted as collected", panel.get_attribute("textContent"))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
