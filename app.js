@@ -381,7 +381,7 @@ function renderElectionField(){
  const target=$("#election-field-list");if(!target)return;
  const office=$("#election-office-filter")?.value||"all",party=$("#election-party-filter")?.value||"all";
  const rows=electionActors.filter(x=>(office==="all"||x.office===office)&&(party==="all"||x.party===party));
- target.innerHTML=rows.length?rows.map(x=>'<article class="election-actor-card"><div><span class="eyebrow">'+esc(x.officeLabel||x.office)+'</span><h4>'+esc(x.name)+'</h4><p>'+esc(x.party||"Party not stated")+(x.constituency?" · "+esc(x.constituency):"")+'</p><small>'+esc(x.status||"Reported; confirmation pending")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View source ↗</a></article>').join(""):'<div class="empty-state">No verified records match this filter. Names appear here only after an official nomination record or a credible public source is added.</div>';
+ target.innerHTML=rows.length?rows.map(x=>'<article class="election-actor-card"><div><span class="eyebrow">'+esc(x.officeLabel||x.office)+'</span><h4>'+esc(x.name)+'</h4><p>'+esc(x.party||"Party not stated")+(x.constituency?" · "+esc(x.constituency):"")+'</p><small>'+esc(x.status||"Reported; confirmation pending")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View source ↗</a></article>').join(""):'<div class="empty-state">No independently verified candidate records are available for this filter. Names appear here only after an official nomination record or a credible public source is added.</div>';
 }
 async function loadElectionCalendar(){
  renderElectionCalendar();
