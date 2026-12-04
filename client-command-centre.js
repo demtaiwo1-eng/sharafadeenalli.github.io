@@ -166,6 +166,6 @@
     detailsWrap(["#view-monitoring .keyword-insights-panel","#view-monitoring .discourse-analytics"],"Detailed analytics and research tools","cc-advanced-analytics");
     detailsWrap(["#view-integrations .personal-session-panel","#view-integrations .integration-toolbar","#view-integrations #integration-groups"],"Additional platform and manual research tools","cc-platform-tools");
   }
-  function start(){install();simplifyAdvancedAreas();}
+  function start(){simplifyAdvancedAreas();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();

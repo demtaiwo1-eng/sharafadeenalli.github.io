@@ -4,13 +4,24 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=s=>{if(!s)return "Date not supplied";const d=new Date(s);return Number.isNaN(d.getTime())?esc(s):d.toLocaleString()};
 let updates=[],projects=[];
+const SUBJECT_SCOPE_NAME_RE=/\b(?:sharafadeen|sarafadeen)\w*\b|\balli\s+sharaf\s+adeen\b/i;
+function isSubjectScopedRecord(record){
+ const text=[record?.title,record?.summary,record?.topic,record?.category,record?.sourceName,record?.name,record?.description,record?.location,record?.subject].filter(Boolean).join(" ");
+ const nameMatch=SUBJECT_SCOPE_NAME_RE.test(text);
+ const manifestoMatch=/\boyo\s+ahead\b/i.test(text);
+ const apcMatch=/\b(?:apc|all progressives congress)\b/i.test(text);
+ const oyoMatch=/\b(?:oyo|ibadan)\b/i.test(text);
+ const senatorMatch=/\bsen(?:ator)?\s+alli\b/i.test(text)&&oyoMatch;
+ return nameMatch||senatorMatch||manifestoMatch||(apcMatch&&oyoMatch);
+}
+
 let geographyCoverage=null,geoCoverageType="lgas";
 let monitorTimer=null,coverageTimer=null;
 async function request(path){if(!API)throw new Error("API not configured");const r=await fetch(API+path,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error("Service returned "+r.status);return r.json()}
 function setStatus(ok,msg){const label=$("#connection-label"),dot=$(".status-dot"),status=$("#api-status"),detail=$("#api-detail");if(label)label.textContent=ok?"API connected":"API not connected";if(dot)dot.classList.toggle("online",ok);if(status)status.textContent=ok?"Connected":"Not connected";if(detail)detail.textContent=msg}
 function updateCards(list,target){target.innerHTML=list.length?list.map(x=>'<article class="record"><div class="record-meta">'+esc(x.topic||x.category||"Public update")+' · '+esc(date(x.publishedAt||x.createdAt))+'</div><h3>'+esc(x.title||"Untitled update")+'</h3><p>'+esc(x.summary||"No summary supplied.")+'</p><span class="badge">'+esc(x.verificationStatus||"unreviewed")+'</span>'+(x.sourceUrl?'<p><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open original source ↗</a></p>':"")+'</article>').join(""):'<div class="empty-state">No matching records were returned. No sample data is being substituted for live records.</div>'}
 function projectCards(list){$("#projects-list").innerHTML=list.length?list.map(x=>'<article class="record"><div class="record-meta">PROJECT · '+esc(x.status||"status not set")+'</div><h3>'+esc(x.name||"Untitled project")+'</h3><p>'+esc(x.description||"No description supplied.")+'</p><small class="muted">Last updated: '+esc(date(x.updatedAt))+'</small></article>').join(""):'<div class="empty-state">No project records available from the connected service.</div>'}
-async function loadAll(){try{const [u,p]=await Promise.all([request("/v1/public/updates?limit=30"),request("/v1/operations/projects")]);updates=Array.isArray(u)?u:(u.items||[]);projects=Array.isArray(p)?p:(p.items||[]);setStatus(true,"API responded successfully");if($("#updates-count"))$("#updates-count").textContent=updates.length;if($("#projects-count"))$("#projects-count").textContent=projects.length;updateCards(updates,$("#updates-list"));projectCards(projects)}catch(e){setStatus(false,e.message);if($("#updates-count"))$("#updates-count").textContent="—";if($("#projects-count"))$("#projects-count").textContent="—";$("#updates-list").innerHTML='<div class="empty-state">Public updates are not connected yet. Configure the API service to load real, sourced records.</div>';$("#projects-list").innerHTML='<div class="empty-state">Project records are not connected yet. No demonstration projects are being presented as real.</div>'}}
+async function loadAll(){try{const [u,p]=await Promise.all([request("/v1/public/updates?limit=100"),request("/v1/operations/projects")]);updates=(Array.isArray(u)?u:(u.items||[])).filter(isSubjectScopedRecord);projects=(Array.isArray(p)?p:(p.items||[])).filter(isSubjectScopedRecord);setStatus(true,"APC / Sharafadeen Alli scope applied");if($("#updates-count"))$("#updates-count").textContent=updates.length;if($("#projects-count"))$("#projects-count").textContent=projects.length;updateCards(updates,$("#updates-list"));projectCards(projects)}catch(e){setStatus(false,e.message);if($("#updates-count"))$("#updates-count").textContent="—";if($("#projects-count"))$("#projects-count").textContent="—";$("#updates-list").innerHTML='<div class="empty-state">APC and Senator Alli updates are not connected yet. No unrelated Oyo records are substituted.</div>';$("#projects-list").innerHTML='<div class="empty-state">No APC / Senator Alli campaign project records are available.</div>'}}
 
 function renderGeographicEvidence(type=geoCoverageType){
  const target=$("#geo-evidence-list");if(!target||!geographyCoverage)return;
@@ -166,8 +177,8 @@ async function loadHashtag(){
   const hours=data.hourly||[], max=Math.max(1,...hours.map(x=>Number(x.count||0)));
   $("#activity-chart").innerHTML=hours.length?'<div class="chart-bars">'+hours.map(x=>'<div class="chart-column" title="'+esc(date(x.bucket))+': '+Number(x.count)+' posts"><span class="chart-value">'+Number(x.count||0)+'</span><div class="chart-bar" style="height:'+Math.max(3,Number(x.count||0)/max*100)+'%"></div><small>'+new Date(x.bucket).toLocaleTimeString([], {hour:"2-digit"})+'</small></div>').join("")+'</div>':'<div class="empty-state">No activity in the selected period.</div>';
   const posts=data.posts||[];
-  feed.innerHTML=posts.length?posts.map(x=>'<article class="feed-post"><div class="feed-meta"><span>'+esc(x.platform)+'</span><span>'+esc(date(x.publishedAt))+'</span></div><p>'+esc(x.postText)+'</p><div class="feed-bottom"><span>'+esc(x.authorHandle||"Public account")+'</span><a href="'+esc(x.postUrl)+'" target="_blank" rel="noopener noreferrer">Open original post ↗</a></div></article>').join(""):'<div class="empty-state">No qualifying posts recorded yet. The count remains at zero until a real public post containing #Sarafadeen is ingested.</div>';
-  $("#monitor-footnote").textContent="Last successful API check: "+new Date(data.generatedAt||Date.now()).toLocaleString()+". Counts exclude duplicates and posts that fail the exact hashtag check.";
+  feed.innerHTML=posts.length?posts.map(x=>'<article class="feed-post"><div class="feed-meta"><span>'+esc(x.platform)+'</span><span>'+esc(date(x.publishedAt))+'</span></div><p>'+esc(x.postText)+'</p><div class="feed-match-note"><b>Subject match:</b> '+esc(x.matchedPhrase||"legacy subject match")+(x.matchReason?' · '+esc(x.matchReason):"")+(x.matchConfidence!==null&&x.matchConfidence!==undefined?' · confidence '+Math.round(Number(x.matchConfidence)*100)+'%':"")+'</div><div class="feed-bottom"><span>'+esc(x.authorHandle||"Public account")+'</span><a href="'+esc(x.postUrl)+'" target="_blank" rel="noopener noreferrer">Open original post ↗</a></div></article>').join(""):'<div class="empty-state">No qualifying posts recorded yet. The count remains at zero until a real public post containing #Sarafadeen is ingested.</div>';
+  $("#monitor-footnote").textContent="Last successful API check: "+new Date(data.generatedAt||Date.now()).toLocaleString()+". Counts include stored subject matches across the name-variant matcher; duplicates and explicitly excluded records are omitted. Match phrase and confidence are shown on each post.";
  }catch(e){state.textContent="Monitor unavailable";$("#monitor-dot").classList.remove("online");$("#monitor-updated").textContent="Unavailable";feed.innerHTML='<div class="empty-state">The live monitor could not be reached: '+esc(e.message)+'. Existing counts are not being fabricated.</div>';}
 }
 
@@ -385,54 +396,7 @@ function showDashboard(){document.body.classList.remove("intro-open");const intr
 function showIntroduction(){const intro=$("#intro-page");if(intro)intro.hidden=false;document.body.classList.add("intro-open");history.replaceState(null,"","#intro");$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");}
 document.querySelectorAll("[data-enter-dashboard]").forEach(button=>button.addEventListener("click",showDashboard));
 $("#return-intro")?.addEventListener("click",event=>{event.preventDefault();showIntroduction()});
-const ELECTION_FIELD_URL="./election-field.json";
-const ELECTION_CALENDAR=[
- {id:"national",label:"Presidential & National Assembly",campaignStart:"2026-08-19T00:00:00+01:00",campaignEnd:"2027-01-14T23:59:59+01:00",election:"2027-01-16T08:00:00+01:00",office:"National contests"},
- {id:"state",label:"Governorship & State House of Assembly",campaignStart:"2026-09-09T00:00:00+01:00",campaignEnd:"2027-02-04T23:59:59+01:00",election:"2027-02-06T08:00:00+01:00",office:"State contests"}
-];
-let electionActors=[];
-function daysUntil(value){return Math.max(0,Math.ceil((new Date(value).getTime()-Date.now())/86400000));}
-function electionDate(value){return new Date(value).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric",timeZone:"Africa/Lagos"});}
-function renderElectionCalendar(){
- const target=$("#election-countdowns"); if(!target)return;
- target.innerHTML=ELECTION_CALENDAR.map(item=>{
-  const start=new Date(item.campaignStart),end=new Date(item.campaignEnd),now=new Date();
-  const campaign=now<start?"Campaign opens in "+daysUntil(item.campaignStart)+" days":now<=end?"Campaign period is underway":"Campaign period closed";
-  const days=daysUntil(item.election);
-  return '<article class="election-countdown-card"><span class="eyebrow">'+esc(item.office)+'</span><h3>'+esc(item.label)+'</h3><div class="election-days"><strong>'+days+'</strong><span>days to election</span></div><p><b>Election day:</b> '+esc(electionDate(item.election))+'</p><p><b>Campaign:</b> '+esc(campaign)+'</p><p><b>Campaign closes:</b> '+esc(electionDate(item.campaignEnd))+'</p><a href="https://www.inecnigeria.org/" target="_blank" rel="noopener noreferrer">Check INEC calendar ↗</a></article>';
- }).join("");
-}
-function renderElectionField(){
- const target=$("#election-field-list");if(!target)return;
- const office=$("#election-office-filter")?.value||"all",party=$("#election-party-filter")?.value||"all";
- const rows=electionActors.filter(x=>(office==="all"||x.office===office)&&(party==="all"||x.party===party));
- const primary=rows.find(x=>x.name==="ALLI SHARAF ADEEN ABIODUN");
- const orderedRows=primary?[primary,...rows.filter(x=>x!==primary)]:rows;
- const registers=Array.isArray(window.__electionRegisters)?window.__electionRegisters:[];
- const candidateHtml=orderedRows.map(x=>{
-  const isPrimary=x.name==="ALLI SHARAF ADEEN ABIODUN";
-  return '<article class="election-actor-card'+(isPrimary?' primary-subject-card':'')+'"><div>'+(isPrimary?'<span class="primary-subject-tag">MAIN MONITORING SUBJECT</span>':'')+'<span class="eyebrow">'+esc(x.officeLabel||x.office)+'</span><h4>'+esc(x.name)+'</h4><p>'+esc(x.party||"Party not stated")+(x.constituency?" · "+esc(x.constituency):"")+(x.runningMate?" · Deputy: "+esc(x.runningMate):"")+'</p><small>'+esc(x.status||"INEC candidate list")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View INEC record ↗</a></article>';
- }).join("");
- const registerHtml=registers.map(x=>'<article class="election-actor-card register-card"><div><span class="eyebrow">OFFICIAL INEC REGISTER</span><h4>'+esc(x.title)+'</h4><p>'+esc(x.description)+'</p><small>INEC publication: '+esc(x.published||"31 October 2026")+'</small></div><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open full list ↗</a></article>').join("");
- target.innerHTML=(candidateHtml+registerHtml)||'<div class="empty-state">No official candidate records match this filter. Check the INEC source register for updates.</div>';
-}
-async function loadElectionCalendar(){
- renderElectionCalendar();
- $("#election-calendar-checked") && ($("#election-calendar-checked").textContent="INEC calendar · checked "+new Date().toLocaleDateString("en-NG"));
- try{
-  const response=await fetch(ELECTION_FIELD_URL,{cache:"no-store"});
-  if(!response.ok)throw new Error("Election field register unavailable");
-  const data=await response.json();
-  electionActors=Array.isArray(data.candidates)?data.candidates.filter(x=>x&&x.name&&x.sourceUrl&&/^https?:/.test(x.sourceUrl)):[];
-  window.__electionRegisters=Array.isArray(data.registers)?data.registers.filter(x=>x&&x.title&&x.sourceUrl&&/^https?:/.test(x.sourceUrl)):[];
-  const partySelect=$("#election-party-filter");
-  if(partySelect){const parties=[...new Set(electionActors.map(x=>x.party).filter(Boolean))].sort();partySelect.innerHTML='<option value="all">All parties</option>'+parties.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join("");}
-  renderElectionField();
- }catch(error){const target=$("#election-field-list");if(target)target.innerHTML='<div class="empty-state">Verified candidate register could not be loaded. '+esc(error.message)+'. The official INEC source remains available above.</div>';}
-}
-$("#election-office-filter")?.addEventListener("change",renderElectionField);
-$("#election-party-filter")?.addEventListener("change",renderElectionField);
-const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadElectionCalendar();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();loadGeographicEvidence();monitorTimer=setInterval(loadHashtag,5000);setInterval(()=>{if(document.visibilityState==="visible")loadCollectedRecords()},5000);coverageTimer=setInterval(()=>{if(document.visibilityState==="visible")loadProviderCoverage()},30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadProviderCoverage()});
+const hash=location.hash.replace("#","");if(["updates","monitoring","operations","field","integrations"].includes(hash)){document.body.classList.remove("intro-open");navigate(hash)}else if(hash==="dashboard"||hash==="home"){document.body.classList.remove("intro-open");navigate("home")}loadAll();renderLocal();loadHashtag();loadKeywordInsights();loadDiscourseAnalytics();loadProviderCoverage();loadCollectedRecords();loadIntegrations();loadOyoScope();loadGeographicEvidence();monitorTimer=setInterval(loadHashtag,5000);setInterval(()=>{if(document.visibilityState==="visible")loadCollectedRecords()},5000);coverageTimer=setInterval(()=>{if(document.visibilityState==="visible")loadProviderCoverage()},30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadProviderCoverage()});
 
 
 

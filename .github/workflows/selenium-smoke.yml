@@ -48,24 +48,27 @@ jobs:
           try:
               driver.get("http://127.0.0.1:8000/")
               intro = driver.find_element(By.ID, "intro-page")
+              assert intro.is_displayed()
               intro_text = intro.get_attribute("textContent")
-              assert "Stay up to date with the public record." in intro_text
-              assert "WHY CHECK BACK OFTEN?" in intro_text
-              assert "Follow what changes." in intro_text
+              assert "Senator Sharafadeen Abiodun Alli" in intro_text
+              assert "A PUBLIC-SERVICE JOURNEY" in intro_text
+              assert "Oyo AHEAD: seven pillars, one plan." in intro_text
               assert "Leadership, public service and the issues shaping Oyo." not in intro_text
               assert len(driver.find_elements(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]")) >= 2
-              WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "client-command-centre").is_displayed())
-              assert "Follow the journey as the public record changes." in driver.find_element(By.ID, "view-home").get_attribute("textContent")
+              driver.find_element(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]").click()
+              WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "metric-total").is_displayed())
+              assert "Follow the APC and Sharafadeen Alli public record as it changes." in driver.find_element(By.ID, "view-home").get_attribute("textContent")
               menu_links = driver.find_elements(By.CSS_SELECTOR, "#sidebar nav .nav-link")
               menu_text = " ".join(link.text for link in menu_links)
               assert "Settings" not in menu_text
               assert not driver.find_elements(By.CSS_SELECTOR, "#sidebar nav [data-view='integrations']")
-              assert [link.text for link in menu_links] == ["Dashboard", "Latest updates", "Analytics & sources", "Evidence & progress"]
-              panel = driver.find_element(By.ID, "client-command-centre")
-              assert "Oyo public affairs at a glance" in panel.text
-              for element_id in ("public-summary-text", "public-kpis", "public-topic-chart", "public-source-chart", "public-trend-chart", "public-news-themes"):
-                  assert panel.find_element(By.ID, element_id).is_displayed(), element_id + " missing"
-              assert "CampTech WhatsApp Business" not in panel.text
+              assert [link.text for link in menu_links] == ["Dashboard", "APC & subject updates", "Analytics & sources", "Evidence & progress"]
+              home = driver.find_element(By.ID, "view-home")
+              assert "APC · Sharafadeen Alli dashboard" in home.text
+              for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources", "activity-chart", "platform-breakdown", "hashtag-feed"):
+                  assert home.find_element(By.ID, element_id).is_displayed(), element_id
+              assert not driver.find_elements(By.ID, "client-command-centre")
+              assert not driver.find_elements(By.ID, "public-summary-text")
               editorial = driver.find_element(By.ID, "view-editorial")
               editorial_text = editorial.get_attribute("textContent")
               assert "Editorial review & promotion tracking" in editorial_text
@@ -82,34 +85,16 @@ jobs:
               assert driver.find_element(By.ID, "presence-kpi-evidence-list")
               assert "Only current automatic PASS results earn points" in editorial_text
               assert "does not create, target or launch ads" in editorial_text
-              assert "Recently collected posts" not in panel.text
               assert driver.find_element(By.ID, "view-integrations")
               assert not driver.find_element(By.ID, "view-integrations").is_displayed()
               assert "Settings" not in driver.find_element(By.ID, "sidebar").get_attribute("textContent")
               assert "Sharafadeen Alli" in driver.title
-              election_panel = driver.find_element(By.ID, "election-context")
-              assert "Election dates & the wider field" in election_panel.text
-              assert "Presidential & National Assembly" in election_panel.text
-              assert "Governorship & State House of Assembly" in election_panel.text
-              assert "Other candidates, parties & offices" in election_panel.text
-              WebDriverWait(driver, 15).until(lambda d: "ALLI SHARAF ADEEN ABIODUN" in d.find_element(By.ID, "election-field-list").text)
-              office_filter = driver.find_element(By.ID, "election-office-filter")
-              driver.execute_script("arguments[0].value = 'all'; arguments[0].dispatchEvent(new Event('change', {bubbles:true}));", office_filter)
-              WebDriverWait(driver, 10).until(lambda d: "Oyo House of Representatives" in d.find_element(By.ID, "election-field-list").text)
-              field_text = election_panel.find_element(By.ID, "election-field-list").text
-              assert "ORIYOMI HAMZAT ABDULRAHMAN" in field_text
-              assert "Oyo House of Representatives" in field_text
-              assert "Oyo State House of Assembly" in field_text
-              register_data = driver.execute_async_script("""
-                const done = arguments[0];
-                fetch("./election-field.json", {cache:"no-store"}).then(r => r.json()).then(done).catch(() => done(null));
-              """)
-              assert register_data and len(register_data["candidates"]) == 55
-              assert len([x for x in register_data["candidates"] if x["office"] == "governor"]) == 17
-              assert len([x for x in register_data["candidates"] if x["office"] == "senate"]) == 38
-              assert len(register_data["registers"]) == 4
-              assert driver.find_element(By.ID, "election-office-filter")
-              assert driver.find_element(By.ID, "election-party-filter")
+              assert not driver.find_elements(By.ID, "election-context")
+              assert not driver.find_elements(By.ID, "election-field-list")
+              assert "APC · BSA OYO" in driver.find_element(By.ID, "sidebar").text
+              assert "APC · Sharafadeen Alli dashboard" in driver.find_element(By.ID, "view-home").text
+              assert "Other candidates, parties & offices" not in driver.page_source
+              assert "Oyo AHEAD: seven pillars, one plan." in intro_text
               geography_panel = driver.find_element(By.CLASS_NAME, "geo-evidence-panel")
               geography_text = geography_panel.get_attribute("textContent")
               assert "Geographic source mentions" in geography_text
@@ -125,7 +110,7 @@ jobs:
                   .then(() => done(true)).catch(() => done(false));
               """)
               assert registration, "Service worker was not registered"
-              print("CampTech compact dashboard-first landing page, simplified navigation, public analytics and service worker loaded.")
+              print("APC Sharafadeen Alli campaign landing, subject-specific dashboard and service worker loaded.")
           finally:
               driver.quit()
           PY
