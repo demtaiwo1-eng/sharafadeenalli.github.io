@@ -163,6 +163,16 @@
       "runningMate": "ADETUNJI ADENIYI TEMITOPE"
     },
     {
+      "name": "AZZAN WAHEED OLANREWAJU",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "ZLP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OLADOKUN AJIBOLA JOHNSON"
+    },
+    {
       "name": "JIMOH SHAKIRULAHI ORANKAN",
       "office": "senate",
       "officeLabel": "Senatorial District",
@@ -494,16 +504,6 @@
       "constituency": "Oyo South",
       "status": "INEC final list · 31 October 2026",
       "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
-    },
-    {
-      "name": "AZZAN WAHEED OLANREWAJU",
-      "office": "governor",
-      "officeLabel": "Oyo State Governorship",
-      "party": "ZLP",
-      "constituency": "Oyo State",
-      "status": "INEC final list · 31 October 2026",
-      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
-      "runningMate": "OLADOKUN AJIBOLA JOHNSON"
     }
   ],
   "registers": [
