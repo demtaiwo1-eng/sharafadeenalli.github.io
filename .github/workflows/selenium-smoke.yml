@@ -110,6 +110,14 @@ jobs:
               assert len(register_data["registers"]) == 4
               assert driver.find_element(By.ID, "election-office-filter")
               assert driver.find_element(By.ID, "election-party-filter")
+              geography_panel = driver.find_element(By.CLASS_NAME, "geo-evidence-panel")
+              assert "Geographic source mentions" in geography_panel.text
+              assert "33 LGAs" in geography_panel.text
+              assert "14 Federal constituencies" in geography_panel.text
+              assert "32 State constituencies" in geography_panel.text
+              assert "3 Senatorial districts" in geography_panel.text
+              assert "not voter counts" in geography_panel.text
+              assert driver.find_element(By.ID, "geo-evidence-list")
               registration = driver.execute_async_script("""
                 const done = arguments[0];
                 navigator.serviceWorker.register("./sw.js")
