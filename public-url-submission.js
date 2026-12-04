@@ -61,13 +61,15 @@
   async function refreshHistory() {
     if (!adminToken) {
       $("#url-submission-history").innerHTML = '<div class="empty-state">Unlock the submission history first.</div>';
-      return;
+      return false;
     }
     try {
       const result = await api("/v1/admin/monitoring/url-submissions?limit=50");
       renderHistory(result.items || []);
+      return true;
     } catch (error) {
       setStatus(error.message, "error");
+      return false;
     }
   }
 
@@ -75,13 +77,13 @@
     const value = $("#url-submission-admin-token")?.value?.trim() || "";
     if (!value) return setStatus("Enter the administrator key first.", "error");
     adminToken = value;
-    try {
-      await refreshHistory();
-      setStatus("Administrator access is active for this page session. The key is held in memory only.", "success");
-    } catch (error) {
+    $("#url-submission-admin-token").value = "";
+    const unlocked = await refreshHistory();
+    if (!unlocked) {
       adminToken = "";
-      setStatus(error.message, "error");
+      return;
     }
+    setStatus("Administrator access is active for this page session. The key is held in memory only.", "success");
   });
 
   $("#url-submission-lock")?.addEventListener("click", () => {
