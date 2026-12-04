@@ -41,3 +41,26 @@ html[data-ephinta-theme="dark"] .cc-page-ids code{background:var(--surface-soft,
 .cc-insights-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:12px;margin:8px 0;border:1px solid var(--border,#e2e9e4);border-radius:10px;background:var(--surface-soft,#f7faf8)}
 .cc-insights-card strong,.cc-insights-card small{grid-column:1/-1}
 html[data-ephinta-theme="dark"] .cc-insights h4{color:var(--text,#eef5f0)}
+
+
+/* CampTech WhatsApp workspace */
+.cc-whatsapp{margin:1.25rem 0;padding:1.15rem;border:1px solid var(--border,#dce5e8);border-radius:16px;background:var(--surface,#fff);color:var(--text,#17212b)}
+.cc-whatsapp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cc-whatsapp-head h3{margin:.2rem 0;font-size:1.12rem}
+.cc-whatsapp-head p,.cc-whatsapp-admin p{margin:.3rem 0;color:var(--muted,#667782);font-size:.9rem}
+.cc-whatsapp-readiness{margin:.85rem 0;padding:.8rem;border-radius:10px;background:var(--surface-muted,#f4f7f8);font-size:.88rem;overflow-wrap:anywhere}
+.cc-whatsapp-readiness p{margin:.35rem 0}
+.cc-whatsapp-admin{border-top:1px solid var(--border,#dce5e8);padding-top:.8rem}
+.cc-whatsapp-admin summary{cursor:pointer;font-weight:700}
+.cc-whatsapp-admin label{display:block;margin:.8rem 0 .3rem;font-size:.85rem;font-weight:650}
+.cc-whatsapp-admin input{display:block;width:min(100%,34rem);padding:.7rem;border:1px solid var(--border,#cbd7dc);border-radius:9px;background:var(--surface,#fff);color:var(--text,#17212b)}
+.cc-whatsapp-admin button{margin:.65rem 0}
+.cc-whatsapp-conversation{padding:.8rem 0;border-bottom:1px solid var(--border,#e3eaed)}
+.cc-whatsapp-conversation>div{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.cc-whatsapp-conversation p{margin:.45rem 0;overflow-wrap:anywhere}
+.cc-whatsapp-conversation small{display:block;color:var(--muted,#667782);font-size:.78rem}
+
+.cc-live-search{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.9rem 0 1.1rem;padding:.9rem 1rem;border:1px solid var(--border,#dce5e8);border-radius:12px;background:var(--surface-muted,#f4f7f8);color:var(--text,#17212b)}
+.cc-live-search>div{display:grid;gap:.2rem}
+.cc-live-search strong{font-size:.95rem}
+.cc-live-search small{color:var(--muted,#667782);font-size:.8rem}

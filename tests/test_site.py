@@ -192,5 +192,24 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.screenshot("client-command-centre.png")
 
 
+
+    def test_rapid_public_post_scanner_is_visible(self):
+        self.open_dashboard()
+        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
+        self.assertIn("Bluesky live search", panel.text)
+        self.assertTrue(panel.find_element(By.ID, "cc-live-search-state").is_displayed())
+        self.assertTrue(panel.find_element(By.ID, "cc-live-search-detail").is_displayed())
+
+    def test_whatsapp_business_workspace_is_present_and_private(self):
+        self.open_dashboard()
+        panel = self.wait.until(EC.presence_of_element_located((By.ID, "client-command-centre")))
+        whatsapp = panel.find_element(By.CSS_SELECTOR, ".cc-whatsapp")
+        self.assertIn("CampTech WhatsApp Business", whatsapp.text)
+        details = whatsapp.find_element(By.CSS_SELECTOR, "details.cc-whatsapp-admin")
+        self.assertFalse(details.get_attribute("open"))
+        self.assertEqual("password", details.find_element(By.ID, "cc-whatsapp-token").get_attribute("type"))
+        self.click_safely(details.find_element(By.TAG_NAME, "summary"))
+        self.assertTrue(details.find_element(By.ID, "cc-whatsapp-load").is_displayed())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
