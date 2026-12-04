@@ -87,10 +87,10 @@
     try {
       const data = await request("/v1/whatsapp/status");
       renderStatus(data);
-      await loadConversations();
-      await loadTemplates().catch(error => statusLine("Templates unavailable: " + error.message, true));
       $("#wa-tools").hidden = false;
-      statusLine("Secure WhatsApp console unlocked. The administrator key is held in memory only.");
+      try { await loadConversations(); } catch (error) { statusLine("Inbox storage is not ready yet: " + error.message, true); }
+      await loadTemplates().catch(error => statusLine("Templates unavailable until Meta credentials are configured: " + error.message, true));
+      if (data.configured && data.databaseAvailable) statusLine("Secure WhatsApp console unlocked. The administrator key is held in memory only.");
     } catch (error) {
       token = "";
       $("#wa-tools").hidden = true;
