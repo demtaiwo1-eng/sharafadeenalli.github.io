@@ -494,6 +494,16 @@
       "constituency": "Oyo South",
       "status": "INEC final list · 31 October 2026",
       "sourceUrl": "https://inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf"
+    },
+    {
+      "name": "AZZAN WAHEED OLANREWAJU",
+      "office": "governor",
+      "officeLabel": "Oyo State Governorship",
+      "party": "ZLP",
+      "constituency": "Oyo State",
+      "status": "INEC final list · 31 October 2026",
+      "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf",
+      "runningMate": "OLADOKUN AJIBOLA JOHNSON"
     }
   ],
   "registers": [
@@ -507,7 +517,7 @@
     {
       "office": "governor",
       "title": "Oyo governorship · complete official list",
-      "description": "All 16 gubernatorial tickets, including deputy-governorship nominees.",
+      "description": "All 17 gubernatorial tickets, including deputy-governorship nominees.",
       "published": "31 October 2026",
       "sourceUrl": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
     },
