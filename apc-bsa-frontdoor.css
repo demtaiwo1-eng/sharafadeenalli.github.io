@@ -48,3 +48,6 @@ html[data-ephinta-theme="dark"] .apc-hero h1,html[data-ephinta-theme="dark"] .ap
 html[data-ephinta-theme="dark"] .apc-hero-subtitle,html[data-ephinta-theme="dark"] .apc-hero .intro-lead,html[data-ephinta-theme="dark"] .apc-profile-card p,html[data-ephinta-theme="dark"] .apc-pillars-grid p,html[data-ephinta-theme="dark"] .apc-timeline p,html[data-ephinta-theme="dark"] .apc-source-note{color:#b7c8bb}
 html[data-ephinta-theme="dark"] .apc-contract,html[data-ephinta-theme="dark"] .apc-final-cta{background:#1b3525;border-color:#35533e}
 html[data-ephinta-theme="dark"] .apc-contract h3,html[data-ephinta-theme="dark"] .apc-contract ul{color:#e2eee5}
+
+/* Provenance shown on every subject-matched public post */
+.feed-match-note{margin:9px 0 2px;padding:7px 10px;border-left:3px solid #087b3d;border-radius:0 8px 8px 0;background:#eff7f0;color:#385a43;font-size:.76rem;line-height:1.45}.feed-match-note b{color:#087b3d;font-weight:850}html[data-ephinta-theme="dark"] .feed-match-note{background:#1b3525;color:#bfd5c3;border-left-color:#34bce4}html[data-ephinta-theme="dark"] .feed-match-note b{color:#8dd3a3}
