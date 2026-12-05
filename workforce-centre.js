@@ -112,6 +112,15 @@
         <article><span>Awaiting review</span><strong>${Number(overview.awaitingReview||0)}</strong></article>
         <article><span>Specialist profiles</span><strong>${Number(overview.activeAgents||0)}</strong></article>
       </div>
+      <section class="wf-panel"><div class="wf-panel-heading"><div><span class="wf-kicker">ACCOUNT SECURITY</span><h3>Change your password</h3></div></div>
+        <form id="wf-password-form" class="wf-form wf-form-grid">
+          <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label>New password<input name="newPassword" type="password" minlength="12" autocomplete="new-password" required></label>
+          <label>Confirm new password<input name="confirmPassword" type="password" minlength="12" autocomplete="new-password" required></label>
+          <button class="wf-primary" type="submit">Update password</button>
+        </form>
+        <small class="wf-footnote">Changing your password revokes your other active sessions. Use at least 12 characters.</small>
+      </section>
       ${privileged()? `
       <section class="wf-panel"><div class="wf-panel-heading"><div><span class="wf-kicker">WORK PLANNING</span><h3>Create an assignment</h3></div></div>
         <form id="wf-assignment-form" class="wf-form wf-assignment-create">
@@ -141,6 +150,8 @@
     `;
     $("wf-logout").addEventListener("click",logout);
     $("wf-refresh").addEventListener("click",refresh);
+    const passwordForm=$("wf-password-form");
+    if(passwordForm)passwordForm.addEventListener("submit",changePassword);
     const assignmentForm=$("wf-assignment-form");
     if(assignmentForm)assignmentForm.addEventListener("submit",createAssignment);
     const userForm=$("wf-user-form");
@@ -153,6 +164,14 @@
     }));
     root.querySelectorAll(".wf-report-form").forEach(form=>form.addEventListener("submit",submitReport));
     root.querySelectorAll(".wf-review-form").forEach(form=>form.addEventListener("submit",submitReview));
+  }
+  async function changePassword(event) {
+    event.preventDefault();const form=event.currentTarget,values=Object.fromEntries(new FormData(form));
+    if(values.newPassword!==values.confirmPassword){notice("The new passwords do not match.","error");return;}
+    try{
+      await request("/change-password",{method:"POST",body:JSON.stringify({currentPassword:values.currentPassword,newPassword:values.newPassword})});
+      form.reset();notice("Password changed. Other active sessions have been revoked.","success");
+    }catch(error){notice(error.message,"error");}
   }
   async function createAssignment(event) {
     event.preventDefault();const form=event.currentTarget,values=Object.fromEntries(new FormData(form));
