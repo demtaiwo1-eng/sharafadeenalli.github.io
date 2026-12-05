@@ -271,7 +271,7 @@ $("#refresh-integrations")?.addEventListener("click",loadIntegrations);
 let oauthAdminToken="";
 const oauthLabels={x:"X",reddit:"Reddit",youtube:"YouTube / Google",facebook:"Facebook",instagram:"Instagram",threads:"Threads",tiktok:"TikTok",linkedin:"LinkedIn",mastodon:"Mastodon"};
 const oauthCollectorStatus={
- x:"Collector implemented, but X read access may require a paid API entitlement. Paid access will not be activated.",
+ x:"X collection is not wired into the current collector dispatcher. Read access may require a paid API entitlement; paid access will not be activated.",
  reddit:"Collector ready — permitted public search results and returned comment threads.",
  youtube:"Collector ready — public video search and available comments.",
  mastodon:"Collector ready — public tag timeline on the configured instance.",
