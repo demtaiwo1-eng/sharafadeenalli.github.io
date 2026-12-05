@@ -98,7 +98,7 @@ jobs:
               assert not driver.find_elements(By.CSS_SELECTOR, "[data-presence-review]")
               assert driver.find_element(By.ID, "presence-kpi-evidence-list")
               assert "Current automatic PASS results earn points" in editorial_text
-              assert "No ad buying or targeting" in editorial_text
+              assert "No automatic ad buying" in editorial_text
               assert driver.find_element(By.ID, "view-integrations")
               assert not driver.find_element(By.ID, "view-integrations").is_displayed()
               assert "Settings" not in driver.find_element(By.ID, "sidebar").get_attribute("textContent")
