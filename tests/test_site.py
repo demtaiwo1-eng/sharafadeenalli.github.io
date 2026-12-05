@@ -96,6 +96,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
         self.assertIn("APC · BSA OYO", self.driver.find_element(By.CLASS_NAME, "brand").text)
         self.assertIn("CAMPAIGN INTELLIGENCE", self.driver.find_element(By.ID, "view-home").text)
+        self.assertIn("ONLINE PRESENCE · +75% TARGET", self.driver.find_element(By.ID, "view-home").text)
+        self.assertIn("BASELINE PENDING", self.driver.find_element(By.ID, "view-home").text)
         self.assertFalse(self.driver.find_elements(By.ID, "election-context"))
         self.assertFalse(self.driver.find_elements(By.ID, "election-field-list"))
         self.assertNotIn("Other candidates, parties & offices", self.driver.page_source)
