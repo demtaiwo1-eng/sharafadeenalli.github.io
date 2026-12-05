@@ -32,7 +32,7 @@
           <label>Email address<input name="email" type="email" autocomplete="username" required></label>
           <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" required></label>
           <button class="wf-primary" type="submit">Sign in securely</button>
-        </form>`:`
+        </form>`:status.bootstrapEnabled?`
         <form id="wf-bootstrap-form" class="wf-form">
           <p class="wf-setup-note">First-time setup. Use the existing CampTech administrator API key from the private Render environment settings to create the first owner account. The key is not saved.</p>
           <label>Existing CampTech administrator key<input name="bootstrapToken" type="password" autocomplete="off" required></label>
@@ -40,7 +40,8 @@
           <label>Owner email<input name="email" type="email" autocomplete="email" required></label>
           <label>Create a strong password<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
           <button class="wf-primary" type="submit">Create private owner account</button>
-        </form>`}
+        </form>`:`
+        <div class="wf-setup-note">The first owner account has not been created. A CampTech administrator must configure the existing ADMIN_API_TOKEN in the API environment before first-time setup can proceed.</div>`}
       <small class="wf-security-note">Sessions expire after 8 hours. The sign-in token stays in memory and is cleared when you sign out or reload this page.</small>
     </div>`;
     const form=$("wf-login-form");
@@ -164,8 +165,8 @@
     event.preventDefault();const form=event.currentTarget;
     try {
       const result=await request("/users",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+      form.reset();await loadWorkspace();
       notice("Account created for "+result.user.email+". Temporary password (shown once): "+result.temporaryPassword,"success");
-      form.reset();await refresh();
     } catch(error){notice(error.message,"error");}
   }
   async function submitReport(event) {
