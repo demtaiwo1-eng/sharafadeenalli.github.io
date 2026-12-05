@@ -55,7 +55,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.open_dashboard()
         panel = self.driver.find_element(By.CLASS_NAME, "geo-evidence-panel")
         panel_text = panel.get_attribute("textContent")
-        self.assertIn("Geographic source mentions", panel_text)
+        self.assertIn("GEOGRAPHIC SIGNALS", panel_text)
         for label in ("33 LGAs", "14 Federal constituencies", "32 State constituencies", "3 Senatorial districts"):
             self.assertIn(label, panel_text)
         self.assertIsNotNone(self.driver.find_element(By.ID, "geo-evidence-list"))
@@ -84,7 +84,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.open_dashboard()
         self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
         self.assertIn("APC · BSA OYO", self.driver.find_element(By.CLASS_NAME, "brand").text)
-        self.assertIn("APC · Sharafadeen Alli dashboard", self.driver.find_element(By.ID, "view-home").text)
+        self.assertIn("CAMPAIGN INTELLIGENCE", self.driver.find_element(By.ID, "view-home").text)
         self.assertFalse(self.driver.find_elements(By.ID, "election-context"))
         self.assertFalse(self.driver.find_elements(By.ID, "election-field-list"))
         self.assertNotIn("Other candidates, parties & offices", self.driver.page_source)
@@ -117,6 +117,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         )
         self.assertIn("apc-bsa-frontdoor.css", stylesheets)
         self.assertIn("apc-graphic-menu.css", stylesheets)
+        self.assertIn("apc-dashboard-visual.css", stylesheets)
         sidebar_bg = self.driver.execute_script(
             "return getComputedStyle(document.querySelector('.brand-mark')).backgroundImage"
         )
@@ -176,7 +177,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertEqual(1, len(self.driver.find_elements(By.CSS_SELECTOR, '#sidebar nav [data-view="integrations"]')))
         self.driver.execute_script("document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-integrations').classList.add('active');")
         panel = self.driver.find_element(By.ID, "view-integrations")
-        self.assertIn("APC · SHARAFADEEN ALLI SOURCE ACCESS", panel.text)
+        self.assertIn("SOURCE CONNECTIONS", panel.text)
         tools = panel.find_element(By.ID, "cc-platform-tools")
         self.click_safely(tools.find_element(By.TAG_NAME, "summary"))
         self.assertIn("Open your own social accounts", panel.text)
@@ -194,7 +195,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
     def test_dashboard_home_is_subject_specific(self):
         self.open_dashboard()
         home = self.driver.find_element(By.ID, "view-home")
-        self.assertIn("APC · Sharafadeen Alli dashboard", home.text)
+        self.assertIn("CAMPAIGN INTELLIGENCE", home.text)
         self.assertIn("Sharafadeen", home.text)
         for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources",
                            "activity-chart", "platform-breakdown", "hashtag-feed"):
