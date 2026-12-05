@@ -79,7 +79,7 @@ jobs:
               assert [link.text for link in menu_links[:8]] == ["Campaign home", "Dashboard", "Public updates", "Intelligence & analytics", "Evidence & KPI", "Campaign operations", "Source connections", "Field reports"]
               assert menu_links[8].text == "Workforce centre"
               assert driver.find_element(By.ID, "view-workforce")
-              assert "PRIVATE · AUTHORISED TEAM ONLY" in driver.find_element(By.ID, "view-workforce").text
+              assert "PRIVATE · AUTHORISED TEAM ONLY" in driver.find_element(By.ID, "view-workforce").get_attribute("textContent")
               home = driver.find_element(By.ID, "view-home")
               assert "CAMPAIGN INTELLIGENCE" in home.text
               for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources", "activity-chart", "platform-breakdown", "hashtag-feed"):
