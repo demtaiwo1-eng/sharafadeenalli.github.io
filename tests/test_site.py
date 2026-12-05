@@ -42,7 +42,9 @@ class SarafadeenBrowserReview(unittest.TestCase):
     def open_dashboard(self):
         intro = self.driver.find_element(By.ID, "intro-page")
         if intro.is_displayed():
-            self.click_safely(intro.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]"))
+            self.click_safely(intro.find_element(By.ID, "intro-menu-btn"))
+            self.wait.until(EC.visibility_of_element_located((By.ID, "sidebar")))
+            self.click_safely(self.driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="home"]'))
         self.wait.until(EC.visibility_of_element_located((By.ID, "view-home")))
         self.wait.until(EC.presence_of_element_located((By.ID, "metric-total")))
         self.wait.until(EC.presence_of_element_located((By.ID, "hashtag-feed")))
@@ -65,6 +67,9 @@ class SarafadeenBrowserReview(unittest.TestCase):
         page_text = intro.get_attribute("textContent")
         self.assertIn("Senator Sharafadeen Abiodun Alli", page_text)
         self.assertIn("Oyo AHEAD: seven pillars, one plan.", page_text)
+        self.assertIn("SHARAFADEEN ALLI.", page_text)
+        self.assertTrue(self.driver.find_element(By.ID, "intro-menu-btn").is_displayed())
+        self.assertFalse(self.driver.find_elements(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]"))
         self.assertIn("A PUBLIC-SERVICE JOURNEY", page_text)
         self.assertIn("17 APR 2026", page_text)
         for pillar in ("Autonomy for Local Governments", "Advancing Infrastructure", "Health",
@@ -96,14 +101,14 @@ class SarafadeenBrowserReview(unittest.TestCase):
         )
         self.assertTrue(self.driver.find_element(By.ID, "intro-page").is_displayed())
         self.assertFalse(self.driver.find_elements(By.ID, "client-command-centre"))
-        self.assertIn("Oyo AHEAD: seven pillars, one plan.", self.driver.find_element(By.ID, "intro-page").text)
+        self.assertIn("SHARAFADEEN ALLI.", self.driver.find_element(By.ID, "intro-page").text)
         self.screenshot("homepage-light.png")
 
     def test_dashboard_opens_without_an_intro_or_extra_step(self):
         self.open_dashboard()
         self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
         self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
-        self.assertFalse(self.driver.find_element(By.ID, "return-intro").is_displayed() if self.driver.find_elements(By.ID, "return-intro") else False)
+        self.assertTrue(self.driver.find_element(By.ID, "return-intro").is_displayed())
 
     def test_dashboard_uses_camptech_visual_system(self):
         self.open_dashboard()
@@ -111,6 +116,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
             "return Array.from(document.styleSheets).map(s => s.href || '').join('\\n')"
         )
         self.assertIn("apc-bsa-frontdoor.css", stylesheets)
+        self.assertIn("apc-graphic-menu.css", stylesheets)
         sidebar_bg = self.driver.execute_script(
             "return getComputedStyle(document.querySelector('.brand-mark')).backgroundImage"
         )
@@ -148,7 +154,8 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def test_api_connections_view_exposes_source_picker_controls(self):
         self.open_dashboard()
-        self.assertEqual([], self.driver.find_elements(By.CSS_SELECTOR, '#sidebar nav [data-view="integrations"]'))
+        self.assertEqual(1, len(self.driver.find_elements(By.CSS_SELECTOR, '#sidebar nav [data-view="integrations"]')))
+        self.assertIn("Intelligence & analytics", self.driver.find_element(By.ID, "sidebar").text)
         self.assertNotIn("Settings", self.driver.find_element(By.ID, "sidebar").text)
         self.driver.execute_script("document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-integrations').classList.add('active');")
         self.assertTrue(self.driver.find_element(By.ID, "view-integrations").is_displayed())
@@ -166,7 +173,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
 
     def test_dashboard_typography_and_personal_account_workspace(self):
         self.open_dashboard()
-        self.assertEqual([], self.driver.find_elements(By.CSS_SELECTOR, '#sidebar nav [data-view="integrations"]'))
+        self.assertEqual(1, len(self.driver.find_elements(By.CSS_SELECTOR, '#sidebar nav [data-view="integrations"]')))
         self.driver.execute_script("document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-integrations').classList.add('active');")
         panel = self.driver.find_element(By.ID, "view-integrations")
         self.assertIn("APC · SHARAFADEEN ALLI SOURCE ACCESS", panel.text)

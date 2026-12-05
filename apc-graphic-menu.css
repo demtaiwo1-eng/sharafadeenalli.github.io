@@ -1,0 +1,69 @@
+/* Graphic-first APC landing page and hamburger workspace navigation */
+:root{--apc-green:#087b3d;--apc-blue:#34bce4;--apc-red:#d51f35}
+.apc-intro-nav{min-height:82px;flex-direction:row!important;align-items:center!important}
+.apc-intro-nav .intro-party-identity{margin-left:auto;margin-right:18px}
+.intro-menu-toggle{min-width:76px;min-height:54px;border:1px solid #cfe2d5;border-radius:13px;background:#fff;color:#075b31;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-weight:900}
+.intro-menu-toggle span{width:23px;height:2px;background:#087b3d;border-radius:2px}
+.intro-menu-toggle b{font-size:9px;letter-spacing:.14em;margin-top:2px}
+body.intro-open #sidebar.open{display:flex!important;z-index:30;box-shadow:16px 0 50px #061b1080}
+body.intro-open .scrim.show{display:block!important;position:fixed;inset:0;background:#061b10a8;z-index:29}
+body.intro-open #sidebar.open nav{overflow-y:auto}
+.menu-section-label{margin:16px 12px 5px;color:#79a18a;font-size:9px;font-weight:900;letter-spacing:.16em}
+body.intro-open #sidebar .nav-link{color:#d7e9dc}
+body.intro-open #sidebar .nav-link:hover,body.intro-open #sidebar .nav-link.active{background:#214b32;color:#fff}
+body.intro-open #sidebar .landing-menu-link{border-bottom:1px solid #34513d;margin-bottom:8px}
+.apc-hero{position:relative;overflow:hidden;min-height:480px;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,58px);align-items:center;padding:clamp(30px,5vw,68px)!important;border:0!important;border-radius:28px!important;background:radial-gradient(circle at 82% 15%,#34bce455,transparent 32%),linear-gradient(120deg,#073d25 0%,#087b3d 55%,#0c5839 100%)!important;box-shadow:0 24px 60px #073d2528}
+.apc-hero:after{content:"";position:absolute;width:340px;height:340px;right:20%;bottom:-250px;border:42px solid #ffffff12;border-radius:50%;pointer-events:none}
+.apc-hero .intro-hero-copy{position:relative;z-index:1;max-width:760px}
+.apc-hero .intro-kicker{color:#b8f1cb;font-weight:950;letter-spacing:.2em}
+.apc-hero h1{font-size:clamp(3.2rem,7.4vw,7.2rem)!important;line-height:.9!important;letter-spacing:-.075em!important;color:#fff!important;margin:24px 0 16px!important;max-width:800px}
+.apc-hero-subtitle{color:#fff!important;font-size:clamp(1.1rem,2.2vw,1.55rem)!important;font-weight:900!important;letter-spacing:.035em}
+.apc-hero-statement{position:relative;display:flex;align-items:center;gap:18px;max-width:490px;margin:28px 0 22px;padding:18px 20px;border:1px solid #ffffff45;border-radius:18px;background:#ffffff12;backdrop-filter:blur(5px);color:#fff}
+.apc-hero-statement span{display:grid;place-items:center;flex:0 0 70px;height:70px;border-radius:16px;background:linear-gradient(135deg,#fff 0 34%,#34bce4 34% 67%,#d51f35 67%);color:#087b3d;font-size:1.05rem;font-weight:1000}
+.apc-hero-statement strong{font-size:clamp(1.2rem,2.5vw,1.8rem);line-height:1.02;letter-spacing:-.035em}
+.apc-hero-statement i{position:absolute;right:16px;bottom:9px;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.17em;color:#bcebd0}
+.apc-hero .intro-enter-large{background:#fff!important;border-color:#fff!important;color:#075b31!important;font-weight:950}
+.apc-hero .intro-secondary{color:#fff!important;font-weight:900}
+.apc-hero .intro-disclaimer{color:#d5eadc!important;font-size:.76rem!important}
+.apc-profile-card{position:relative;z-index:1;min-height:380px!important;overflow:hidden;background:#fff!important;border:0!important;border-radius:24px!important;padding:clamp(22px,3vw,34px)!important;box-shadow:0 22px 55px #001b1038!important}
+.apc-profile-card .intro-profile-label{font-size:.68rem;font-weight:950;letter-spacing:.16em;color:#087b3d}
+.apc-profile-emblem{width:64px!important;height:64px!important;margin-top:20px;background:linear-gradient(145deg,#087b3d 0 33%,#fff 33% 66%,#34bce4 66%)!important}
+.apc-profile-graphic{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px;color:#087b3d}
+.apc-profile-graphic span{font-size:1rem;font-weight:950;letter-spacing:.16em}
+.apc-profile-graphic b{font-size:clamp(2.8rem,5vw,4.5rem);line-height:.9;letter-spacing:-.08em;color:#087b3d}
+.apc-profile-graphic small{padding:5px 8px;border-radius:7px;background:#d51f35;color:#fff;font-weight:950}
+.apc-profile-card h2{font-size:1.3rem!important;font-weight:950!important;color:#153d29!important}
+.apc-profile-card p{color:#435e4c!important;font-weight:650;line-height:1.45!important}
+.apc-profile-card a{margin-top:auto;padding-top:12px;font-weight:900}
+.apc-journey-section,.apc-manifesto-section{padding:clamp(20px,3vw,32px)!important;margin:24px 0!important;border:1px solid #dce9df!important;border-radius:22px!important;box-shadow:0 12px 32px #123a1c0a}
+.apc-journey-section .intro-section-heading,.apc-manifesto-section .intro-section-heading{margin-bottom:16px!important}
+.apc-journey-section h2,.apc-manifesto-section h2{font-size:clamp(1.6rem,3.5vw,2.5rem)!important;font-weight:950!important;letter-spacing:-.045em!important;color:#153d29!important}
+.apc-journey-section .intro-section-heading p,.apc-manifesto-section .intro-section-heading p{display:none}
+.apc-timeline{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.apc-timeline article{min-height:125px!important;padding:17px!important;border:0!important;border-radius:14px!important;background:linear-gradient(145deg,#eff8f1,#f2faff)!important}
+.apc-timeline article>span{font-size:.78rem!important;font-weight:1000!important;color:#087b3d!important}
+.apc-timeline h3{font-size:1rem!important;font-weight:900!important;line-height:1.18!important;color:#173c28!important}
+.apc-timeline p{font-size:.78rem!important;color:#526b59!important;font-weight:700}
+.apc-pillars-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.apc-pillars-grid article{min-height:126px;padding:16px!important;border:1px solid #dce9df!important;border-radius:15px!important;background:#f8fcf9!important;display:flex;flex-direction:column!important;gap:9px!important}
+.apc-pillars-grid article>span{width:38px!important;height:38px!important;flex-basis:38px!important;border-radius:12px!important;background:#087b3d!important;color:#fff!important;font-size:1.15rem!important}
+.apc-pillars-grid h3{font-size:.95rem!important;font-weight:950!important;line-height:1.2;color:#173c28!important}
+.apc-pillars-grid p{display:none}
+.apc-contract{margin-top:14px!important;padding:14px 18px!important;display:block!important;background:#edf7f0!important}
+.apc-contract ul{display:none!important}
+.apc-contract h3{font-size:1.1rem!important;font-weight:950!important}
+.apc-contract h3:after{content:" · RULE OF LAW · SALARIES & PENSIONS · 33 LGAs · QUARTERLY REPORT CARD";display:block;margin-top:7px;font-size:.7rem;line-height:1.5;letter-spacing:.04em;color:#365b43}
+.apc-source-note{font-weight:750;color:#526b59}
+.apc-sources-section{padding:18px 22px!important}
+.apc-sources-section h2{font-weight:950!important;color:#173c28!important}
+.apc-sources-section>div:first-child p{display:none}
+.apc-sources-section .compact-source-links a{font-weight:900!important;color:#087b3d!important}
+@media(max-width:900px){.apc-hero{grid-template-columns:1fr!important}.apc-profile-card{min-height:260px!important}.apc-timeline{grid-template-columns:repeat(2,minmax(0,1fr))!important}.apc-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){.apc-intro-nav{padding:12px 15px!important;gap:10px!important}.apc-intro-nav .intro-party-identity{display:none}.intro-menu-toggle{margin-left:auto;min-width:64px}.apc-hero{padding:25px!important;min-height:0!important;border-radius:18px!important}.apc-hero h1{font-size:clamp(3rem,15vw,4.7rem)!important}.apc-profile-card{min-height:240px!important}.apc-timeline,.apc-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.apc-timeline article{min-height:115px!important;padding:13px!important}.apc-timeline h3{font-size:.9rem!important}.apc-sources-section .compact-source-links{grid-template-columns:1fr!important}}
+html[data-ephinta-theme="dark"] .apc-journey-section,html[data-ephinta-theme="dark"] .apc-manifesto-section{background:#14261b!important;border-color:#35513e!important}
+html[data-ephinta-theme="dark"] .apc-journey-section h2,html[data-ephinta-theme="dark"] .apc-manifesto-section h2,html[data-ephinta-theme="dark"] .apc-sources-section h2{color:#edf7ef!important}
+html[data-ephinta-theme="dark"] .apc-timeline article,html[data-ephinta-theme="dark"] .apc-pillars-grid article{background:#1b3525!important;border-color:#35513e!important}
+html[data-ephinta-theme="dark"] .apc-timeline h3,html[data-ephinta-theme="dark"] .apc-pillars-grid h3{color:#edf7ef!important}
+html[data-ephinta-theme="dark"] .apc-timeline p,html[data-ephinta-theme="dark"] .apc-source-note{color:#bdd0c1!important}
+html[data-ephinta-theme="dark"] .apc-contract{background:#1b3525!important}
+html[data-ephinta-theme="dark"] .apc-contract h3:after{color:#bdd0c1}
