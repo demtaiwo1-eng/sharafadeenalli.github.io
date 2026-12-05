@@ -69,7 +69,7 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertIn("Oyo AHEAD: seven pillars, one plan.", page_text)
         self.assertIn("SHARAFADEEN ALLI.", page_text)
         self.assertTrue(self.driver.find_element(By.ID, "intro-menu-btn").is_displayed())
-        self.assertFalse(self.driver.find_elements(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]"))
+        self.assertTrue(self.driver.find_element(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]").is_displayed())
         self.assertIn("A PUBLIC-SERVICE JOURNEY", page_text)
         self.assertIn("17 APR 2026", page_text)
         for pillar in ("Autonomy for Local Governments", "Advancing Infrastructure", "Health",
@@ -80,11 +80,24 @@ class SarafadeenBrowserReview(unittest.TestCase):
         self.assertFalse(self.driver.find_elements(By.ID, "client-command-centre"))
         self.screenshot("apc-campaign-landing.png")
 
+
+    def test_landing_visual_story_growth_target_and_dashboard_route(self):
+        intro = self.wait.until(EC.visibility_of_element_located((By.ID, "intro-page")))
+        self.assertEqual(3, len(intro.find_elements(By.CSS_SELECTOR, ".apc-story-grid img")))
+        self.assertIn("75%", intro.get_attribute("textContent"))
+        self.assertIn("paid reach separately", intro.get_attribute("textContent").lower())
+        cta = intro.find_element(By.CSS_SELECTOR, "[data-enter-dashboard]")
+        self.click_safely(cta)
+        self.wait.until(lambda d: not d.find_element(By.ID, "intro-page").is_displayed())
+        self.assertIn("active", self.driver.find_element(By.ID, "view-home").get_attribute("class"))
+
     def test_dashboard_is_apc_and_subject_scoped(self):
         self.open_dashboard()
         self.assertFalse(self.driver.find_element(By.ID, "intro-page").is_displayed())
         self.assertIn("APC · BSA OYO", self.driver.find_element(By.CLASS_NAME, "brand").text)
         self.assertIn("CAMPAIGN INTELLIGENCE", self.driver.find_element(By.ID, "view-home").text)
+        self.assertIn("ONLINE PRESENCE · +75% TARGET", self.driver.find_element(By.ID, "view-home").text)
+        self.assertIn("BASELINE PENDING", self.driver.find_element(By.ID, "view-home").text)
         self.assertFalse(self.driver.find_elements(By.ID, "election-context"))
         self.assertFalse(self.driver.find_elements(By.ID, "election-field-list"))
         self.assertNotIn("Other candidates, parties & offices", self.driver.page_source)
