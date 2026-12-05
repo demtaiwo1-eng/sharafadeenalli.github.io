@@ -62,34 +62,34 @@ jobs:
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "sidebar").is_displayed())
               driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="home"]').click()
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "metric-total").is_displayed())
-              assert "Follow the APC and Sharafadeen Alli public record as it changes." in driver.find_element(By.ID, "view-home").get_attribute("textContent")
+              assert "COLLECT" in driver.find_element(By.ID, "view-home").get_attribute("textContent")
               menu_links = driver.find_elements(By.CSS_SELECTOR, "#sidebar nav .nav-link")
               menu_text = " ".join(link.text for link in menu_links)
               assert "Settings" not in menu_text
               assert len(driver.find_elements(By.CSS_SELECTOR, "#sidebar nav [data-view='integrations']")) == 1
               assert [link.text for link in menu_links[:8]] == ["Campaign home", "Dashboard", "Public updates", "Intelligence & analytics", "Evidence & KPI", "Campaign operations", "Source connections", "Field reports"]
               home = driver.find_element(By.ID, "view-home")
-              assert "APC · Sharafadeen Alli dashboard" in home.text
+              assert "CAMPAIGN INTELLIGENCE" in home.text
               for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources", "activity-chart", "platform-breakdown", "hashtag-feed"):
                   assert home.find_element(By.ID, element_id).is_displayed(), element_id
               assert not driver.find_elements(By.ID, "client-command-centre")
               assert not driver.find_elements(By.ID, "public-summary-text")
               editorial = driver.find_element(By.ID, "view-editorial")
               editorial_text = editorial.get_attribute("textContent")
-              assert "Editorial review & promotion tracking" in editorial_text
+              assert "PERFORMANCE SCORECARD" in editorial_text
               assert driver.find_element(By.ID, "editorial-admin-token").get_attribute("type") == "password"
               assert driver.find_element(By.ID, "editorial-programme-form")
-              assert "Public presence score" in editorial_text
+              assert "75% TARGET SCORE" in editorial_text
               assert driver.find_element(By.ID, "presence-admin-token").get_attribute("type") == "password"
               kpi_panel = driver.find_element(By.XPATH, "//*[@id='presence-kpi-title']/ancestor::section[contains(@class,'presence-kpi-panel')]")
               kpi_text = kpi_panel.get_attribute("textContent")
               assert "Automatic pass/fail checks" in kpi_text
-              assert "Run automatic check" in kpi_text
+              assert "RUN PASS / FAIL" in kpi_text
               assert not driver.find_elements(By.ID, "presence-kpi-evidence-form")
               assert not driver.find_elements(By.CSS_SELECTOR, "[data-presence-review]")
               assert driver.find_element(By.ID, "presence-kpi-evidence-list")
-              assert "Only current automatic PASS results earn points" in editorial_text
-              assert "does not create, target or launch ads" in editorial_text
+              assert "Current automatic PASS results earn points" in editorial_text
+              assert "No ad buying or targeting" in editorial_text
               assert driver.find_element(By.ID, "view-integrations")
               assert not driver.find_element(By.ID, "view-integrations").is_displayed()
               assert "Settings" not in driver.find_element(By.ID, "sidebar").get_attribute("textContent")
@@ -97,12 +97,12 @@ jobs:
               assert not driver.find_elements(By.ID, "election-context")
               assert not driver.find_elements(By.ID, "election-field-list")
               assert "APC · BSA OYO" in driver.find_element(By.ID, "sidebar").text
-              assert "APC · Sharafadeen Alli dashboard" in driver.find_element(By.ID, "view-home").text
+              assert "CAMPAIGN INTELLIGENCE" in driver.find_element(By.ID, "view-home").text
               assert "Other candidates, parties & offices" not in driver.page_source
               assert "Oyo AHEAD: seven pillars, one plan." in intro_text
               geography_panel = driver.find_element(By.CLASS_NAME, "geo-evidence-panel")
               geography_text = geography_panel.get_attribute("textContent")
-              assert "Geographic source mentions" in geography_text
+              assert "GEOGRAPHIC SIGNALS" in geography_text
               assert "33 LGAs" in geography_text
               assert "14 Federal constituencies" in geography_text
               assert "32 State constituencies" in geography_text
