@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate dashboard JavaScript syntax
-        run: node --check app.js && node --check client-command-centre.js && node --check editorial-console.js && node --check presence-kpi.js
+        run: node --check app.js && node --check client-command-centre.js && node --check editorial-console.js && node --check presence-kpi.js && node --check workforce-centre.js
       - name: Install stable Chrome
         uses: browser-actions/setup-chrome@v2
         with:
@@ -57,7 +57,16 @@ jobs:
               assert "READY FOR" in intro_text
               assert "Leadership, public service and the issues shaping Oyo." not in intro_text
               assert driver.find_element(By.ID, "intro-menu-btn").is_displayed()
-              assert not driver.find_elements(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]")
+              dashboard_ctas = driver.find_elements(By.CSS_SELECTOR, "#intro-page [data-enter-dashboard]")
+              visible_dashboard_cta = next((button for button in dashboard_ctas if button.is_displayed()), None)
+              assert visible_dashboard_cta is not None, "Landing page dashboard CTA is missing or hidden"
+              driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", visible_dashboard_cta)
+              driver.execute_script("arguments[0].click();", visible_dashboard_cta)
+              WebDriverWait(driver, 10).until(lambda d: not d.find_element(By.ID, "intro-page").is_displayed())
+              WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "view-home").is_displayed())
+              driver.get("http://127.0.0.1:8000/")
+              intro = driver.find_element(By.ID, "intro-page")
+              WebDriverWait(driver, 10).until(lambda d: intro.is_displayed())
               driver.find_element(By.ID, "intro-menu-btn").click()
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "sidebar").is_displayed())
               driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="home"]').click()
@@ -68,6 +77,9 @@ jobs:
               assert "Settings" not in menu_text
               assert len(driver.find_elements(By.CSS_SELECTOR, "#sidebar nav [data-view='integrations']")) == 1
               assert [link.text for link in menu_links[:8]] == ["Campaign home", "Dashboard", "Public updates", "Intelligence & analytics", "Evidence & KPI", "Campaign operations", "Source connections", "Field reports"]
+              assert menu_links[8].text == "Workforce centre"
+              assert driver.find_element(By.ID, "view-workforce")
+              assert "PRIVATE · AUTHORISED TEAM ONLY" in driver.find_element(By.ID, "view-workforce").get_attribute("textContent")
               home = driver.find_element(By.ID, "view-home")
               assert "CAMPAIGN INTELLIGENCE" in home.text
               for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources", "activity-chart", "platform-breakdown", "hashtag-feed"):
@@ -89,7 +101,7 @@ jobs:
               assert not driver.find_elements(By.CSS_SELECTOR, "[data-presence-review]")
               assert driver.find_element(By.ID, "presence-kpi-evidence-list")
               assert "Current automatic PASS results earn points" in editorial_text
-              assert "No ad buying or targeting" in editorial_text
+              assert "No automatic ad buying" in editorial_text
               assert driver.find_element(By.ID, "view-integrations")
               assert not driver.find_element(By.ID, "view-integrations").is_displayed()
               assert "Settings" not in driver.find_element(By.ID, "sidebar").get_attribute("textContent")
