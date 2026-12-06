@@ -24,16 +24,19 @@ try:
     driver.get(URL)
     wait = WebDriverWait(driver, 30)
 
-    wait.until(EC.presence_of_element_located((By.ID, "presence-kpi-title")))
+    title = wait.until(EC.presence_of_element_located((By.ID, "presence-kpi-title")))
     panel = driver.find_element(By.CSS_SELECTOR, ".presence-kpi-panel")
-    panel_text = driver.execute_script("return document.querySelector('.presence-kpi-panel').textContent")
+    panel_text = driver.execute_script(
+        "return document.querySelector('.presence-kpi-panel').textContent"
+    )
 
-    assert "Public presence score" in panel_text, "KPI title is missing"
+    assert "75% TARGET SCORE" in title.text, "KPI target heading is missing"
     assert "Automatic pass/fail checks" in panel_text, "Automatic evaluator controls are missing"
     assert driver.find_element(By.ID, "presence-kpi-workspace").get_attribute("hidden") is not None, "KPI workspace should start locked"
-    assert "Run automatic check" in panel_text, "Automatic check button is missing"
+    run_button = driver.find_element(By.ID, "presence-editorial-generate")
+    assert "RUN PASS / FAIL" in run_button.text, "Automatic evaluator action is missing"
     assert "review queue" not in panel_text.lower(), "KPI still exposes a reviewer queue"
-    assert "Submit evidence for human review" not in panel_text, "Manual reviewer submission still visible"
+    assert "Submit evidence for human review" not in panel_text, "Manual reviewer submission remains visible"
     assert driver.find_elements(By.CSS_SELECTOR, "[data-presence-review]") == [], "Reviewer action controls still exist"
     assert driver.find_elements(By.ID, "presence-kpi-evidence-form") == [], "Manual evidence form still exists"
 
@@ -49,7 +52,7 @@ try:
     assert not script_errors, "KPI JavaScript errors: " + " | ".join(script_errors)
 
     print("PASS: public dashboard loaded")
-    print("PASS: automatic pass/fail controls are visible")
+    print("PASS: KPI target heading and automatic pass/fail action are visible")
     print("PASS: no KPI human-review controls or manual evidence form")
     print("PASS: presence-kpi.js loaded without browser syntax/runtime errors")
     print("URL:", driver.current_url)
