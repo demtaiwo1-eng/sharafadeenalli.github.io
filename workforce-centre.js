@@ -31,6 +31,7 @@
         <form id="wf-login-form" class="wf-form">
           <label>Email address<input name="email" type="email" autocomplete="username" required></label>
           <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" required></label>
+          <label>Authenticator code or recovery code <small>(required after two-factor setup)</small><input name="mfaCode" type="text" inputmode="text" autocomplete="one-time-code" maxlength="24" placeholder="6-digit code or recovery code"></label>
           <button class="wf-primary" type="submit">Sign in securely</button>
         </form>`:status.bootstrapEnabled?`
         <form id="wf-bootstrap-form" class="wf-form">
@@ -47,7 +48,7 @@
     const form=$("wf-login-form");
     if(form)form.addEventListener("submit",async event=>{
       event.preventDefault();const button=form.querySelector("button");button.disabled=true;
-      try{const data=await request("/login",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(form)))});token=data.token;user=data.user;await loadWorkspace();}
+      try{const data=await request("/login",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(form)))});await continueAfterAuth(data);}
       catch(error){const n=$("wf-auth-notice");n.hidden=false;n.textContent=error.message;}
       finally{button.disabled=false;}
     });
@@ -58,10 +59,59 @@
         const values=Object.fromEntries(new FormData(setup));const bootstrapToken=values.bootstrapToken;delete values.bootstrapToken;
         const response=await fetch(API+"/v1/workforce/bootstrap",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+bootstrapToken,"Accept":"application/json"},body:JSON.stringify(values),cache:"no-store"});
         const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Owner setup failed");
-        token=data.token;user=data.user;await loadWorkspace();
+        await continueAfterAuth(data);
       }catch(error){const n=$("wf-auth-notice");n.hidden=false;n.textContent=error.message;}
       finally{button.disabled=false;}
     });
+  }
+  async function continueAfterAuth(data) {
+    token=data.token;user=data.user;
+    if(!user?.mfaEnabled){await renderMfaEnrollment();return;}
+    await loadWorkspace();
+  }
+  async function renderMfaEnrollment() {
+    root.innerHTML='<div class="wf-auth-card"><div class="wf-kicker">ACCOUNT SECURITY · REQUIRED</div><h2>Set up two-factor authentication</h2><p>Protect your CampTech account with an authenticator app. This step is required before accessing workforce records.</p><div id="wf-mfa-notice" class="wf-notice" role="status" hidden></div><p>Preparing your private setup key…</p></div>';
+    try{
+      const setup=await request("/mfa/setup",{method:"POST",body:JSON.stringify({})});
+      root.innerHTML='<div class="wf-auth-card">'+
+        '<div class="wf-kicker">ACCOUNT SECURITY · REQUIRED</div>'+
+        '<h2>Set up two-factor authentication</h2>'+
+        '<p>Add a new account in your authenticator app. Choose manual setup and enter this key.</p>'+
+        '<div class="wf-setup-note"><strong>Account</strong><br>'+esc(user.email)+'<br><strong>Setup key</strong><br><code id="wf-mfa-secret">'+esc(setup.secret)+'</code><br><small>This temporary key expires in '+Number(setup.expiresInMinutes||15)+' minutes.</small></div>'+
+        '<button id="wf-copy-mfa-secret" class="wf-secondary" type="button">Copy setup key</button>'+
+        '<form id="wf-mfa-enable-form" class="wf-form"><label>6-digit authenticator code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button class="wf-primary" type="submit">Verify and enable two-factor authentication</button></form>'+
+        '<div id="wf-mfa-notice" class="wf-notice" role="status" hidden></div></div>';
+      $("wf-copy-mfa-secret")?.addEventListener("click",async()=>{
+        try{await navigator.clipboard.writeText(setup.secret);const n=$("wf-mfa-notice");n.hidden=false;n.textContent="Setup key copied. Add it to your authenticator app.";}
+        catch{const n=$("wf-mfa-notice");n.hidden=false;n.textContent="Copy is unavailable. Select and copy the setup key manually.";}
+      });
+      const form=$("wf-mfa-enable-form");
+      form.addEventListener("submit",async event=>{
+        event.preventDefault();const button=form.querySelector("button");button.disabled=true;
+        try{
+          const data=await request("/mfa/enable",{method:"POST",body:JSON.stringify({code:new FormData(form).get("code")})});
+          renderRecoveryCodes(data.recoveryCodes||[]);
+        }catch(error){const n=$("wf-mfa-notice");n.hidden=false;n.textContent=error.message;}
+        finally{button.disabled=false;}
+      });
+    }catch(error){
+      root.innerHTML='<div class="wf-auth-card"><div class="wf-kicker">ACCOUNT SECURITY · REQUIRED</div><h2>Two-factor setup is unavailable</h2><p>'+esc(error.message)+'</p><p class="wf-setup-note">The API administrator must configure the private WORKFORCE_MFA_ENCRYPTION_KEY in Render before team access can be enabled.</p></div>';
+    }
+  }
+  function renderRecoveryCodes(codes) {
+    const safeCodes=(codes||[]).map(esc);
+    root.innerHTML='<div class="wf-auth-card"><div class="wf-kicker">ACCOUNT SECURITY · RECOVERY</div><h2>Save your recovery codes</h2>'+
+      '<p>Two-factor authentication is enabled. Each recovery code can be used once if you lose access to your authenticator. These codes will not be shown again.</p>'+
+      '<div class="wf-recovery-codes"><code>'+safeCodes.join("<br>")+'</code></div>'+
+      '<button id="wf-copy-recovery-codes" class="wf-secondary" type="button">Copy recovery codes</button>'+
+      '<label class="wf-recovery-confirm"><input id="wf-recovery-saved" type="checkbox" required> I have saved these recovery codes somewhere secure.</label>'+
+      '<button id="wf-continue-workforce" class="wf-primary" type="button" disabled>Continue to Workforce Centre</button></div>';
+    $("wf-copy-recovery-codes")?.addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText((codes||[]).join("\n"));$("wf-copy-recovery-codes").textContent="Recovery codes copied";}
+      catch{$("wf-copy-recovery-codes").textContent="Copy unavailable — select the codes above manually";}
+    });
+    $("wf-recovery-saved")?.addEventListener("change",event=>{$("wf-continue-workforce").disabled=!event.target.checked;});
+    $("wf-continue-workforce")?.addEventListener("click",async()=>{user.mfaEnabled=true;await loadWorkspace();});
   }
   function statusBadge(status){return '<span class="wf-status wf-status-'+esc(status)+'">'+esc(String(status||"unknown").replaceAll("_"," "))+'</span>';}
   function assignmentCard(item) {
