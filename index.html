@@ -258,9 +258,9 @@
 <label>WHAT DID YOU OBSERVE?<textarea name="description" rows="5" minlength="20" maxlength="3000" placeholder="Describe what you observed. Separate direct observations from information reported by others." required></textarea></label>
 <label>SOURCE LINK (OPTIONAL)<input name="sourceUrl" type="url" placeholder="https://"></label>
 <label class="checkline"><input type="checkbox" name="accuracy" required> I confirm this report is accurate to the best of my knowledge and does not intentionally expose private personal information.</label>
-<button class="btn primary" type="submit">SAVE FIELD REPORT</button><p class="form-hint" id="field-feedback">Until a secure reporting API is configured, reports are stored only in this browser on this device.</p>
+<button class="btn primary" type="submit">SAVE OFFLINE DRAFT</button><p class="form-hint" id="field-feedback">This saves a private draft on this device only. It is not submitted to the team. For a central, attributed report with independent review, sign in to the Workforce Centre.</p><button class="btn secondary" type="button" data-go="workforce">OPEN SECURE FIELD REPORTING ↗</button>
 </form>
-<div class="section-heading"><div><span class="eyebrow">LOCAL DRAFTS</span><h2>SAVED REPORTS</h2></div><button class="btn text-btn" id="clear-reports">Clear local drafts</button></div><div id="local-reports" class="record-list"></div>
+<div class="section-heading"><div><span class="eyebrow">OFFLINE DRAFTS</span><h2>THIS DEVICE ONLY</h2></div><button class="btn text-btn" id="clear-reports">Clear local drafts</button></div><div id="local-reports" class="record-list"></div>
 </section>
 <section class="view" id="view-workforce"><div class="page-heading"><div class="eyebrow">PRIVATE · AUTHORISED TEAM ONLY</div><h1>WORKFORCE COMMAND CENTRE</h1><p>Manage CampTech assignments, delivery reports and independent reviews.</p></div><div id="workforce-root"><div class="wf-empty">Checking secure workforce service…</div></div></section>
 <footer>Sharafadeen Alli · APC campaign monitoring · <a href="https://github.com/demtaiwo1-eng/sharafadeenalli.github.io">Website source</a></footer>
