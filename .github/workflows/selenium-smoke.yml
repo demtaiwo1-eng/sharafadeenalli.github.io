@@ -69,7 +69,8 @@ jobs:
               WebDriverWait(driver, 10).until(lambda d: intro.is_displayed())
               driver.find_element(By.ID, "intro-menu-btn").click()
               WebDriverWait(driver, 10).until(lambda d: d.find_element(By.ID, "sidebar").is_displayed())
-              driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="home"]').click()
+              home_nav = driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="home"]')
+              driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", home_nav)
               WebDriverWait(driver, 20).until(lambda d: d.find_element(By.ID, "metric-total").is_displayed())
               assert "COLLECT" in driver.find_element(By.ID, "view-home").get_attribute("textContent")
               menu_links = driver.find_elements(By.CSS_SELECTOR, "#sidebar nav .nav-link")
@@ -80,14 +81,16 @@ jobs:
               assert menu_links[8].text == "Workforce centre"
               assert driver.find_element(By.ID, "view-workforce")
               assert "PRIVATE · AUTHORISED TEAM ONLY" in driver.find_element(By.ID, "view-workforce").get_attribute("textContent")
-              driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="field"]').click()
+              field_nav = driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="field"]')
+              driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", field_nav)
               field_view = driver.find_element(By.ID, "view-field")
               WebDriverWait(driver, 10).until(lambda d: field_view.is_displayed())
               field_text = field_view.get_attribute("textContent")
               assert "SAVE OFFLINE DRAFT" in field_text
               assert "This saves a private draft on this device only" in field_text
               assert "OPEN SECURE FIELD REPORTING" in field_text
-              driver.find_element(By.CSS_SELECTOR, '#view-field [data-go="workforce"]').click()
+              secure_field_link = driver.find_element(By.CSS_SELECTOR, '#view-field [data-go="workforce"]')
+              driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", secure_field_link)
               workforce_view = driver.find_element(By.ID, "view-workforce")
               WebDriverWait(driver, 10).until(lambda d: workforce_view.is_displayed())
               assert driver.find_element(By.ID, "workforce-root")
@@ -169,7 +172,8 @@ jobs:
               menu = wait.until(lambda d: d.find_element(By.ID, "intro-menu-btn") if d.find_element(By.ID, "intro-menu-btn").is_displayed() else False)
               driver.execute_script("arguments[0].click();", menu)
               wait.until(lambda d: d.find_element(By.ID, "sidebar").is_displayed())
-              driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="workforce"]').click()
+              workforce_nav = driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="workforce"]')
+              driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", workforce_nav)
               workforce = driver.find_element(By.ID, "view-workforce")
               wait.until(lambda d: workforce.is_displayed())
               root = driver.find_element(By.ID, "workforce-root")
