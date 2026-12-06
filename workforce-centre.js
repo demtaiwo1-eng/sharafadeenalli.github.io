@@ -66,7 +66,7 @@
   }
   async function continueAfterAuth(data) {
     token=data.token;user=data.user;
-    if(!user?.mfaEnabled){await renderMfaEnrollment();return;}
+    if(user?.mfaEnabled===false){await renderMfaEnrollment();return;}
     await loadWorkspace();
   }
   async function renderMfaEnrollment() {
