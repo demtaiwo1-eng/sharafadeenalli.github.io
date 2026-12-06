@@ -190,6 +190,7 @@ jobs:
                   print("PASS: live first-owner bootstrap form is available; no credentials were entered.")
               else:
                   assert login[0].find_element(By.NAME, "password").get_attribute("type") == "password"
+                  assert login[0].find_element(By.NAME, "mfaCode")
                   print("PASS: live Workforce Centre login form is available.")
               driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="field"]').click()
               field = driver.find_element(By.ID, "view-field")
