@@ -80,6 +80,19 @@ jobs:
               assert menu_links[8].text == "Workforce centre"
               assert driver.find_element(By.ID, "view-workforce")
               assert "PRIVATE · AUTHORISED TEAM ONLY" in driver.find_element(By.ID, "view-workforce").get_attribute("textContent")
+              driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="field"]').click()
+              field_view = driver.find_element(By.ID, "view-field")
+              WebDriverWait(driver, 10).until(lambda d: field_view.is_displayed())
+              field_text = field_view.get_attribute("textContent")
+              assert "SAVE OFFLINE DRAFT" in field_text
+              assert "This saves a private draft on this device only" in field_text
+              assert "OPEN SECURE FIELD REPORTING" in field_text
+              driver.find_element(By.CSS_SELECTOR, '#view-field [data-go="workforce"]').click()
+              workforce_view = driver.find_element(By.ID, "view-workforce")
+              WebDriverWait(driver, 10).until(lambda d: workforce_view.is_displayed())
+              assert driver.find_element(By.ID, "workforce-root")
+              driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="home"]').click()
+              WebDriverWait(driver, 10).until(lambda d: driver.find_element(By.ID, "view-home").is_displayed())
               home = driver.find_element(By.ID, "view-home")
               assert "CAMPAIGN INTELLIGENCE" in home.text
               for element_id in ("metric-total", "metric-day", "metric-hour", "metric-sources", "activity-chart", "platform-breakdown", "hashtag-feed"):
