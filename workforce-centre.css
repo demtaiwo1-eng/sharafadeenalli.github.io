@@ -66,3 +66,10 @@ html[data-ephinta-theme="dark"] .wf-status-blocked,html[data-ephinta-theme="dark
 html[data-ephinta-theme="dark"] .wf-status-submitted{background:#3a321d;color:#f0d99c}
 @media(max-width:850px){.wf-agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.wf-workspace-head{flex-direction:column}.wf-user-chip{justify-items:start}.wf-form-grid,.wf-assignment-create,.wf-agent-grid{grid-template-columns:1fr}.wf-assignment-create>label,.wf-assignment-create>button,.wf-assignment-create>small{grid-column:1}.wf-panel-heading{align-items:flex-start;flex-direction:column}.wf-panel-heading button{width:100%}}
+
+.wf-assignment-create>.wf-consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;font-size:.76rem;line-height:1.45;color:var(--muted)}
+.wf-consent input{width:auto;min-width:16px;margin:3px 0 0;flex:0 0 auto}
+.wf-status-verified{background:#eaf8ee;color:#176137}
+.wf-status-changes_requested{background:#fff7e8;color:#795414}
+html[data-ephinta-theme="dark"] .wf-status-verified{background:#173d27;color:#d6f3df}
+html[data-ephinta-theme="dark"] .wf-status-changes_requested{background:#3a321d;color:#f0d99c}
