@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id);
   const root=$("workforce-root");
   if(!root)return;
-  let token=null,user=null,agents=[],users=[],assignments=[];
+  let token=null,user=null,agents=[],users=[],assignments=[],fieldReports=[];
   const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const date=value=>value?new Date(value).toLocaleString():"Not set";
   const privileged=()=>user&&["owner","admin","director"].includes(user.role);
@@ -97,10 +97,19 @@
     </article>`;
   }
   async function loadWorkspace() {
-    const [overviewData,agentData,assignmentData]=await Promise.all([request("/overview"),request("/agents"),request("/assignments")]);
-    agents=agentData.items||[];assignments=assignmentData.items||[];
+    const [overviewData,agentData,assignmentData,fieldData]=await Promise.all([request("/overview"),request("/agents"),request("/assignments"),request("/field-reports")]);
+    agents=agentData.items||[];assignments=assignmentData.items||[];fieldReports=fieldData.items||[];
     if(privileged()) {try{users=(await request("/users")).items||[];}catch{users=[];}}
     renderWorkspace(overviewData);
+  }
+  function fieldReportCard(item) {
+    const canReview=reviewer()&&item.status==="submitted"&&Number(item.submittedById)!==user.id;
+    let html='<article class="wf-assignment"><div class="wf-assignment-top"><div><span class="wf-priority">FIELD REPORT · '+esc(item.category)+'</span><h3>'+esc(item.lga)+(item.ward?' · '+esc(item.ward):'')+'</h3></div>'+statusBadge(item.status)+'</div>';
+    html+='<p>'+esc(item.description)+'</p><div class="wf-assignment-meta"><span>Submitted by: '+esc(item.submittedBy||"Team member")+'</span><span>Submitted: '+esc(date(item.createdAt))+'</span></div>';
+    if(item.sourceUrl)html+='<p><a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Supporting source ↗</a></p>';
+    if(item.reviewNote)html+='<div class="wf-report"><strong>Review note</strong><p>'+esc(item.reviewNote)+'</p><small>'+esc(item.reviewedBy||"Reviewer")+' · '+esc(date(item.reviewedAt))+'</small></div>';
+    if(canReview)html+='<form class="wf-field-review-form" data-field-review-id="'+item.id+'"><strong>Independent field-report review</strong><label>Decision<select name="decision"><option value="verified">Verify report</option><option value="changes_requested">Request clarification</option><option value="rejected">Reject report</option></select></label><label>Review notes<textarea name="notes" rows="2" required minlength="5"></textarea></label><button class="wf-primary" type="submit">Record review</button></form>';
+    return html+'</article>';
   }
   function renderWorkspace(overview) {
     root.innerHTML=`
@@ -134,6 +143,8 @@
           <small>AI role profiles define specialist responsibilities; an assignment is not evidence that an autonomous agent has executed it. Completion requires a report and review.</small>
         </form>
       </section>`:""}
+      \${user.role!=="viewer" ? '<section class="wf-panel"><div class="wf-panel-heading"><div><span class="wf-kicker">FIELD INTELLIGENCE</span><h3>Submit a field report</h3></div></div><form id="wf-field-report-form" class="wf-form wf-assignment-create"><label>Report type<select name="category" required><option value="">Choose a category</option><option>Event update</option><option>Infrastructure or service issue</option><option>Public information correction</option><option>Safety observation</option><option>Other observation</option></select></label><div class="wf-form-grid"><label>LGA / area<input name="lga" maxlength="100" required placeholder="e.g. Ibadan North"></label><label>Ward / community<input name="ward" maxlength="100" placeholder="Optional"></label></div><label>What did you observe?<textarea name="description" rows="4" minlength="20" maxlength="3000" required placeholder="Separate direct observations from information reported by others."></textarea></label><label>Supporting source URL (optional)<input name="sourceUrl" type="url" maxlength="2048" placeholder="https://"></label><label class="wf-consent"><input type="checkbox" name="accuracyConfirmed" required> I confirm this report is accurate to the best of my knowledge and does not intentionally expose private personal information.</label><button class="wf-primary" type="submit">Submit secure field report</button><small>Reports are stored in the CampTech database, attributed to your account and available for independent review.</small></form></section>' : ""}
+      <section class="wf-panel"><div class="wf-panel-heading"><div><span class="wf-kicker">FIELD RECORD</span><h3>Submitted field reports</h3></div></div><div class="wf-assignment-list">\${fieldReports.length?fieldReports.map(fieldReportCard).join(""):'<div class="wf-empty">No submitted field reports are recorded yet.</div>'}</div></section>
       <section class="wf-panel"><div class="wf-panel-heading"><div><span class="wf-kicker">DELIVERY PIPELINE</span><h3>CampTech assignments</h3></div><button id="wf-refresh" class="wf-secondary" type="button">Refresh</button></div>
         <div class="wf-assignment-list">${assignments.length?assignments.map(assignmentCard).join(""):'<div class="wf-empty">No assignments have been created yet.</div>'}</div>
       </section>
@@ -154,6 +165,9 @@
     if(passwordForm)passwordForm.addEventListener("submit",changePassword);
     const assignmentForm=$("wf-assignment-form");
     if(assignmentForm)assignmentForm.addEventListener("submit",createAssignment);
+    const fieldReportForm=$("wf-field-report-form");
+    if(fieldReportForm)fieldReportForm.addEventListener("submit",submitFieldReport);
+    root.querySelectorAll(".wf-field-review-form").forEach(form=>form.addEventListener("submit",submitFieldReportReview));
     const userForm=$("wf-user-form");
     if(userForm)userForm.addEventListener("submit",createUser);
     const auditButton=$("wf-audit-refresh");
@@ -172,6 +186,22 @@
       await request("/change-password",{method:"POST",body:JSON.stringify({currentPassword:values.currentPassword,newPassword:values.newPassword})});
       form.reset();notice("Password changed. Other active sessions have been revoked.","success");
     }catch(error){notice(error.message,"error");}
+  }
+  async function submitFieldReport(event) {
+    event.preventDefault();const form=event.currentTarget,values=Object.fromEntries(new FormData(form));
+    values.accuracyConfirmed=values.accuracyConfirmed==="on";
+    try {
+      await request("/field-reports",{method:"POST",body:JSON.stringify(values)});
+      form.reset();await refresh();
+      notice("Field report saved centrally and added to the review record.","success");
+    } catch(error){notice(error.message,"error");}
+  }
+  async function submitFieldReportReview(event) {
+    event.preventDefault();const form=event.currentTarget;
+    try {
+      await request("/field-reports/"+form.dataset.fieldReviewId+"/reviews",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+      await refresh();notice("Field report review recorded in the audit trail.","success");
+    } catch(error){notice(error.message,"error");}
   }
   async function createAssignment(event) {
     event.preventDefault();const form=event.currentTarget,values=Object.fromEntries(new FormData(form));
@@ -209,7 +239,7 @@
   }
   async function logout() {
     try{await request("/logout",{method:"POST"});}catch{}
-    token=null;user=null;agents=[];users=[];assignments=[];
+    token=null;user=null;agents=[];users=[];assignments=[];fieldReports=[];
     await init();
   }
   async function init() {
