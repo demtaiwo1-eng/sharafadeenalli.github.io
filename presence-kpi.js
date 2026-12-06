@@ -44,14 +44,14 @@
     const state = data.status === "fully_measured" ? "Fully measured" :
       data.status === "provisional" ? "Provisional — evidence gaps remain" : "Not measured";
     target.innerHTML =
-      '<div class="presence-kpi-overview"><div><span class="presence-kpi-label">Audited presence score</span>' +
+      '<div class="presence-kpi-overview"><div><span class="presence-kpi-label">Evidence completeness score</span>' +
       '<div class="presence-kpi-number">' + Number(data.score).toFixed(1) + '<small>/100</small></div>' +
       '<div class="presence-kpi-meter"><i style="width:' + Math.max(0, Math.min(100, data.score)) + '%"></i></div>' +
       '<p class="presence-kpi-state">' + esc(state) + ' · Target ' + Number(data.target) + '%</p></div>' +
       '<div class="presence-kpi-stat"><b>' + Number(data.evidenceCoverage).toFixed(1) + '%</b><span>Evidence coverage</span>' +
       '<small>' + data.measuredCriteria + ' of ' + data.totalCriteria + ' criteria measured</small></div>' +
       '<div class="presence-kpi-stat"><b>' + (data.targetReached ? "Reached" : "Not reached") +
-      '</b><span>75% threshold</span><small>Target is a threshold, not a guarantee.</small></div></div>' +
+      '</b><span>Evidence score threshold</span><small>Target is a threshold, not a guarantee.</small></div></div>' +
       '<p class="presence-kpi-formula">' + esc(data.formula) + '</p>' +
       '<p class="presence-kpi-generated">Calculated ' + esc(new Date(data.generatedAt).toLocaleString()) + '</p>' +
       '<div class="presence-kpi-components">' + data.components.map(component =>
