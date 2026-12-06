@@ -248,7 +248,7 @@ function renderIntegrations(){
    const env=(item.requiredEnvironment||[]).join(" · ");
    const run=item.lastCollection;
    const runTime=run?.startedAt&&Number.isFinite(Date.parse(run.startedAt))?new Date(run.startedAt).toLocaleString():"time not recorded";
-   const runLabel=run?"Last run: "+runTime+" · "+run.status+" · Posts: "+Number(run.postsSeen||0)+" · Replies: "+Number(run.repliesSeen||0)+" · Errors: "+Number(run.errorsCount||0):"No collection run recorded";
+   const runLabel=run?"Last run: "+runTime+" · "+run.status+" · Posts: "+Number(run.postsSeen||0)+" · Replies: "+Number(run.repliesSeen||0)+" · Errors: "+Number(run.errorsCount||0)+(run.coverageSummary?" · "+run.coverageSummary:""):"No collection run recorded";
    return '<article class="integration-card"><div class="integration-card-head"><div><h3>'+esc(item.name)+'</h3><span class="integration-status '+info.cls+'">'+esc(info.label)+'</span></div><label class="integration-select"><input type="checkbox" data-integration="'+esc(item.id)+'" '+(selected.has(item.id)?"checked":"")+'> Shortlist</label></div><p>'+esc(item.access||"See provider documentation for access requirements.")+'</p><div class="integration-capabilities">'+esc(collectorLabel)+'</div><div class="integration-capabilities">Capabilities: '+esc((item.capabilities||[]).join(", "))+'</div><p class="integration-last-run">'+esc(runLabel)+'</p><p class="integration-env">Server variables: '+esc(env||"None required")+'</p><a href="'+esc(item.docs)+'" target="_blank" rel="noopener noreferrer">Developer documentation ↗</a></article>';
   }).join("")+'</div></section>';
  }).join("");
