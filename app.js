@@ -224,22 +224,35 @@ function renderIntegrations(){
  const selected=new Set(selectedIntegrations());
  const names={social:"Social platforms",video:"Video and livestream platforms",community:"Community platforms",publisher:"News and publisher feeds",public_data:"Government and public datasets",aggregator:"Unified API providers"};
  const ordered=["social","video","community","publisher","public_data","aggregator"];
- groups.innerHTML=ordered.map(kind=>{
+ const statusInfo={
+  connected:{cls:"connected",label:"Connected · latest collection succeeded"},
+  partial_access:{cls:"partial",label:"Connected · partial permissions"},
+  public_access_validated:{cls:"connected",label:"Public access validated"},
+  public_access_partial:{cls:"partial",label:"Public access · partial results"},
+  provider_unavailable:{cls:"error",label:"Provider unavailable · latest run failed"},
+  reauthorization_required:{cls:"warning",label:"Reconnect account required"},
+  oauth_token_present_not_tested:{cls:"configured_not_tested",label:"Account linked · collection not tested"},
+  credentials_present_not_validated:{cls:"configured_not_tested",label:"Credentials present · not validated"},
+  public_access_not_tested:{cls:"configured_not_tested",label:"Public access not tested"},
+  not_configured:{cls:"not_configured",label:"Not connected · credentials missing"}
+ };
+ const note='<p class="integration-note">Live status is based on saved account authorisation and the latest collector run. Shortlisting a provider here is only a local browser preference; it does not grant permissions or start collection. Public-source coverage is never exhaustive.</p>';
+ groups.innerHTML=note+ordered.map(kind=>{
   const items=integrationCatalog.filter(x=>x.kind===kind);
   if(!items.length)return "";
   return '<section class="integration-group"><h2>'+esc(names[kind]||kind)+'</h2><div class="integration-grid">'+items.map(item=>{
-   const configuredStatus=["credentials_present_not_validated","configured_not_tested"].includes(item.connectionStatus);
-   const publicStatus=["public_access_not_tested","public_access_unverified"].includes(item.connectionStatus);
-   const status=configuredStatus?"configured_not_tested":"not_configured";
-   const label=publicStatus?"Public access · not tested":configuredStatus?"Credentials present · not validated":"Credentials missing";
+   const info=statusInfo[item.connectionStatus]||statusInfo.not_configured;
    const collectorLabels={implemented:"Collector implemented",separate_webhook_integration:"Separate webhook integration",not_implemented:"Collector not implemented",not_wired_in_current_collector_dispatch:"Collector not wired in current dispatcher",not_verified:"Collector status not verified"};
    const collectorLabel=collectorLabels[item.collectorStatus]||"Collector status not verified";
    const env=(item.requiredEnvironment||[]).join(" · ");
-   return '<article class="integration-card"><div class="integration-card-head"><div><h3>'+esc(item.name)+'</h3><span class="integration-status '+status+'">'+label+'</span></div><label class="integration-select"><input type="checkbox" data-integration="'+esc(item.id)+'" '+(selected.has(item.id)?"checked":"")+'> Include</label></div><p>'+esc(item.access||"See provider documentation for access requirements.")+'</p><div class="integration-capabilities">'+esc(collectorLabel)+'</div><div class="integration-capabilities">Capabilities: '+esc((item.capabilities||[]).join(", "))+'</div><p class="integration-env">Server variables: '+esc(env||"None required")+'</p><a href="'+esc(item.docs)+'" target="_blank" rel="noopener noreferrer">Developer documentation ↗</a></article>';
+   const run=item.lastCollection;
+   const runTime=run?.startedAt&&Number.isFinite(Date.parse(run.startedAt))?new Date(run.startedAt).toLocaleString():"time not recorded";
+   const runLabel=run?"Last run: "+runTime+" · "+run.status+" · "+Number(run.postsSeen||0)+" posts scanned · "+Number(run.repliesSeen||0)+" replies · "+Number(run.errorsCount||0)+" errors":"No collection run recorded";
+   return '<article class="integration-card"><div class="integration-card-head"><div><h3>'+esc(item.name)+'</h3><span class="integration-status '+info.cls+'">'+esc(info.label)+'</span></div><label class="integration-select"><input type="checkbox" data-integration="'+esc(item.id)+'" '+(selected.has(item.id)?"checked":"")+'> Shortlist</label></div><p>'+esc(item.access||"See provider documentation for access requirements.")+'</p><div class="integration-capabilities">'+esc(collectorLabel)+'</div><div class="integration-capabilities">Capabilities: '+esc((item.capabilities||[]).join(", "))+'</div><p class="integration-last-run">'+esc(runLabel)+'</p><p class="integration-env">Server variables: '+esc(env||"None required")+'</p><a href="'+esc(item.docs)+'" target="_blank" rel="noopener noreferrer">Developer documentation ↗</a></article>';
   }).join("")+'</div></section>';
  }).join("");
  const count=$("#integration-count");
- if(count)count.textContent=integrationCatalog.length+" integrations assessed · "+selected.size+" selected";
+ if(count)count.textContent=integrationCatalog.length+" integrations assessed · "+selected.size+" shortlisted";
  groups.querySelectorAll("[data-integration]").forEach(input=>input.addEventListener("change",()=>{
   const ids=new Set(selectedIntegrations());
   if(input.checked)ids.add(input.dataset.integration);else ids.delete(input.dataset.integration);
