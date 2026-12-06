@@ -144,3 +144,56 @@ jobs:
           finally:
               driver.quit()
           PY
+
+      - name: Verify live Workforce Centre bootstrap and secure field reporting
+        if: github.event_name != 'pull_request'
+        run: |
+          python - <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+
+          options = Options()
+          options.add_argument("--headless=new")
+          options.add_argument("--no-sandbox")
+          options.add_argument("--disable-dev-shm-usage")
+          options.add_argument("--disable-gpu")
+          options.add_argument("--window-size=1440,1000")
+          options.add_argument("--remote-debugging-pipe")
+          driver = webdriver.Chrome(options=options)
+          try:
+              driver.set_page_load_timeout(60)
+              driver.get("https://demtaiwo1-eng.github.io/sharafadeenalli.github.io/")
+              wait = WebDriverWait(driver, 35)
+              menu = wait.until(lambda d: d.find_element(By.ID, "intro-menu-btn") if d.find_element(By.ID, "intro-menu-btn").is_displayed() else False)
+              driver.execute_script("arguments[0].click();", menu)
+              wait.until(lambda d: d.find_element(By.ID, "sidebar").is_displayed())
+              driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="workforce"]').click()
+              workforce = driver.find_element(By.ID, "view-workforce")
+              wait.until(lambda d: workforce.is_displayed())
+              root = driver.find_element(By.ID, "workforce-root")
+              wait.until(lambda d: d.find_elements(By.ID, "wf-bootstrap-form") or d.find_elements(By.ID, "wf-login-form"))
+              bootstrap = driver.find_elements(By.ID, "wf-bootstrap-form")
+              login = driver.find_elements(By.ID, "wf-login-form")
+              assert bootstrap or login, "Live Workforce Centre did not load its secure authentication form"
+              if bootstrap:
+                  form = bootstrap[0]
+                  assert form.find_element(By.NAME, "bootstrapToken").get_attribute("type") == "password"
+                  assert form.find_element(By.NAME, "email").get_attribute("type") == "email"
+                  assert form.find_element(By.NAME, "password").get_attribute("type") == "password"
+                  assert "The key is not saved" in form.get_attribute("textContent")
+                  print("PASS: live first-owner bootstrap form is available; no credentials were entered.")
+              else:
+                  assert login[0].find_element(By.NAME, "password").get_attribute("type") == "password"
+                  print("PASS: live Workforce Centre login form is available.")
+              driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="field"]').click()
+              field = driver.find_element(By.ID, "view-field")
+              wait.until(lambda d: field.is_displayed())
+              field_text = field.get_attribute("textContent")
+              assert "SAVE OFFLINE DRAFT" in field_text
+              assert "OPEN SECURE FIELD REPORTING" in field_text
+              print("PASS: live Field Reports page distinguishes offline drafts from secure submissions.")
+          finally:
+              driver.quit()
+          PY
