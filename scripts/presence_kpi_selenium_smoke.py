@@ -40,7 +40,8 @@ try:
     assert "Automatic pass/fail checks" in panel_text, "Automatic evaluator controls are missing"
     assert driver.find_element(By.ID, "presence-kpi-workspace").get_attribute("hidden") is not None, "KPI workspace should start locked"
     run_button = driver.find_element(By.ID, "presence-editorial-generate")
-    assert "RUN PASS / FAIL" in run_button.text, "Automatic evaluator action is missing"
+    run_button_text = driver.execute_script("return arguments[0].textContent", run_button)
+    assert "RUN PASS / FAIL" in run_button_text, "Automatic evaluator action is missing"
     assert "review queue" not in panel_text.lower(), "KPI still exposes a reviewer queue"
     assert "Submit evidence for human review" not in panel_text, "Manual reviewer submission remains visible"
     assert driver.find_elements(By.CSS_SELECTOR, "[data-presence-review]") == [], "Reviewer action controls still exist"
