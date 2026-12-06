@@ -199,6 +199,20 @@ jobs:
               assert "SAVE OFFLINE DRAFT" in field_text
               assert "OPEN SECURE FIELD REPORTING" in field_text
               print("PASS: live Field Reports page distinguishes offline drafts from secure submissions.")
+              integrations_nav = driver.find_element(By.CSS_SELECTOR, '#sidebar [data-view="integrations"]')
+              driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", integrations_nav)
+              integrations = driver.find_element(By.ID, "view-integrations")
+              wait.until(lambda d: integrations.is_displayed())
+              wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, "#integration-groups .integration-card")) == 17)
+              driver.find_element(By.ID, "refresh-integrations").click()
+              wait.until(lambda d: "Last run:" in d.find_element(By.ID, "integration-groups").get_attribute("textContent"))
+              integration_text = driver.find_element(By.ID, "integration-groups").get_attribute("textContent")
+              cards = driver.find_elements(By.CSS_SELECTOR, "#integration-groups .integration-card")
+              assert len(cards) == 17, "Expected all 17 integration cards"
+              assert "Shortlist" in integration_text
+              assert "does not grant permissions or start collection" in integration_text
+              assert all(card.find_elements(By.CSS_SELECTOR, ".integration-status") for card in cards)
+              print("PASS: live Source Connections displays 17 provider status cards, last-run evidence and honest local-shortlist guidance.")
           finally:
               driver.quit()
           PY
